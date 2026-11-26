@@ -1,7 +1,7 @@
 extends Node2D
 
-const MAP_WIDTH_TILES := 72
-const MAP_HEIGHT_TILES := 52
+const MAP_WIDTH_TILES := 128
+const MAP_HEIGHT_TILES := 84
 const TILE_SIZE := 16
 
 @onready var player: Player = $WorldYSort/Player
