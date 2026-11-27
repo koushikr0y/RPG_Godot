@@ -55,6 +55,8 @@ var _base_crit_damage: float
 func _ready() -> void:
 	add_to_group("player")
 	_capture_base_stats()
+	if health_component and not health_component.on_health_changed.is_connected(_on_health_changed):
+		health_component.on_health_changed.connect(_on_health_changed)
 
 func _process(delta: float) -> void:
 	if fsm.curr_state: 
@@ -164,6 +166,10 @@ func _recalculate_stats(initial: bool) -> void:
 func reset_health()->void:
 	health_component.setup(max_health)
 	EventBus.on_player_health_updated.emit(max_health,max_health)
+
+
+func _on_health_changed(curr_hp: float) -> void:
+	EventBus.on_player_health_updated.emit(curr_hp, max_health)
 	
 func reset_mana()->void:
 	curr_mana=max_mana

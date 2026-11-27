@@ -266,7 +266,48 @@ func _build_theme() -> Theme:
 	theme.set_stylebox("focus", "Button", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png", 3.0, 3.0, 0.0, 0.0))
 	theme.set_constant("icon_max_width", "Button", 36)
 
+	# Top-left Player Status Panel (Level, HP, MP, EXP bars)
+	theme.set_type_variation("PlayerLevelLabel", "Label")
+	theme.set_font("font", "PlayerLevelLabel", bold_font)
+	theme.set_color("font_color", "PlayerLevelLabel", Color(1.0, 0.88, 0.45, 1.0))
+	theme.set_color("font_outline_color", "PlayerLevelLabel", Color(0.14, 0.08, 0.05, 1.0))
+	theme.set_constant("outline_size", "PlayerLevelLabel", 3)
+	theme.set_font_size("font_size", "PlayerLevelLabel", 15)
+
+	theme.set_type_variation("StatusBarLabel", "Label")
+	theme.set_font("font", "StatusBarLabel", bold_font)
+	theme.set_color("font_color", "StatusBarLabel", Color(1.0, 0.98, 0.92, 1.0))
+	theme.set_color("font_outline_color", "StatusBarLabel", Color(0.1, 0.06, 0.04, 1.0))
+	theme.set_constant("outline_size", "StatusBarLabel", 3)
+	theme.set_font_size("font_size", "StatusBarLabel", 13)
+
+	_register_bar_variation(theme, &"HpProgressBar", Color(0.82, 0.19, 0.22, 1.0), Color(0.96, 0.48, 0.46, 0.85))
+	_register_bar_variation(theme, &"MpProgressBar", Color(0.18, 0.46, 0.88, 1.0), Color(0.48, 0.76, 1.0, 0.85))
+	_register_bar_variation(theme, &"ExpProgressBar", Color(0.86, 0.66, 0.18, 1.0), Color(1.0, 0.88, 0.48, 0.85))
+
 	return theme
+
+
+func _register_bar_variation(theme: Theme, variation_name: StringName, fill_color: Color, top_border_color: Color) -> void:
+	theme.set_type_variation(variation_name, "ProgressBar")
+
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.14, 0.09, 0.07, 0.92)
+	bg.border_color = Color(0.28, 0.17, 0.11, 1.0)
+	bg.set_border_width_all(2)
+	bg.set_corner_radius_all(3)
+
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	fill.border_color = top_border_color
+	fill.border_width_top = 1
+	fill.border_width_left = 1
+	fill.border_width_right = 1
+	fill.border_width_bottom = 1
+	fill.set_corner_radius_all(2)
+
+	theme.set_stylebox("background", variation_name, bg)
+	theme.set_stylebox("fill", variation_name, fill)
 
 
 func _build_window_panel() -> PanelContainer:
@@ -810,6 +851,44 @@ func _build_skill_hotbar_slot() -> PanelContainer:
 	return slot
 
 
+func _add_status_bar(
+	parent: Control,
+	owner_node: Node,
+	bar_name: String,
+	label_name: String,
+	variation_name: StringName,
+	height_px: int,
+	initial_text: String,
+	max_val: float,
+	curr_val: float
+) -> void:
+	var bar := ProgressBar.new()
+	bar.name = bar_name
+	bar.unique_name_in_owner = true
+	bar.custom_minimum_size = Vector2(188, height_px)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.show_percentage = false
+	bar.min_value = 0.0
+	bar.max_value = max_val
+	bar.value = curr_val
+	bar.theme_type_variation = variation_name
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(bar)
+	bar.owner = owner_node
+
+	var lbl := Label.new()
+	lbl.name = label_name
+	lbl.unique_name_in_owner = true
+	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lbl.text = initial_text
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.theme_type_variation = &"StatusBarLabel"
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(lbl)
+	lbl.owner = owner_node
+
+
 func _build_hud(
 	theme: Theme,
 	panel_scene: PackedScene,
@@ -928,6 +1007,82 @@ func _build_hud(
 		hslot.name = "HotbarSlot_%d" % (i + 1)
 		hotbar_row.add_child(hslot)
 		hslot.owner = hud
+
+	var status_margin := MarginContainer.new()
+	status_margin.name = "PlayerStatusMargin"
+	status_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	status_margin.grow_horizontal = Control.GROW_DIRECTION_END
+	status_margin.grow_vertical = Control.GROW_DIRECTION_END
+	status_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status_margin.add_theme_constant_override("margin_left", 16)
+	status_margin.add_theme_constant_override("margin_top", 16)
+	status_margin.add_theme_constant_override("margin_right", 16)
+	status_margin.add_theme_constant_override("margin_bottom", 16)
+	root_ctrl.add_child(status_margin)
+	status_margin.owner = hud
+
+	var status_panel := PanelContainer.new()
+	status_panel.name = "PlayerStatusPanel"
+	status_panel.unique_name_in_owner = true
+	status_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	status_panel.set_script(load("res://scenes/ui/player_status_panel.gd"))
+	status_margin.add_child(status_panel)
+	status_panel.owner = hud
+
+	var status_row := HBoxContainer.new()
+	status_row.name = "StatusRow"
+	status_row.add_theme_constant_override("separation", 10)
+	status_panel.add_child(status_row)
+	status_row.owner = hud
+
+	var left_col := VBoxContainer.new()
+	left_col.name = "PortraitColumn"
+	left_col.add_theme_constant_override("separation", 3)
+	left_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status_row.add_child(left_col)
+	left_col.owner = hud
+
+	var pframe := PanelContainer.new()
+	pframe.name = "PlayerPortraitFrame"
+	pframe.custom_minimum_size = Vector2(54, 54)
+	pframe.theme_type_variation = &"PortraitFrame"
+	pframe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left_col.add_child(pframe)
+	pframe.owner = hud
+
+	var portrait := TextureRect.new()
+	portrait.name = "PlayerPortrait"
+	portrait.texture = load("res://Sprites/Actor/Characters/Boy/Faceset.png")
+	portrait.custom_minimum_size = Vector2(42, 42)
+	portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pframe.add_child(portrait)
+	portrait.owner = hud
+
+	var lv_lbl := Label.new()
+	lv_lbl.name = "PlayerLevelLabel"
+	lv_lbl.unique_name_in_owner = true
+	lv_lbl.text = "Lv. 1"
+	lv_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lv_lbl.theme_type_variation = &"PlayerLevelLabel"
+	lv_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left_col.add_child(lv_lbl)
+	lv_lbl.owner = hud
+
+	var bars_col := VBoxContainer.new()
+	bars_col.name = "BarsColumn"
+	bars_col.custom_minimum_size = Vector2(188, 0)
+	bars_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bars_col.add_theme_constant_override("separation", 5)
+	status_row.add_child(bars_col)
+	bars_col.owner = hud
+
+	_add_status_bar(bars_col, hud, "HpBar", "HpBarLabel", &"HpProgressBar", 22, "HP  10 / 10", 10.0, 10.0)
+	_add_status_bar(bars_col, hud, "MpBar", "MpBarLabel", &"MpProgressBar", 20, "MP  10 / 10", 10.0, 10.0)
+	_add_status_bar(bars_col, hud, "ExpBar", "ExpBarLabel", &"ExpProgressBar", 18, "EXP  0 / 100", 100.0, 0.0)
 
 	var panel := PanelContainer.new()
 	panel.name = "ActionPanel"

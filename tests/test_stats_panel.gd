@@ -79,6 +79,38 @@ func _initialize() -> void:
 		_assert(player.intelligence == 6 and player.curr_points == 1, "INT allocation failed")
 		_assert(int_lbl.text == "6" and mp_lbl.text == "12/12" and cdmg_lbl.text == "10%", "INT UI mismatch")
 
+		# Verify PlayerStatusPanel live HP / Mana / EXP / Level synchronization
+		var status_panel := hud.get_node_or_null("%PlayerStatusPanel") as PanelContainer
+		_assert(status_panel != null, "PlayerStatusPanel missing in HUD")
+		if status_panel:
+			var sp_lvl := status_panel.find_child("PlayerLevelLabel", true, false) as Label
+			var hp_bar := status_panel.find_child("HpBar", true, false) as ProgressBar
+			var hp_bar_lbl := status_panel.find_child("HpBarLabel", true, false) as Label
+			var mp_bar := status_panel.find_child("MpBar", true, false) as ProgressBar
+			var mp_bar_lbl := status_panel.find_child("MpBarLabel", true, false) as Label
+			var exp_bar := status_panel.find_child("ExpBar", true, false) as ProgressBar
+			var exp_bar_lbl := status_panel.find_child("ExpBarLabel", true, false) as Label
+
+			_assert(sp_lvl.text == "Lv. 2", "Status panel level mismatch: %s" % sp_lvl.text)
+			_assert(is_equal_approx(hp_bar.value, 12.0) and hp_bar_lbl.text == "HP  12 / 12", "Initial status HP mismatch: %s" % hp_bar_lbl.text)
+			_assert(is_equal_approx(mp_bar.value, 12.0) and mp_bar_lbl.text == "MP  12 / 12", "Initial status MP mismatch: %s" % mp_bar_lbl.text)
+			_assert(is_equal_approx(exp_bar.value, 0.0) and is_equal_approx(exp_bar.max_value, 200.0) and exp_bar_lbl.text == "EXP  0 / 200", "Status EXP mismatch after level up: %s" % exp_bar_lbl.text)
+
+			# Take damage -> live HP bar update
+			player.health_component.take_damage(4.0)
+			await process_frame
+			_assert(is_equal_approx(hp_bar.value, 8.0) and hp_bar_lbl.text == "HP  8 / 12", "Status HP did not update after damage: %s" % hp_bar_lbl.text)
+
+			# Spend mana -> live MP bar update
+			player.use_mana(5.0)
+			await process_frame
+			_assert(is_equal_approx(mp_bar.value, 7.0) and mp_bar_lbl.text == "MP  7 / 12", "Status MP did not update after use_mana: %s" % mp_bar_lbl.text)
+
+			# Gain partial EXP -> live EXP bar update
+			player.add_exp(75.0)
+			await process_frame
+			_assert(is_equal_approx(exp_bar.value, 75.0) and exp_bar_lbl.text == "EXP  75 / 200", "Status EXP did not update after add_exp: %s" % exp_bar_lbl.text)
+
 		# Spend final point and verify + buttons disable again
 		str_btn.pressed.emit()
 		await process_frame

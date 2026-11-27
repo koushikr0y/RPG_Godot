@@ -1,38 +1,40 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_gonto"]
-[ext_resource type="Theme" path="res://ui/wood_theme.tres" id="2_cwdlq"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window_panel.tscn" id="3_o6xly"]
-[ext_resource type="Script" path="res://scenes/ui/window_panel.gd" id="4_we3sy"]
-[ext_resource type="Texture2D" path="res://Sprites/armor-sheet.png" id="5_65nxt"]
-[ext_resource type="PackedScene" path="res://scenes/ui/equipment_panel_content.tscn" id="6_el1dq"]
-[ext_resource type="Texture2D" path="res://Sprites/Bag.png" id="7_gmc6u"]
-[ext_resource type="PackedScene" path="res://scenes/ui/inventory_grid.tscn" id="8_1e6lo"]
-[ext_resource type="Texture2D" path="res://Sprites/stats.png" id="9_4mi7y"]
-[ext_resource type="PackedScene" path="res://scenes/ui/stats_panel_content.tscn" id="10_pkwgd"]
-[ext_resource type="Texture2D" path="res://Sprites/Scroll.png" id="11_d5po8"]
-[ext_resource type="PackedScene" path="res://scenes/ui/skills_panel_content.tscn" id="12_7yoph"]
-[ext_resource type="Script" path="res://scenes/ui/skill_hotbar.gd" id="13_qmm8d"]
-[ext_resource type="PackedScene" path="res://scenes/ui/skill_hotbar_slot.tscn" id="14_t0png"]
-[ext_resource type="Script" path="res://scenes/ui/skill_hotbar_slot.gd" id="15_b6swc"]
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_o6xly"]
+[ext_resource type="Theme" path="res://ui/wood_theme.tres" id="2_we3sy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_panel.tscn" id="3_65nxt"]
+[ext_resource type="Script" path="res://scenes/ui/window_panel.gd" id="4_el1dq"]
+[ext_resource type="Texture2D" path="res://Sprites/armor-sheet.png" id="5_gmc6u"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_panel_content.tscn" id="6_1e6lo"]
+[ext_resource type="Texture2D" path="res://Sprites/Bag.png" id="7_4mi7y"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_grid.tscn" id="8_pkwgd"]
+[ext_resource type="Texture2D" path="res://Sprites/stats.png" id="9_d5po8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stats_panel_content.tscn" id="10_7yoph"]
+[ext_resource type="Texture2D" path="res://Sprites/Scroll.png" id="11_qmm8d"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skills_panel_content.tscn" id="12_t0png"]
+[ext_resource type="Script" path="res://scenes/ui/skill_hotbar.gd" id="13_b6swc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skill_hotbar_slot.tscn" id="14_27rlx"]
+[ext_resource type="Script" path="res://scenes/ui/skill_hotbar_slot.gd" id="15_vuvg6"]
+[ext_resource type="Script" path="res://scenes/ui/player_status_panel.gd" id="16_emer0"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/Boy/Faceset.png" id="17_kfdjh"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_27rlx"]
-atlas = ExtResource("5_65nxt")
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdlig"]
+atlas = ExtResource("5_gmc6u")
 region = Rect2(0, 0, 32, 32)
 
-[node name="HUD" type="CanvasLayer" unique_id=1810867667]
+[node name="HUD" type="CanvasLayer" unique_id=1041922780]
 layer = 10
-script = ExtResource("1_gonto")
+script = ExtResource("1_o6xly")
 
-[node name="RootControl" type="Control" parent="." unique_id=427628334]
+[node name="RootControl" type="Control" parent="." unique_id=1977074172]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme = ExtResource("2_cwdlq")
+theme = ExtResource("2_we3sy")
 
-[node name="PanelShelfMargin" type="MarginContainer" parent="RootControl" unique_id=1766676549]
+[node name="PanelShelfMargin" type="MarginContainer" parent="RootControl" unique_id=1338458887]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -42,7 +44,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 90
 
-[node name="PanelShelf" type="HFlowContainer" parent="RootControl/PanelShelfMargin" unique_id=2100384696]
+[node name="PanelShelf" type="HFlowContainer" parent="RootControl/PanelShelfMargin" unique_id=691176398]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -53,51 +55,51 @@ theme_override_constants/v_separation = 10
 alignment = 1
 last_wrap_alignment = 2
 
-[node name="EquipmentPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1173497398 instance=ExtResource("3_o6xly")]
+[node name="EquipmentPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1842790150 instance=ExtResource("3_65nxt")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(292, 340)
 layout_mode = 2
 theme_type_variation = &"WindowPanel"
-script = ExtResource("4_we3sy")
+script = ExtResource("4_el1dq")
 panel_title = "Equipment"
-panel_icon = SubResource("AtlasTexture_27rlx")
-content_scene = ExtResource("6_el1dq")
+panel_icon = SubResource("AtlasTexture_xdlig")
+content_scene = ExtResource("6_1e6lo")
 
-[node name="InventoryPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1949824884 instance=ExtResource("3_o6xly")]
+[node name="InventoryPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1994036277 instance=ExtResource("3_65nxt")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(292, 340)
 layout_mode = 2
 theme_type_variation = &"WindowPanel"
-script = ExtResource("4_we3sy")
+script = ExtResource("4_el1dq")
 panel_title = "Inventory"
-panel_icon = ExtResource("7_gmc6u")
-content_scene = ExtResource("8_1e6lo")
+panel_icon = ExtResource("7_4mi7y")
+content_scene = ExtResource("8_pkwgd")
 
-[node name="StatsPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1356838405 instance=ExtResource("3_o6xly")]
+[node name="StatsPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1770088859 instance=ExtResource("3_65nxt")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(292, 340)
 layout_mode = 2
 theme_type_variation = &"WindowPanel"
-script = ExtResource("4_we3sy")
+script = ExtResource("4_el1dq")
 panel_title = "Stats"
-panel_icon = ExtResource("9_4mi7y")
-content_scene = ExtResource("10_pkwgd")
+panel_icon = ExtResource("9_d5po8")
+content_scene = ExtResource("10_7yoph")
 
-[node name="SkillsPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=152517153 instance=ExtResource("3_o6xly")]
+[node name="SkillsPanel" type="PanelContainer" parent="RootControl/PanelShelfMargin/PanelShelf" unique_id=1978324439 instance=ExtResource("3_65nxt")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(292, 340)
 layout_mode = 2
 theme_type_variation = &"WindowPanel"
-script = ExtResource("4_we3sy")
+script = ExtResource("4_el1dq")
 panel_title = "Skills"
-panel_icon = ExtResource("11_d5po8")
-content_scene = ExtResource("12_7yoph")
+panel_icon = ExtResource("11_qmm8d")
+content_scene = ExtResource("12_t0png")
 
-[node name="SafeMargin" type="MarginContainer" parent="RootControl" unique_id=1007805870]
+[node name="SafeMargin" type="MarginContainer" parent="RootControl" unique_id=1988218916]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -111,47 +113,47 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="ActionPanel" type="PanelContainer" parent="RootControl/SafeMargin" unique_id=488938041]
+[node name="ActionPanel" type="PanelContainer" parent="RootControl/SafeMargin" unique_id=196040481]
 layout_mode = 2
 
-[node name="ButtonRow" type="HBoxContainer" parent="RootControl/SafeMargin/ActionPanel" unique_id=200258936]
+[node name="ButtonRow" type="HBoxContainer" parent="RootControl/SafeMargin/ActionPanel" unique_id=1719346859]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="EquipmentButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=564849881]
+[node name="EquipmentButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=1042501650]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
-icon = SubResource("AtlasTexture_27rlx")
+icon = SubResource("AtlasTexture_xdlig")
 icon_alignment = 1
 expand_icon = true
 
-[node name="InventoryButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=568947425]
+[node name="InventoryButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=1578884286]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
-icon = ExtResource("7_gmc6u")
+icon = ExtResource("7_4mi7y")
 icon_alignment = 1
 expand_icon = true
 
-[node name="StatsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=582147684]
+[node name="StatsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=1533142368]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
-icon = ExtResource("9_4mi7y")
+icon = ExtResource("9_d5po8")
 icon_alignment = 1
 expand_icon = true
 
-[node name="SkillsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=59024200]
+[node name="SkillsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=1334728223]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
-icon = ExtResource("11_d5po8")
+icon = ExtResource("11_qmm8d")
 icon_alignment = 1
 expand_icon = true
 
-[node name="HotbarMargin" type="MarginContainer" parent="RootControl" unique_id=2013057204]
+[node name="HotbarMargin" type="MarginContainer" parent="RootControl" unique_id=1086648187]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -162,45 +164,157 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="SkillHotbarPanel" type="PanelContainer" parent="RootControl/HotbarMargin" unique_id=1555157295]
+[node name="SkillHotbarPanel" type="PanelContainer" parent="RootControl/HotbarMargin" unique_id=274560017]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("13_qmm8d")
+script = ExtResource("13_b6swc")
 
-[node name="HotbarRow" type="HBoxContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel" unique_id=2094554139]
+[node name="HotbarRow" type="HBoxContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel" unique_id=1838787117]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HotbarSlot_1" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1199685089 instance=ExtResource("14_t0png")]
+[node name="HotbarSlot_1" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1977422405 instance=ExtResource("14_27rlx")]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
-script = ExtResource("15_b6swc")
+script = ExtResource("15_vuvg6")
 
-[node name="HotbarSlot_2" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1375459545 instance=ExtResource("14_t0png")]
+[node name="HotbarSlot_2" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1999547500 instance=ExtResource("14_27rlx")]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
-script = ExtResource("15_b6swc")
+script = ExtResource("15_vuvg6")
 
-[node name="HotbarSlot_3" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1726311916 instance=ExtResource("14_t0png")]
+[node name="HotbarSlot_3" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=967877011 instance=ExtResource("14_27rlx")]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
-script = ExtResource("15_b6swc")
+script = ExtResource("15_vuvg6")
 
-[node name="HotbarSlot_4" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=123124874 instance=ExtResource("14_t0png")]
+[node name="HotbarSlot_4" type="PanelContainer" parent="RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow" unique_id=1203598660 instance=ExtResource("14_27rlx")]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
-script = ExtResource("15_b6swc")
+script = ExtResource("15_vuvg6")
 
-[node name="HoverBubble" type="PanelContainer" parent="RootControl" unique_id=492646552]
+[node name="PlayerStatusMargin" type="MarginContainer" parent="RootControl" unique_id=765411568]
+layout_mode = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PlayerStatusPanel" type="PanelContainer" parent="RootControl/PlayerStatusMargin" unique_id=887701566]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("16_emer0")
+
+[node name="StatusRow" type="HBoxContainer" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel" unique_id=1996138932]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PortraitColumn" type="VBoxContainer" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow" unique_id=948806772]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="PlayerPortraitFrame" type="PanelContainer" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/PortraitColumn" unique_id=9502297]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PortraitFrame"
+
+[node name="PlayerPortrait" type="TextureRect" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/PortraitColumn/PlayerPortraitFrame" unique_id=1578779933]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("17_kfdjh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerLevelLabel" type="Label" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/PortraitColumn" unique_id=1161727106]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "Lv. 1"
+horizontal_alignment = 1
+
+[node name="BarsColumn" type="VBoxContainer" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow" unique_id=1697296221]
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="HpBar" type="ProgressBar" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn" unique_id=1922452193]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(188, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HpProgressBar"
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="HpBarLabel" type="Label" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn/HpBar" unique_id=4191117]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"StatusBarLabel"
+text = "HP  10 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MpBar" type="ProgressBar" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn" unique_id=1381425272]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(188, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"MpProgressBar"
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="MpBarLabel" type="Label" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn/MpBar" unique_id=2042591034]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"StatusBarLabel"
+text = "MP  10 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpBar" type="ProgressBar" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn" unique_id=1888980851]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(188, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"ExpProgressBar"
+show_percentage = false
+
+[node name="ExpBarLabel" type="Label" parent="RootControl/PlayerStatusMargin/PlayerStatusPanel/StatusRow/BarsColumn/ExpBar" unique_id=371323214]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"StatusBarLabel"
+text = "EXP  0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HoverBubble" type="PanelContainer" parent="RootControl" unique_id=1402606199]
 unique_name_in_owner = true
 visible = false
 z_index = 20
@@ -208,14 +322,14 @@ layout_mode = 0
 mouse_filter = 2
 theme_type_variation = &"HoverBubble"
 
-[node name="BubbleLabel" type="Label" parent="RootControl/HoverBubble" unique_id=851916962]
+[node name="BubbleLabel" type="Label" parent="RootControl/HoverBubble" unique_id=1202690401]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BubbleLabel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ItemTooltip" type="PanelContainer" parent="RootControl" unique_id=1961073103]
+[node name="ItemTooltip" type="PanelContainer" parent="RootControl" unique_id=942980310]
 unique_name_in_owner = true
 visible = false
 z_index = 25
@@ -223,31 +337,31 @@ layout_mode = 0
 mouse_filter = 2
 theme_type_variation = &"ItemTooltip"
 
-[node name="TooltipVBox" type="VBoxContainer" parent="RootControl/ItemTooltip" unique_id=516542842]
+[node name="TooltipVBox" type="VBoxContainer" parent="RootControl/ItemTooltip" unique_id=189455430]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 5
 
-[node name="TooltipName" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1007414528]
+[node name="TooltipName" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1112317121]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TooltipTitle"
 
-[node name="TooltipMeta" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1277119100]
+[node name="TooltipMeta" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1549479848]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TooltipMeta"
 
-[node name="TooltipSep" type="HSeparator" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=2093201437]
+[node name="TooltipSep" type="HSeparator" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=793113597]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TooltipStats" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1149626716]
+[node name="TooltipStats" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=2038741393]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TooltipStats"
 
-[node name="TooltipDesc" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=1288349032]
+[node name="TooltipDesc" type="Label" parent="RootControl/ItemTooltip/TooltipVBox" unique_id=529370574]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2

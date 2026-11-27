@@ -169,14 +169,20 @@ func _initialize() -> void:
 						await process_frame
 						_assert(not item_tooltip.visible, "Skill tooltip did not hide after mouse_exited")
 
-			# Test opening all 4 panels together without clipping or colliding with ActionPanel or SkillHotbarPanel
+			# Test opening all 4 panels together without clipping or colliding with ActionPanel, SkillHotbarPanel, or PlayerStatusPanel
 			var hotbar_margin := hud.get_node_or_null("RootControl/HotbarMargin") as MarginContainer
 			var hotbar_panel := hud.get_node_or_null("RootControl/HotbarMargin/SkillHotbarPanel") as PanelContainer
 			var hotbar_row := hud.get_node_or_null("RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow") as HBoxContainer
+			var status_margin := hud.get_node_or_null("RootControl/PlayerStatusMargin") as MarginContainer
+			var status_panel := hud.get_node_or_null("RootControl/PlayerStatusMargin/PlayerStatusPanel") as PanelContainer
 			_assert(hotbar_margin != null and hotbar_panel != null and hotbar_row != null, "Bottom-left SkillHotbar nodes missing at %s" % sz)
+			_assert(status_margin != null and status_panel != null, "Top-left PlayerStatusPanel nodes missing at %s" % sz)
 			if hotbar_margin and hotbar_panel and hotbar_row:
 				_assert(hotbar_margin.mouse_filter == Control.MOUSE_FILTER_IGNORE, "HotbarMargin must ignore mouse")
 				_assert(hotbar_panel.visible, "SkillHotbarPanel must be visible")
+			if status_margin and status_panel:
+				_assert(status_margin.mouse_filter == Control.MOUSE_FILTER_IGNORE, "PlayerStatusMargin must ignore mouse")
+				_assert(status_panel.visible, "PlayerStatusPanel must be visible")
 
 			for child in shelf.get_children():
 				(child as Control).visible = true
@@ -184,6 +190,7 @@ func _initialize() -> void:
 			await process_frame
 			var action_rect := panel.get_global_rect()
 			var hotbar_rect := hotbar_panel.get_global_rect() if hotbar_panel else Rect2()
+			var status_rect := status_panel.get_global_rect() if status_panel else Rect2()
 			for child in shelf.get_children():
 				var cp := child as Control
 				var cr := cp.get_global_rect()
@@ -191,6 +198,8 @@ func _initialize() -> void:
 				_assert(not cr.intersects(action_rect), "%s overlaps ActionPanel at %s" % [cp.name, sz])
 				if hotbar_panel:
 					_assert(not cr.intersects(hotbar_rect), "%s overlaps SkillHotbarPanel at %s" % [cp.name, sz])
+				if status_panel:
+					_assert(not cr.intersects(status_rect), "%s overlaps PlayerStatusPanel at %s" % [cp.name, sz])
 			if sz.x >= 1280:
 				var prev_p_right := -1.0
 				for child in shelf.get_children():
@@ -210,6 +219,19 @@ func _initialize() -> void:
 			var pr := panel.get_global_rect()
 			_assert(pr.end.x >= float(sz.x) - 32.0 and pr.get_center().x > float(sz.x) * 0.5, "Panel not anchored to right edge at %s: %s" % [sz, pr])
 			_assert(pr.end.y >= float(sz.y) - 32.0 and pr.position.y > float(sz.y) * 0.7, "Panel not anchored to bottom edge at %s: %s" % [sz, pr])
+
+			# Verify top-left PlayerStatusPanel anchoring, HP/MP/EXP bars, and child containment
+			if status_panel:
+				var st_panel_rect := status_panel.get_global_rect()
+				_assert(st_panel_rect.position.x <= 32.0 and st_panel_rect.get_center().x < float(sz.x) * 0.5, "PlayerStatusPanel not anchored left at %s: %s" % [sz, st_panel_rect])
+				_assert(st_panel_rect.position.y <= 32.0 and st_panel_rect.end.y < float(sz.y) * 0.35, "PlayerStatusPanel not anchored top at %s: %s" % [sz, st_panel_rect])
+				for bar_name: String in ["HpBar", "MpBar", "ExpBar"]:
+					var bar := status_panel.find_child(bar_name, true, false) as ProgressBar
+					var blbl := status_panel.find_child("%sLabel" % bar_name, true, false) as Label
+					_assert(bar != null and blbl != null, "%s or its label missing inside PlayerStatusPanel" % bar_name)
+					if bar and blbl:
+						_assert(st_panel_rect.encloses(bar.get_global_rect()), "%s overflows PlayerStatusPanel at %s" % [bar_name, sz])
+						_assert(not blbl.text.is_empty(), "%s label text must not be empty" % bar_name)
 
 			# Verify bottom-left SkillHotbarPanel anchoring, 4 slots with 1-4 keycaps, hover frame, and ItemTooltip
 			if hotbar_panel and hotbar_row:

@@ -12,6 +12,7 @@ const BUTTON_LABELS := {
 @onready var root_control: Control = $RootControl
 @onready var safe_margin: MarginContainer = $RootControl/SafeMargin
 @onready var hotbar_margin: MarginContainer = $RootControl/HotbarMargin
+@onready var player_status_margin: MarginContainer = $RootControl/PlayerStatusMargin
 @onready var skill_hotbar_panel: PanelContainer = %SkillHotbarPanel
 @onready var button_row: HBoxContainer = %ButtonRow
 @onready var hover_bubble: PanelContainer = %HoverBubble
@@ -61,6 +62,9 @@ func _apply_safe_area() -> void:
 	if hotbar_margin:
 		hotbar_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
 		hotbar_margin.add_theme_constant_override("margin_bottom", base + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
+	if player_status_margin:
+		player_status_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
+		player_status_margin.add_theme_constant_override("margin_top", base + maxi(0, int((inner.position.y - win.position.y) * to_ui.y)))
 
 
 func _wire_buttons() -> void:
