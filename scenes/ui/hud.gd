@@ -14,8 +14,19 @@ const BUTTON_LABELS := {
 @onready var button_row: HBoxContainer = %ButtonRow
 @onready var hover_bubble: PanelContainer = %HoverBubble
 @onready var bubble_label: Label = %BubbleLabel
+@onready var item_tooltip: PanelContainer = %ItemTooltip
+@onready var tooltip_name: Label = %TooltipName
+@onready var tooltip_meta: Label = %TooltipMeta
+@onready var tooltip_stats: Label = %TooltipStats
+@onready var tooltip_desc: Label = %TooltipDesc
+@onready var equipment_panel: PanelContainer = %EquipmentPanel
+@onready var inventory_panel: PanelContainer = %InventoryPanel
+@onready var stats_panel: PanelContainer = %StatsPanel
+@onready var skills_panel: PanelContainer = %SkillsPanel
+
 
 var _active_button: Button = null
+var _active_slot: Control = null
 var _tween: Tween = null
 
 
@@ -23,8 +34,11 @@ func _ready() -> void:
 	_apply_safe_area()
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_wire_buttons()
+	_wire_equipment_tooltips()
 	if hover_bubble:
 		hover_bubble.visible = false
+	if item_tooltip:
+		item_tooltip.visible = false
 
 
 func _apply_safe_area() -> void:
@@ -43,6 +57,12 @@ func _apply_safe_area() -> void:
 
 
 func _wire_buttons() -> void:
+	var handlers := {
+		&"EquipmentButton": _on_equipment_button_pressed,
+		&"InventoryButton": _on_inventory_button_pressed,
+		&"StatsButton": _on_stats_button_pressed,
+		&"SkillsButton": _on_skills_button_pressed,
+	}
 	var buttons: Array[Button] = []
 	for child in button_row.get_children():
 		if child is Button:
@@ -56,6 +76,9 @@ func _wire_buttons() -> void:
 		btn.mouse_entered.connect(_show_bubble_for.bind(btn))
 		btn.mouse_exited.connect(_on_button_unhovered.bind(btn))
 		btn.pressed.connect(btn.release_focus)
+		var handler: Callable = handlers.get(btn.name, Callable())
+		if handler.is_valid():
+			btn.pressed.connect(handler)
 
 
 func _show_bubble_for(btn: Button) -> void:
@@ -106,16 +129,83 @@ func _position_bubble(btn: Button) -> void:
 
 
 func _on_equipment_button_pressed() -> void:
-	pass # Replace with function body.
+	_toggle_panel(equipment_panel)
 
 
 func _on_inventory_button_pressed() -> void:
-	pass # Replace with function body.
+	_toggle_panel(inventory_panel)
 
 
 func _on_stats_button_pressed() -> void:
-	pass # Replace with function body.
+	_toggle_panel(stats_panel)
 
 
 func _on_skills_button_pressed() -> void:
-	pass # Replace with function body.
+	_toggle_panel(skills_panel)
+
+
+#Helper Container
+func _toggle_panel(panel: PanelContainer)->void:
+	panel.visible=not panel.visible
+	if panel == equipment_panel and not panel.visible:
+		_hide_item_tooltip()
+
+
+func _wire_equipment_tooltips() -> void:
+	if equipment_panel == null:
+		return
+	equipment_panel.visibility_changed.connect(_on_equipment_panel_visibility_changed)
+	var eq_content := equipment_panel.find_child("EquipmentPanelContent", true, false)
+	if eq_content:
+		if eq_content.has_signal("item_hovered"):
+			eq_content.item_hovered.connect(_show_item_tooltip)
+		if eq_content.has_signal("item_unhovered"):
+			eq_content.item_unhovered.connect(_on_item_unhovered)
+
+
+func _on_equipment_panel_visibility_changed() -> void:
+	if equipment_panel and not equipment_panel.visible:
+		_hide_item_tooltip()
+
+
+func _show_item_tooltip(slot: Control, item_data: Dictionary) -> void:
+	if item_tooltip == null or item_data.is_empty():
+		return
+	_active_slot = slot
+	if tooltip_name:
+		tooltip_name.text = str(item_data.get("name", "Item"))
+		var rcol: Color = item_data.get("rarity_color", Color(1.0, 0.96, 0.88, 1.0))
+		tooltip_name.add_theme_color_override("font_color", rcol)
+	if tooltip_meta:
+		tooltip_meta.text = "%s • %s" % [item_data.get("rarity", "Common"), item_data.get("slot", "Gear")]
+	if tooltip_stats:
+		var stat_lines: Array = item_data.get("stats", [])
+		tooltip_stats.text = "\n".join(PackedStringArray(stat_lines))
+		tooltip_stats.visible = not stat_lines.is_empty()
+	if tooltip_desc:
+		tooltip_desc.text = str(item_data.get("description", ""))
+		tooltip_desc.visible = not tooltip_desc.text.is_empty()
+
+	item_tooltip.visible = true
+	item_tooltip.reset_size()
+	var tsize := item_tooltip.get_combined_minimum_size()
+	item_tooltip.size = tsize
+
+	var srect := slot.get_global_rect()
+	var vp_rect := root_control.get_global_rect()
+	var x := srect.end.x + 10.0
+	if x + tsize.x > vp_rect.size.x - 8.0:
+		x = maxf(8.0, srect.position.x - tsize.x - 10.0)
+	var y := clampf(srect.position.y - 6.0, 8.0, maxf(8.0, vp_rect.size.y - tsize.y - 8.0))
+	item_tooltip.global_position = Vector2(roundf(x), roundf(y))
+
+
+func _on_item_unhovered(slot: Control) -> void:
+	if _active_slot == slot:
+		_hide_item_tooltip()
+
+
+func _hide_item_tooltip() -> void:
+	_active_slot = null
+	if item_tooltip:
+		item_tooltip.visible = false
