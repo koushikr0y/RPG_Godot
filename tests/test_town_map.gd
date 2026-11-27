@@ -69,10 +69,11 @@ func _initialize() -> void:
 		var wdata := water.get_cell_tile_data(bridge_cell)
 		_assert(wdata != null and wdata.get_collision_polygons_count(0) == 0, "Water under bridge has collision at %s" % bridge_cell)
 
-	# Check enemy & boss actors exist
+	# Check enemy & boss actors and HUD exist
 	_assert(town.get_node_or_null("WorldYSort/RuinsSlime1") != null, "Enemy zone actor missing")
 	_assert(town.get_node_or_null("WorldYSort/DesertDragon1") != null, "Desert enemy actor missing")
 	_assert(town.get_node_or_null("WorldYSort/DemonCyclopBoss") != null, "Special enemy zone boss missing")
+	_assert(town.get_node_or_null("HUD") != null, "HUD missing from Town scene")
 
 	print("Results: %d failed" % failed)
 	quit(1 if failed > 0 else 0)

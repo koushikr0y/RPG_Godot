@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://nuno1bo2h3hi"]
+
+[ext_resource type="Script" uid="uid://dpjer7ixj32i1" path="res://scenes/ui/hud.gd" id="1_oj5la"]
+[ext_resource type="Theme" uid="uid://byb7fp7sfixwd" path="res://ui/wood_theme.tres" id="2_gss2c"]
+[ext_resource type="Texture2D" uid="uid://bxc65sl2ptpg3" path="res://Sprites/armor-sheet.png" id="3_h022r"]
+[ext_resource type="Texture2D" uid="uid://cia2cbalqjyso" path="res://Sprites/Bag.png" id="4_4jqwt"]
+[ext_resource type="Texture2D" uid="uid://mm445ygdhav3" path="res://Sprites/stats.png" id="5_kicr4"]
+[ext_resource type="Texture2D" uid="uid://bejrwong3yn7y" path="res://Sprites/Scroll.png" id="6_mj13f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h1do"]
+atlas = ExtResource("3_h022r")
+region = Rect2(0, 0, 32, 32)
+
+[node name="HUD" type="CanvasLayer" unique_id=936275138]
+layer = 10
+script = ExtResource("1_oj5la")
+
+[node name="RootControl" type="Control" parent="." unique_id=1624184834]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_gss2c")
+
+[node name="SafeMargin" type="MarginContainer" parent="RootControl" unique_id=1491787258]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ActionPanel" type="PanelContainer" parent="RootControl/SafeMargin" unique_id=1404127663]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="RootControl/SafeMargin/ActionPanel" unique_id=364258851]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquipmentButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=382929264]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+icon = SubResource("AtlasTexture_0h1do")
+icon_alignment = 1
+expand_icon = true
+
+[node name="InventoryButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=1587536580]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+icon = ExtResource("4_4jqwt")
+icon_alignment = 1
+expand_icon = true
+
+[node name="StatsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=455279415]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+icon = ExtResource("5_kicr4")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SkillsButton" type="Button" parent="RootControl/SafeMargin/ActionPanel/ButtonRow" unique_id=867347951]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+icon = ExtResource("6_mj13f")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HoverBubble" type="PanelContainer" parent="RootControl" unique_id=228414149]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"HoverBubble"
+
+[node name="BubbleLabel" type="Label" parent="RootControl/HoverBubble" unique_id=1822792106]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BubbleLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="RootControl/SafeMargin/ActionPanel/ButtonRow/EquipmentButton" to="." method="_on_equipment_button_pressed"]
+[connection signal="pressed" from="RootControl/SafeMargin/ActionPanel/ButtonRow/InventoryButton" to="." method="_on_inventory_button_pressed"]
+[connection signal="pressed" from="RootControl/SafeMargin/ActionPanel/ButtonRow/StatsButton" to="." method="_on_stats_button_pressed"]
+[connection signal="pressed" from="RootControl/SafeMargin/ActionPanel/ButtonRow/SkillsButton" to="." method="_on_skills_button_pressed"]

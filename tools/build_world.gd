@@ -10,6 +10,7 @@ extends SceneTree
 const TILESET_PATH := "res://tiles/world_tileset.tres"
 const TOWN_SCENE_PATH := "res://scenes/town/town.tscn"
 const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
+const HUD_SCENE_PATH := "res://scenes/ui/hud.tscn"
 
 const MAP_W := 128
 const MAP_H := 84
@@ -587,7 +588,7 @@ func _build_town_scene(ts: TileSet) -> Node2D:
 	_build_world_borders_and_flora(ground, details, cliffs, structs, overhead, biome_grid, dirt_grid, water_grid, rng)
 
 	# ------------------------------------------------------------------
-	# 6. PLAYER SPAWN IN OAKVALE TOWN SQUARE
+	# 6. PLAYER SPAWN IN OAKVALE TOWN SQUARE & HUD OVERLAY
 	# ------------------------------------------------------------------
 	var player_scene := load(PLAYER_SCENE_PATH) as PackedScene
 	if player_scene:
@@ -596,6 +597,13 @@ func _build_town_scene(ts: TileSet) -> Node2D:
 		player.position = Vector2(35 * 16 + 8, 29 * 16 + 8)
 		ysort.add_child(player)
 		player.owner = root
+
+	var hud_scene := load(HUD_SCENE_PATH) as PackedScene
+	if hud_scene:
+		var hud := hud_scene.instantiate()
+		hud.name = "HUD"
+		root.add_child(hud)
+		hud.owner = root
 
 	return root
 
