@@ -1,6 +1,11 @@
 extends CharacterBody2D
 class_name Player
 
+@export_group("Attributes")
+@export var strength: int = 5
+@export var dexterity: int = 5
+@export var intelligence: int = 5
+
 @export_group("Stats")
 @export var max_health: float = 10.0
 @export var max_mana: float = 10.0
@@ -34,6 +39,22 @@ var next_level_exp: float
 
 var curr_level: int = 1
 var curr_points: int = 0
+
+var _base_captured := false
+var _base_strength: int
+var _base_dexterity: int
+var _base_intelligence: int
+var _base_max_health: float
+var _base_max_mana: float
+var _base_move_speed: float
+var _base_damage: float
+var _base_crit_chance: float
+var _base_crit_damage: float
+
+
+func _ready() -> void:
+	add_to_group("player")
+	_capture_base_stats()
 
 func _process(delta: float) -> void:
 	if fsm.curr_state: 
@@ -73,9 +94,72 @@ func level_up()->void:
 	EventBus.on_player_stats_updated.emit()
 
 func setup()->void:
+	_capture_base_stats()
+	_recalculate_stats(true)
 	reset_health()
 	reset_mana()
 	next_level_exp = base_exp
+	EventBus.on_player_created.emit()
+	EventBus.on_player_stats_updated.emit()
+
+
+func allocate_attribute(attr: StringName) -> bool:
+	if curr_points <= 0:
+		return false
+	match attr:
+		&"strength":
+			strength += 1
+		&"dexterity":
+			dexterity += 1
+		&"intelligence":
+			intelligence += 1
+		_:
+			return false
+	curr_points -= 1
+	_recalculate_stats(false)
+	EventBus.on_player_stats_updated.emit()
+	return true
+
+
+func _capture_base_stats() -> void:
+	if _base_captured:
+		return
+	_base_captured = true
+	_base_strength = strength
+	_base_dexterity = dexterity
+	_base_intelligence = intelligence
+	_base_max_health = max_health
+	_base_max_mana = max_mana
+	_base_move_speed = move_speed
+	_base_damage = damage
+	_base_crit_chance = crit_chance
+	_base_crit_damage = crit_damage
+
+
+func _recalculate_stats(initial: bool) -> void:
+	var str_bonus := maxi(0, strength - _base_strength)
+	var dex_bonus := maxi(0, dexterity - _base_dexterity)
+	var int_bonus := maxi(0, intelligence - _base_intelligence)
+
+	var prev_max_hp := max_health
+	var prev_max_mp := max_mana
+
+	max_health = _base_max_health + str_bonus * 2.0
+	damage = _base_damage + str_bonus * 1.5
+	move_speed = _base_move_speed + dex_bonus * 5.0
+	crit_chance = _base_crit_chance + dex_bonus * 2.5
+	max_mana = _base_max_mana + int_bonus * 2.0
+	crit_damage = _base_crit_damage + int_bonus * 10.0
+
+	if not initial and health_component:
+		var hp_gain := maxf(0.0, max_health - prev_max_hp)
+		health_component.max_health = max_health
+		health_component.curr_health = minf(max_health, health_component.curr_health + hp_gain)
+		EventBus.on_player_health_updated.emit(health_component.curr_health, max_health)
+
+		var mp_gain := maxf(0.0, max_mana - prev_max_mp)
+		curr_mana = minf(max_mana, curr_mana + mp_gain)
+		EventBus.on_player_mana_updated.emit(curr_mana, max_mana)
 
 func reset_health()->void:
 	health_component.setup(max_health)

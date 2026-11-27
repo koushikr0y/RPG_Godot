@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/skill_slot.gd" id="1_o1hcj"]
+[ext_resource type="Texture2D" path="res://Sprites/Lock.png" id="2_yu5lf"]
+
+[node name="SkillSlot" type="PanelContainer" unique_id=1664540162]
+custom_minimum_size = Vector2(58, 58)
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("1_o1hcj")
+
+[node name="SkillIcon" type="TextureRect" parent="." unique_id=1109508724]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockDim" type="ColorRect" parent="." unique_id=1745739967]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.06, 0.38)
+
+[node name="LockIcon" type="TextureRect" parent="." unique_id=1912303420]
+unique_name_in_owner = true
+modulate = Color(1, 0.9, 0.55, 1)
+custom_minimum_size = Vector2(20, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_yu5lf")
+expand_mode = 1
+stretch_mode = 5

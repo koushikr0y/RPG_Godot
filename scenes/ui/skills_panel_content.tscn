@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/skills_panel_content.gd" id="1_aved8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skill_slot.tscn" id="2_yq3uo"]
+[ext_resource type="Script" path="res://scenes/ui/skill_slot.gd" id="3_f1ftt"]
+
+[node name="SkillsPanelContent" type="VBoxContainer" unique_id=1646103759]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+script = ExtResource("1_aved8")
+
+[node name="TopStrip" type="HBoxContainer" parent="." unique_id=1048290559]
+layout_mode = 2
+
+[node name="UnlockedLabel" type="Label" parent="TopStrip" unique_id=1808347781]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "Unlocked: 0 / 9"
+
+[node name="TotalSkillsLabel" type="Label" parent="TopStrip" unique_id=530361326]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsHeaderLabel"
+text = "Total: 9"
+horizontal_alignment = 2
+
+[node name="SkillsSep" type="HSeparator" parent="." unique_id=394028140]
+layout_mode = 2
+
+[node name="SkillCenter" type="CenterContainer" parent="." unique_id=1352082540]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SkillGrid" type="GridContainer" parent="SkillCenter" unique_id=1905178545]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="SkillSlot_01" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1664540162 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_02" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1573760331 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_03" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1505402827 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_04" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=380673886 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_05" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=459286679 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_06" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1941409303 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_07" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1577463619 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_08" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1779007534 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")
+
+[node name="SkillSlot_09" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=872171956 instance=ExtResource("2_yq3uo")]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("3_f1ftt")

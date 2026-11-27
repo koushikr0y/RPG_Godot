@@ -14,13 +14,13 @@
 [ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_panel_interior.png" id="11_jucn8"]
 [ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_bg.png" id="12_sp0m2"]
 
-[sub_resource type="FontVariation" id="FontVariation_5re8o"]
+[sub_resource type="FontVariation" id="FontVariation_abmaf"]
 base_font = ExtResource("1_a18sf")
 variation_opentype = {
 "wght": 600
 }
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8s72"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a18sf"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -31,7 +31,7 @@ texture_margin_top = 3.0
 texture_margin_right = 4.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hq3bp"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5re8o"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -42,7 +42,7 @@ texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jc0x0"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8s72"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -53,7 +53,7 @@ texture_margin_top = 3.0
 texture_margin_right = 4.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7tsfa"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hq3bp"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -64,7 +64,7 @@ texture_margin_top = 3.0
 texture_margin_right = 4.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ejsjk"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jc0x0"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -75,7 +75,7 @@ texture_margin_top = 3.0
 texture_margin_right = 4.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qs7t3"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7tsfa"]
 content_margin_left = 14.0
 content_margin_top = 7.0
 content_margin_right = 14.0
@@ -86,7 +86,7 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_81uj7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ejsjk"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
@@ -97,7 +97,7 @@ texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jucn8"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qs7t3"]
 content_margin_left = 14.0
 content_margin_top = 10.0
 content_margin_right = 14.0
@@ -108,7 +108,7 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sp0m2"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_81uj7"]
 content_margin_left = 10.0
 content_margin_top = 10.0
 content_margin_right = 10.0
@@ -119,7 +119,7 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7o0jf"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jucn8"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
@@ -130,19 +130,74 @@ texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
 
-[sub_resource type="FontVariation" id="FontVariation_7bpie"]
+[sub_resource type="FontVariation" id="FontVariation_sp0m2"]
 base_font = ExtResource("1_a18sf")
 variation_opentype = {
 "wght": 700
 }
 
-[sub_resource type="FontVariation" id="FontVariation_60qx7"]
+[sub_resource type="FontVariation" id="FontVariation_7o0jf"]
 base_font = ExtResource("1_a18sf")
 variation_opentype = {
 "wght": 400
 }
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7bpie"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_abmaf")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_60qx7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_a18sf")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pamhp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_5re8o")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ioe1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("4_n8s72")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qwdv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("5_hq3bp")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d500y"]
 content_margin_left = 10.0
 content_margin_top = 7.0
 content_margin_right = 10.0
@@ -153,7 +208,7 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ioe1"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gmdo"]
 content_margin_left = 10.0
 content_margin_top = 10.0
 content_margin_right = 10.0
@@ -164,7 +219,7 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qwdv"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xomcc"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -176,65 +231,92 @@ texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
 [resource]
-default_font = SubResource("FontVariation_60qx7")
+default_font = SubResource("FontVariation_7o0jf")
 default_font_size = 18
 BubbleLabel/base_type = &"Label"
 BubbleLabel/colors/font_color = Color(0.18, 0.11, 0.08, 1)
 BubbleLabel/font_sizes/font_size = 17
-BubbleLabel/fonts/font = SubResource("FontVariation_5re8o")
+BubbleLabel/fonts/font = SubResource("FontVariation_abmaf")
 Button/colors/font_color = Color(1, 0.965, 0.89, 1)
 Button/colors/font_outline_color = Color(0.17, 0.09, 0.06, 1)
 Button/constants/icon_max_width = 36
 Button/constants/outline_size = 3
 Button/font_sizes/font_size = 17
-Button/fonts/font = SubResource("FontVariation_5re8o")
-Button/styles/disabled = SubResource("StyleBoxTexture_n8s72")
-Button/styles/focus = SubResource("StyleBoxTexture_hq3bp")
-Button/styles/hover = SubResource("StyleBoxTexture_jc0x0")
-Button/styles/normal = SubResource("StyleBoxTexture_7tsfa")
-Button/styles/pressed = SubResource("StyleBoxTexture_ejsjk")
+Button/fonts/font = SubResource("FontVariation_abmaf")
+Button/styles/disabled = SubResource("StyleBoxTexture_a18sf")
+Button/styles/focus = SubResource("StyleBoxTexture_5re8o")
+Button/styles/hover = SubResource("StyleBoxTexture_n8s72")
+Button/styles/normal = SubResource("StyleBoxTexture_hq3bp")
+Button/styles/pressed = SubResource("StyleBoxTexture_jc0x0")
 HoverBubble/base_type = &"PanelContainer"
-HoverBubble/styles/panel = SubResource("StyleBoxTexture_qs7t3")
+HoverBubble/styles/panel = SubResource("StyleBoxTexture_7tsfa")
 InventorySlot/base_type = &"PanelContainer"
-InventorySlot/styles/panel = SubResource("StyleBoxTexture_81uj7")
+InventorySlot/styles/panel = SubResource("StyleBoxTexture_ejsjk")
 ItemTooltip/base_type = &"PanelContainer"
-ItemTooltip/styles/panel = SubResource("StyleBoxTexture_jucn8")
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_sp0m2")
+ItemTooltip/styles/panel = SubResource("StyleBoxTexture_qs7t3")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_81uj7")
 PortraitFrame/base_type = &"PanelContainer"
-PortraitFrame/styles/panel = SubResource("StyleBoxTexture_7o0jf")
+PortraitFrame/styles/panel = SubResource("StyleBoxTexture_jucn8")
 SlotCountLabel/base_type = &"Label"
 SlotCountLabel/colors/font_color = Color(1, 0.97, 0.9, 1)
 SlotCountLabel/colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
 SlotCountLabel/constants/outline_size = 3
 SlotCountLabel/font_sizes/font_size = 14
-SlotCountLabel/fonts/font = SubResource("FontVariation_7bpie")
+SlotCountLabel/fonts/font = SubResource("FontVariation_sp0m2")
+StatsAttrName/base_type = &"Label"
+StatsAttrName/colors/font_color = Color(0.96, 0.93, 0.86, 1)
+StatsAttrName/font_sizes/font_size = 16
+StatsAttrName/fonts/font = SubResource("FontVariation_abmaf")
+StatsAttrValue/base_type = &"Label"
+StatsAttrValue/colors/font_color = Color(1, 0.88, 0.45, 1)
+StatsAttrValue/font_sizes/font_size = 17
+StatsAttrValue/fonts/font = SubResource("FontVariation_sp0m2")
+StatsDerivedKey/base_type = &"Label"
+StatsDerivedKey/colors/font_color = Color(0.84, 0.8, 0.72, 1)
+StatsDerivedKey/font_sizes/font_size = 14
+StatsDerivedKey/fonts/font = SubResource("FontVariation_7o0jf")
+StatsDerivedVal/base_type = &"Label"
+StatsDerivedVal/colors/font_color = Color(0.62, 0.96, 0.68, 1)
+StatsDerivedVal/font_sizes/font_size = 14
+StatsDerivedVal/fonts/font = SubResource("FontVariation_sp0m2")
+StatsHeaderLabel/base_type = &"Label"
+StatsHeaderLabel/colors/font_color = Color(1, 0.96, 0.88, 1)
+StatsHeaderLabel/font_sizes/font_size = 17
+StatsHeaderLabel/fonts/font = SubResource("FontVariation_sp0m2")
+StatsPlusBtn/base_type = &"Button"
+StatsPlusBtn/constants/icon_max_width = 16
+StatsPlusBtn/styles/disabled = SubResource("StyleBoxTexture_7bpie")
+StatsPlusBtn/styles/focus = SubResource("StyleBoxTexture_60qx7")
+StatsPlusBtn/styles/hover = SubResource("StyleBoxTexture_pamhp")
+StatsPlusBtn/styles/normal = SubResource("StyleBoxTexture_8ioe1")
+StatsPlusBtn/styles/pressed = SubResource("StyleBoxTexture_5qwdv")
 TooltipDesc/base_type = &"Label"
 TooltipDesc/colors/font_color = Color(0.92, 0.88, 0.8, 1)
 TooltipDesc/font_sizes/font_size = 14
-TooltipDesc/fonts/font = SubResource("FontVariation_60qx7")
+TooltipDesc/fonts/font = SubResource("FontVariation_7o0jf")
 TooltipMeta/base_type = &"Label"
 TooltipMeta/colors/font_color = Color(0.95, 0.82, 0.54, 1)
 TooltipMeta/font_sizes/font_size = 15
-TooltipMeta/fonts/font = SubResource("FontVariation_5re8o")
+TooltipMeta/fonts/font = SubResource("FontVariation_abmaf")
 TooltipStats/base_type = &"Label"
 TooltipStats/colors/font_color = Color(0.56, 0.96, 0.62, 1)
 TooltipStats/font_sizes/font_size = 15
-TooltipStats/fonts/font = SubResource("FontVariation_5re8o")
+TooltipStats/fonts/font = SubResource("FontVariation_abmaf")
 TooltipTitle/base_type = &"Label"
 TooltipTitle/colors/font_color = Color(1, 0.96, 0.88, 1)
 TooltipTitle/colors/font_outline_color = Color(0.1, 0.06, 0.04, 1)
 TooltipTitle/constants/outline_size = 3
 TooltipTitle/font_sizes/font_size = 18
-TooltipTitle/fonts/font = SubResource("FontVariation_7bpie")
+TooltipTitle/fonts/font = SubResource("FontVariation_sp0m2")
 WindowHeader/base_type = &"PanelContainer"
-WindowHeader/styles/panel = SubResource("StyleBoxTexture_pamhp")
+WindowHeader/styles/panel = SubResource("StyleBoxTexture_d500y")
 WindowPanel/base_type = &"PanelContainer"
-WindowPanel/styles/panel = SubResource("StyleBoxTexture_8ioe1")
+WindowPanel/styles/panel = SubResource("StyleBoxTexture_4gmdo")
 WindowTitleLabel/base_type = &"Label"
 WindowTitleLabel/colors/font_color = Color(1, 0.965, 0.89, 1)
 WindowTitleLabel/colors/font_outline_color = Color(0.17, 0.09, 0.06, 1)
 WindowTitleLabel/constants/outline_size = 4
 WindowTitleLabel/font_sizes/font_size = 20
-WindowTitleLabel/fonts/font = SubResource("FontVariation_7bpie")
+WindowTitleLabel/fonts/font = SubResource("FontVariation_sp0m2")
 WindowWell/base_type = &"PanelContainer"
-WindowWell/styles/panel = SubResource("StyleBoxTexture_5qwdv")
+WindowWell/styles/panel = SubResource("StyleBoxTexture_xomcc")

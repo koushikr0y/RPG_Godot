@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/skill_hotbar_slot.gd" id="1_eve5h"]
+[ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png" id="2_834yd"]
+
+[node name="SkillHotbarSlot" type="PanelContainer" unique_id=1199685089]
+custom_minimum_size = Vector2(56, 56)
+focus_mode = 2
+theme_type_variation = &"InventorySlot"
+script = ExtResource("1_eve5h")
+
+[node name="SkillIcon" type="TextureRect" parent="." unique_id=980371933]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyCap" type="TextureRect" parent="." unique_id=2058309840]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=175323860]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.9, 0.5, 0.95)
+layout_mode = 2
+texture = ExtResource("2_834yd")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3

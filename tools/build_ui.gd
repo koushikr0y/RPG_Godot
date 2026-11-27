@@ -13,6 +13,10 @@ const INVENTORY_SLOT_PATH := "res://scenes/ui/inventory_slot.tscn"
 const INVENTORY_GRID_PATH := "res://scenes/ui/inventory_grid.tscn"
 const EQUIPMENT_SLOT_PATH := "res://scenes/ui/equipment_slot.tscn"
 const EQUIPMENT_CONTENT_PATH := "res://scenes/ui/equipment_panel_content.tscn"
+const STATS_CONTENT_PATH := "res://scenes/ui/stats_panel_content.tscn"
+const SKILL_SLOT_PATH := "res://scenes/ui/skill_slot.tscn"
+const SKILLS_CONTENT_PATH := "res://scenes/ui/skills_panel_content.tscn"
+const SKILL_HOTBAR_SLOT_PATH := "res://scenes/ui/skill_hotbar_slot.tscn"
 const HUD_SCENE_PATH := "res://scenes/ui/hud.tscn"
 const RPG_FONT_PATH := "res://ui/fonts/PixelifySans.ttf"
 
@@ -48,14 +52,34 @@ func _initialize() -> void:
 		quit(1)
 		return
 
-	var saved_panel := load(WINDOW_PANEL_PATH) as PackedScene
-	var saved_grid := load(INVENTORY_GRID_PATH) as PackedScene
-	var saved_eq_content := load(EQUIPMENT_CONTENT_PATH) as PackedScene
-	if not _save_packed(_build_hud(saved_theme, saved_panel, saved_grid, saved_eq_content), HUD_SCENE_PATH):
+	if not _save_packed(_build_stats_content(), STATS_CONTENT_PATH):
 		quit(1)
 		return
 
-	print("Built theme, window_panel, inventory, equipment, and hud")
+	if not _save_packed(_build_skill_slot(), SKILL_SLOT_PATH):
+		quit(1)
+		return
+
+	var saved_skill_slot := load(SKILL_SLOT_PATH) as PackedScene
+	if not _save_packed(_build_skills_content(saved_skill_slot), SKILLS_CONTENT_PATH):
+		quit(1)
+		return
+
+	if not _save_packed(_build_skill_hotbar_slot(), SKILL_HOTBAR_SLOT_PATH):
+		quit(1)
+		return
+
+	var saved_panel := load(WINDOW_PANEL_PATH) as PackedScene
+	var saved_grid := load(INVENTORY_GRID_PATH) as PackedScene
+	var saved_eq_content := load(EQUIPMENT_CONTENT_PATH) as PackedScene
+	var saved_stats_content := load(STATS_CONTENT_PATH) as PackedScene
+	var saved_skills_content := load(SKILLS_CONTENT_PATH) as PackedScene
+	var saved_hotbar_slot := load(SKILL_HOTBAR_SLOT_PATH) as PackedScene
+	if not _save_packed(_build_hud(saved_theme, saved_panel, saved_grid, saved_eq_content, saved_stats_content, saved_skills_content, saved_hotbar_slot), HUD_SCENE_PATH):
+		quit(1)
+		return
+
+	print("Built theme, window_panel, inventory, equipment, stats, skills, and hud")
 	quit(0)
 
 
@@ -195,6 +219,40 @@ func _build_theme() -> Theme:
 	theme.set_font("font", "TooltipDesc", regular_font)
 	theme.set_color("font_color", "TooltipDesc", Color(0.92, 0.88, 0.8, 1.0))
 	theme.set_font_size("font_size", "TooltipDesc", 14)
+
+	# Stats Panel typography & compact + buttons
+	theme.set_type_variation("StatsHeaderLabel", "Label")
+	theme.set_font("font", "StatsHeaderLabel", bold_font)
+	theme.set_color("font_color", "StatsHeaderLabel", Color(1.0, 0.96, 0.88, 1.0))
+	theme.set_font_size("font_size", "StatsHeaderLabel", 17)
+
+	theme.set_type_variation("StatsAttrName", "Label")
+	theme.set_font("font", "StatsAttrName", semibold_font)
+	theme.set_color("font_color", "StatsAttrName", Color(0.96, 0.93, 0.86, 1.0))
+	theme.set_font_size("font_size", "StatsAttrName", 16)
+
+	theme.set_type_variation("StatsAttrValue", "Label")
+	theme.set_font("font", "StatsAttrValue", bold_font)
+	theme.set_color("font_color", "StatsAttrValue", Color(1.0, 0.88, 0.45, 1.0))
+	theme.set_font_size("font_size", "StatsAttrValue", 17)
+
+	theme.set_type_variation("StatsDerivedKey", "Label")
+	theme.set_font("font", "StatsDerivedKey", regular_font)
+	theme.set_color("font_color", "StatsDerivedKey", Color(0.84, 0.8, 0.72, 1.0))
+	theme.set_font_size("font_size", "StatsDerivedKey", 14)
+
+	theme.set_type_variation("StatsDerivedVal", "Label")
+	theme.set_font("font", "StatsDerivedVal", bold_font)
+	theme.set_color("font_color", "StatsDerivedVal", Color(0.62, 0.96, 0.68, 1.0))
+	theme.set_font_size("font_size", "StatsDerivedVal", 14)
+
+	theme.set_type_variation("StatsPlusBtn", "Button")
+	theme.set_stylebox("normal", "StatsPlusBtn", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/button_normal.png", 4.0, 3.0, 4.0, 4.0))
+	theme.set_stylebox("hover", "StatsPlusBtn", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/button_hover.png", 4.0, 3.0, 4.0, 4.0))
+	theme.set_stylebox("pressed", "StatsPlusBtn", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/button_pressed.png", 4.0, 3.0, 4.0, 4.0))
+	theme.set_stylebox("disabled", "StatsPlusBtn", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/button_disabled.png", 4.0, 3.0, 4.0, 4.0))
+	theme.set_stylebox("focus", "StatsPlusBtn", _make_nine_patch("res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png", 3.0, 3.0, 0.0, 0.0))
+	theme.set_constant("icon_max_width", "StatsPlusBtn", 16)
 
 	theme.set_font("font", "Button", semibold_font)
 	theme.set_font_size("font_size", "Button", 17)
@@ -453,11 +511,313 @@ func _make_eq_slot(eq_slot_scene: PackedScene, node_name: String, slot_type: Str
 	return slot
 
 
+func _build_stats_content() -> VBoxContainer:
+	var root := VBoxContainer.new()
+	root.name = "StatsPanelContent"
+	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_theme_constant_override("separation", 6)
+	root.set_script(load("res://scenes/ui/stats_panel_content.gd"))
+
+	var top_strip := HBoxContainer.new()
+	top_strip.name = "TopStrip"
+	root.add_child(top_strip)
+	top_strip.owner = root
+
+	var lvl := Label.new()
+	lvl.name = "LevelLabel"
+	lvl.unique_name_in_owner = true
+	lvl.text = "Lv. 1"
+	lvl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lvl.theme_type_variation = &"StatsHeaderLabel"
+	top_strip.add_child(lvl)
+	lvl.owner = root
+
+	var pts := Label.new()
+	pts.name = "PointsLabel"
+	pts.unique_name_in_owner = true
+	pts.text = "Points: 0"
+	pts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	pts.theme_type_variation = &"StatsHeaderLabel"
+	top_strip.add_child(pts)
+	pts.owner = root
+
+	var sep1 := HSeparator.new()
+	sep1.name = "AttrSep"
+	root.add_child(sep1)
+	sep1.owner = root
+
+	var attr_box := VBoxContainer.new()
+	attr_box.name = "AttributesBox"
+	attr_box.add_theme_constant_override("separation", 5)
+	root.add_child(attr_box)
+	attr_box.owner = root
+
+	var plus_tex := load("res://Sprites/Plus.png") as Texture2D
+	var attr_defs := [
+		["Strength", "StrValueLabel", "StrPlusBtn"],
+		["Dexterity", "DexValueLabel", "DexPlusBtn"],
+		["Intelligence", "IntValueLabel", "IntPlusBtn"],
+	]
+	for entry: Array in attr_defs:
+		var attr_name: String = entry[0]
+		var val_name: String = entry[1]
+		var btn_name: String = entry[2]
+
+		var row := HBoxContainer.new()
+		row.name = "%sRow" % attr_name
+		row.add_theme_constant_override("separation", 8)
+		attr_box.add_child(row)
+		row.owner = root
+
+		var k := Label.new()
+		k.name = "%sLabel" % attr_name
+		k.text = attr_name
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		k.theme_type_variation = &"StatsAttrName"
+		row.add_child(k)
+		k.owner = root
+
+		var v := Label.new()
+		v.name = val_name
+		v.unique_name_in_owner = true
+		v.text = "5"
+		v.custom_minimum_size = Vector2(30, 0)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		v.theme_type_variation = &"StatsAttrValue"
+		row.add_child(v)
+		v.owner = root
+
+		var pbtn := Button.new()
+		pbtn.name = btn_name
+		pbtn.unique_name_in_owner = true
+		pbtn.icon = plus_tex
+		pbtn.expand_icon = true
+		pbtn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pbtn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+		pbtn.custom_minimum_size = Vector2(28, 28)
+		pbtn.disabled = true
+		pbtn.theme_type_variation = &"StatsPlusBtn"
+		row.add_child(pbtn)
+		pbtn.owner = root
+
+	var sep2 := HSeparator.new()
+	sep2.name = "CombatSep"
+	root.add_child(sep2)
+	sep2.owner = root
+
+	var grid := GridContainer.new()
+	grid.name = "CombatStatsGrid"
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 6)
+	root.add_child(grid)
+	grid.owner = root
+
+	var derived_defs := [
+		["HP", "HpValueLabel", "10/10"],
+		["MP", "MpValueLabel", "10/10"],
+		["DMG", "DmgValueLabel", "5"],
+		["SPD", "SpdValueLabel", "60"],
+		["CRIT", "CritValueLabel", "0%"],
+		["CDMG", "CdmgValueLabel", "0%"],
+	]
+	for dentry: Array in derived_defs:
+		var cell := HBoxContainer.new()
+		cell.name = "%sCell" % dentry[0]
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(cell)
+		cell.owner = root
+
+		var dk := Label.new()
+		dk.name = "%sKey" % dentry[0]
+		dk.text = dentry[0]
+		dk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dk.theme_type_variation = &"StatsDerivedKey"
+		cell.add_child(dk)
+		dk.owner = root
+
+		var dv := Label.new()
+		dv.name = dentry[1]
+		dv.unique_name_in_owner = true
+		dv.text = dentry[2]
+		dv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		dv.theme_type_variation = &"StatsDerivedVal"
+		cell.add_child(dv)
+		dv.owner = root
+
+	return root
+
+
+func _build_skill_slot() -> PanelContainer:
+	var slot := PanelContainer.new()
+	slot.name = "SkillSlot"
+	slot.custom_minimum_size = Vector2(58, 58)
+	slot.focus_mode = Control.FOCUS_ALL
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	slot.theme_type_variation = &"InventorySlot"
+	slot.set_script(load("res://scenes/ui/skill_slot.gd"))
+
+	var icon := TextureRect.new()
+	icon.name = "SkillIcon"
+	icon.unique_name_in_owner = true
+	icon.custom_minimum_size = Vector2(42, 42)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(icon)
+	icon.owner = slot
+
+	var dim := ColorRect.new()
+	dim.name = "LockDim"
+	dim.unique_name_in_owner = true
+	dim.color = Color(0.05, 0.04, 0.06, 0.38)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(dim)
+	dim.owner = slot
+
+	var lock_rect := TextureRect.new()
+	lock_rect.name = "LockIcon"
+	lock_rect.unique_name_in_owner = true
+	lock_rect.texture = load("res://Sprites/Lock.png")
+	lock_rect.modulate = Color(1.0, 0.9, 0.55, 1.0)
+	lock_rect.custom_minimum_size = Vector2(20, 22)
+	lock_rect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	lock_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	lock_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	lock_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	lock_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(lock_rect)
+	lock_rect.owner = slot
+
+	return slot
+
+
+func _build_skills_content(skill_slot_scene: PackedScene) -> VBoxContainer:
+	var root := VBoxContainer.new()
+	root.name = "SkillsPanelContent"
+	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_theme_constant_override("separation", 6)
+	root.set_script(load("res://scenes/ui/skills_panel_content.gd"))
+
+	var top_strip := HBoxContainer.new()
+	top_strip.name = "TopStrip"
+	root.add_child(top_strip)
+	top_strip.owner = root
+
+	var unlocked := Label.new()
+	unlocked.name = "UnlockedLabel"
+	unlocked.unique_name_in_owner = true
+	unlocked.text = "Unlocked: 0 / 9"
+	unlocked.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	unlocked.theme_type_variation = &"StatsDerivedKey"
+	top_strip.add_child(unlocked)
+	unlocked.owner = root
+
+	var total_lbl := Label.new()
+	total_lbl.name = "TotalSkillsLabel"
+	total_lbl.unique_name_in_owner = true
+	total_lbl.text = "Total: 9"
+	total_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	total_lbl.theme_type_variation = &"StatsHeaderLabel"
+	top_strip.add_child(total_lbl)
+	total_lbl.owner = root
+
+	var sep := HSeparator.new()
+	sep.name = "SkillsSep"
+	root.add_child(sep)
+	sep.owner = root
+
+	var center := CenterContainer.new()
+	center.name = "SkillCenter"
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(center)
+	center.owner = root
+
+	var grid := GridContainer.new()
+	grid.name = "SkillGrid"
+	grid.unique_name_in_owner = true
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 10)
+	center.add_child(grid)
+	grid.owner = root
+
+	for i in 9:
+		var slot := skill_slot_scene.instantiate()
+		slot.name = "SkillSlot_%02d" % (i + 1)
+		grid.add_child(slot)
+		slot.owner = root
+
+	return root
+
+
+func _build_skill_hotbar_slot() -> PanelContainer:
+	var slot := PanelContainer.new()
+	slot.name = "SkillHotbarSlot"
+	slot.custom_minimum_size = Vector2(56, 56)
+	slot.focus_mode = Control.FOCUS_ALL
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	slot.theme_type_variation = &"InventorySlot"
+	slot.set_script(load("res://scenes/ui/skill_hotbar_slot.gd"))
+
+	var icon := TextureRect.new()
+	icon.name = "SkillIcon"
+	icon.unique_name_in_owner = true
+	icon.custom_minimum_size = Vector2(38, 38)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(icon)
+	icon.owner = slot
+
+	var key_cap := TextureRect.new()
+	key_cap.name = "KeyCap"
+	key_cap.unique_name_in_owner = true
+	key_cap.custom_minimum_size = Vector2(18, 18)
+	key_cap.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	key_cap.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	key_cap.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	key_cap.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	key_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(key_cap)
+	key_cap.owner = slot
+
+	var hover_frame := NinePatchRect.new()
+	hover_frame.name = "HoverFrame"
+	hover_frame.unique_name_in_owner = true
+	hover_frame.visible = false
+	hover_frame.texture = load("res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png")
+	hover_frame.patch_margin_left = 3
+	hover_frame.patch_margin_right = 3
+	hover_frame.patch_margin_top = 3
+	hover_frame.patch_margin_bottom = 3
+	hover_frame.modulate = Color(1.0, 0.9, 0.5, 0.95)
+	hover_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(hover_frame)
+	hover_frame.owner = slot
+
+	return slot
+
+
 func _build_hud(
 	theme: Theme,
 	panel_scene: PackedScene,
 	inventory_grid_scene: PackedScene,
-	equipment_content_scene: PackedScene
+	equipment_content_scene: PackedScene,
+	stats_content_scene: PackedScene,
+	skills_content_scene: PackedScene,
+	hotbar_slot_scene: PackedScene
 ) -> CanvasLayer:
 	var hud := CanvasLayer.new()
 	hud.name = "HUD"
@@ -503,8 +863,8 @@ func _build_hud(
 	var defs := [
 		["Equipment", equip_icon, equipment_content_scene],
 		["Inventory", load("res://Sprites/Bag.png"), inventory_grid_scene],
-		["Stats", load("res://Sprites/stats.png"), null],
-		["Skills", load("res://Sprites/Scroll.png"), null],
+		["Stats", load("res://Sprites/stats.png"), stats_content_scene],
+		["Skills", load("res://Sprites/Scroll.png"), skills_content_scene],
 	]
 
 	for entry: Array in defs:
@@ -534,6 +894,40 @@ func _build_hud(
 	safe_margin.add_theme_constant_override("margin_bottom", 16)
 	root_ctrl.add_child(safe_margin)
 	safe_margin.owner = hud
+
+	var hotbar_margin := MarginContainer.new()
+	hotbar_margin.name = "HotbarMargin"
+	hotbar_margin.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	hotbar_margin.grow_horizontal = Control.GROW_DIRECTION_END
+	hotbar_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	hotbar_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hotbar_margin.add_theme_constant_override("margin_left", 16)
+	hotbar_margin.add_theme_constant_override("margin_top", 16)
+	hotbar_margin.add_theme_constant_override("margin_right", 16)
+	hotbar_margin.add_theme_constant_override("margin_bottom", 16)
+	root_ctrl.add_child(hotbar_margin)
+	hotbar_margin.owner = hud
+
+	var hotbar_panel := PanelContainer.new()
+	hotbar_panel.name = "SkillHotbarPanel"
+	hotbar_panel.unique_name_in_owner = true
+	hotbar_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	hotbar_panel.set_script(load("res://scenes/ui/skill_hotbar.gd"))
+	hotbar_margin.add_child(hotbar_panel)
+	hotbar_panel.owner = hud
+
+	var hotbar_row := HBoxContainer.new()
+	hotbar_row.name = "HotbarRow"
+	hotbar_row.unique_name_in_owner = true
+	hotbar_row.add_theme_constant_override("separation", 8)
+	hotbar_panel.add_child(hotbar_row)
+	hotbar_row.owner = hud
+
+	for i in 4:
+		var hslot := hotbar_slot_scene.instantiate()
+		hslot.name = "HotbarSlot_%d" % (i + 1)
+		hotbar_row.add_child(hslot)
+		hslot.owner = hud
 
 	var panel := PanelContainer.new()
 	panel.name = "ActionPanel"

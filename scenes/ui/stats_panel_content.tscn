@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/stats_panel_content.gd" id="1_6fhhm"]
+[ext_resource type="Texture2D" path="res://Sprites/Plus.png" id="2_ao8l3"]
+
+[node name="StatsPanelContent" type="VBoxContainer" unique_id=659904424]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+script = ExtResource("1_6fhhm")
+
+[node name="TopStrip" type="HBoxContainer" parent="." unique_id=1554257209]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="TopStrip" unique_id=673308901]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsHeaderLabel"
+text = "Lv. 1"
+
+[node name="PointsLabel" type="Label" parent="TopStrip" unique_id=1329060619]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsHeaderLabel"
+text = "Points: 0"
+horizontal_alignment = 2
+
+[node name="AttrSep" type="HSeparator" parent="." unique_id=898675631]
+layout_mode = 2
+
+[node name="AttributesBox" type="VBoxContainer" parent="." unique_id=1458377806]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="StrengthRow" type="HBoxContainer" parent="AttributesBox" unique_id=1257826760]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StrengthLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=952063881]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsAttrName"
+text = "Strength"
+vertical_alignment = 1
+
+[node name="StrValueLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=250610284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"StatsAttrValue"
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="StrPlusBtn" type="Button" parent="AttributesBox/StrengthRow" unique_id=44602706]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"StatsPlusBtn"
+disabled = true
+icon = ExtResource("2_ao8l3")
+icon_alignment = 1
+expand_icon = true
+
+[node name="DexterityRow" type="HBoxContainer" parent="AttributesBox" unique_id=604527097]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DexterityLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=1550461595]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsAttrName"
+text = "Dexterity"
+vertical_alignment = 1
+
+[node name="DexValueLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=2023396183]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"StatsAttrValue"
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DexPlusBtn" type="Button" parent="AttributesBox/DexterityRow" unique_id=4044934]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"StatsPlusBtn"
+disabled = true
+icon = ExtResource("2_ao8l3")
+icon_alignment = 1
+expand_icon = true
+
+[node name="IntelligenceRow" type="HBoxContainer" parent="AttributesBox" unique_id=1189567815]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IntelligenceLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=1693791747]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsAttrName"
+text = "Intelligence"
+vertical_alignment = 1
+
+[node name="IntValueLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=1360411468]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"StatsAttrValue"
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="IntPlusBtn" type="Button" parent="AttributesBox/IntelligenceRow" unique_id=699893090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"StatsPlusBtn"
+disabled = true
+icon = ExtResource("2_ao8l3")
+icon_alignment = 1
+expand_icon = true
+
+[node name="CombatSep" type="HSeparator" parent="." unique_id=195661802]
+layout_mode = 2
+
+[node name="CombatStatsGrid" type="GridContainer" parent="." unique_id=649827701]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="HPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=414775048]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HPKey" type="Label" parent="CombatStatsGrid/HPCell" unique_id=774076549]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "HP"
+
+[node name="HpValueLabel" type="Label" parent="CombatStatsGrid/HPCell" unique_id=210994171]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "10/10"
+horizontal_alignment = 2
+
+[node name="MPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=334080638]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MPKey" type="Label" parent="CombatStatsGrid/MPCell" unique_id=1769622266]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "MP"
+
+[node name="MpValueLabel" type="Label" parent="CombatStatsGrid/MPCell" unique_id=931248544]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "10/10"
+horizontal_alignment = 2
+
+[node name="DMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=248129562]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DMGKey" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=497466170]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "DMG"
+
+[node name="DmgValueLabel" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=958988780]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "5"
+horizontal_alignment = 2
+
+[node name="SPDCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=441173583]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SPDKey" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=2084453672]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "SPD"
+
+[node name="SpdValueLabel" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=1936973608]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "60"
+horizontal_alignment = 2
+
+[node name="CRITCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=1257100521]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CRITKey" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=2120459304]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "CRIT"
+
+[node name="CritValueLabel" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=280003351]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "0%"
+horizontal_alignment = 2
+
+[node name="CDMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=655820904]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CDMGKey" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=862353676]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatsDerivedKey"
+text = "CDMG"
+
+[node name="CdmgValueLabel" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=1660037380]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatsDerivedVal"
+text = "0%"
+horizontal_alignment = 2

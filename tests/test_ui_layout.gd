@@ -129,17 +129,68 @@ func _initialize() -> void:
 				_assert(slot_rects["ChestSlot"].position.y < slot_rects["LegsSlot"].position.y, "Chest must be above Legs")
 				_assert(slot_rects["SwordSlot"].position.x < slot_rects["RingSlot"].position.x, "Sword must be left of Ring")
 
-			# Test opening all 4 panels together without clipping or colliding with ActionPanel
+			# Verify StatsPanel children fit cleanly inside StatsPanel bounds when open
+			var stats_p := shelf.get_child(2) as Control
+			stats_p.visible = true
+			await process_frame
+			await process_frame
+			var st_r := stats_p.get_global_rect()
+			for child_ctrl in stats_p.find_children("*", "Control", true, false):
+				var cc := child_ctrl as Control
+				if cc.is_visible_in_tree():
+					_assert(st_r.encloses(cc.get_global_rect()), "%s overflows StatsPanel at %s: %s vs %s" % [cc.name, sz, cc.get_global_rect(), st_r])
+
+			# Verify SkillsPanel has 9 locked skills in a 3x3 grid, total count labels, and working hover tooltip
+			var skills_p := shelf.get_child(3) as Control
+			skills_p.visible = true
+			await process_frame
+			await process_frame
+			var sk_r := skills_p.get_global_rect()
+			var sk_grid := skills_p.find_child("SkillGrid", true, false) as GridContainer
+			var sk_total := skills_p.find_child("TotalSkillsLabel", true, false) as Label
+			var sk_unlocked := skills_p.find_child("UnlockedLabel", true, false) as Label
+			_assert(sk_grid != null and sk_total != null and sk_unlocked != null, "SkillsPanel nodes missing at %s" % sz)
+			if sk_grid and sk_total and sk_unlocked:
+				_assert(sk_grid.columns == 3 and sk_grid.get_child_count() == 9, "Skills grid must be 3x3 (9 skills)")
+				_assert(sk_total.text == "Total: 9", "TotalSkillsLabel mismatch: %s" % sk_total.text)
+				_assert(sk_unlocked.text == "Unlocked: 0 / 9", "UnlockedLabel mismatch: %s" % sk_unlocked.text)
+				for s_child in sk_grid.get_children():
+					var sk_slot := s_child as PanelContainer
+					var lock_ico := sk_slot.find_child("LockIcon", true, false) as TextureRect
+					_assert(bool(sk_slot.get("locked")), "%s must default to locked" % sk_slot.name)
+					_assert(lock_ico != null and lock_ico.visible, "%s lock icon must be visible" % sk_slot.name)
+					_assert(sk_r.encloses(sk_slot.get_global_rect()), "%s overflows SkillsPanel at %s" % [sk_slot.name, sz])
+					if item_tooltip:
+						sk_slot.mouse_entered.emit()
+						await process_frame
+						_assert(item_tooltip.visible, "ItemTooltip did not open on %s hover" % sk_slot.name)
+						_assert(screen.encloses(item_tooltip.get_global_rect()), "Skill tooltip clipped off-screen at %s" % sz)
+						sk_slot.mouse_exited.emit()
+						await process_frame
+						_assert(not item_tooltip.visible, "Skill tooltip did not hide after mouse_exited")
+
+			# Test opening all 4 panels together without clipping or colliding with ActionPanel or SkillHotbarPanel
+			var hotbar_margin := hud.get_node_or_null("RootControl/HotbarMargin") as MarginContainer
+			var hotbar_panel := hud.get_node_or_null("RootControl/HotbarMargin/SkillHotbarPanel") as PanelContainer
+			var hotbar_row := hud.get_node_or_null("RootControl/HotbarMargin/SkillHotbarPanel/HotbarRow") as HBoxContainer
+			_assert(hotbar_margin != null and hotbar_panel != null and hotbar_row != null, "Bottom-left SkillHotbar nodes missing at %s" % sz)
+			if hotbar_margin and hotbar_panel and hotbar_row:
+				_assert(hotbar_margin.mouse_filter == Control.MOUSE_FILTER_IGNORE, "HotbarMargin must ignore mouse")
+				_assert(hotbar_panel.visible, "SkillHotbarPanel must be visible")
+
 			for child in shelf.get_children():
 				(child as Control).visible = true
 			await process_frame
 			await process_frame
 			var action_rect := panel.get_global_rect()
+			var hotbar_rect := hotbar_panel.get_global_rect() if hotbar_panel else Rect2()
 			for child in shelf.get_children():
 				var cp := child as Control
 				var cr := cp.get_global_rect()
 				_assert(screen.encloses(cr), "%s off-screen when all 4 open at %s: %s" % [cp.name, sz, cr])
 				_assert(not cr.intersects(action_rect), "%s overlaps ActionPanel at %s" % [cp.name, sz])
+				if hotbar_panel:
+					_assert(not cr.intersects(hotbar_rect), "%s overlaps SkillHotbarPanel at %s" % [cp.name, sz])
 			if sz.x >= 1280:
 				var prev_p_right := -1.0
 				for child in shelf.get_children():
@@ -159,6 +210,39 @@ func _initialize() -> void:
 			var pr := panel.get_global_rect()
 			_assert(pr.end.x >= float(sz.x) - 32.0 and pr.get_center().x > float(sz.x) * 0.5, "Panel not anchored to right edge at %s: %s" % [sz, pr])
 			_assert(pr.end.y >= float(sz.y) - 32.0 and pr.position.y > float(sz.y) * 0.7, "Panel not anchored to bottom edge at %s: %s" % [sz, pr])
+
+			# Verify bottom-left SkillHotbarPanel anchoring, 4 slots with 1-4 keycaps, hover frame, and ItemTooltip
+			if hotbar_panel and hotbar_row:
+				var hr := hotbar_panel.get_global_rect()
+				_assert(hr.position.x <= 32.0 and hr.get_center().x < float(sz.x) * 0.5, "SkillHotbarPanel not anchored left at %s: %s" % [sz, hr])
+				_assert(hr.end.y >= float(sz.y) - 32.0 and hr.position.y > float(sz.y) * 0.7, "SkillHotbarPanel not anchored bottom at %s: %s" % [sz, hr])
+				_assert(not hr.intersects(pr), "SkillHotbarPanel overlaps ActionPanel at %s" % sz)
+				_assert(hotbar_row.get_child_count() == 4, "Expected 4 slots in HotbarRow, got %d" % hotbar_row.get_child_count())
+				var prev_hr_right := -1.0
+				for i in hotbar_row.get_child_count():
+					var hslot := hotbar_row.get_child(i) as PanelContainer
+					var hsr := hslot.get_global_rect()
+					var sk_ico := hslot.find_child("SkillIcon", true, false) as TextureRect
+					var k_cap := hslot.find_child("KeyCap", true, false) as TextureRect
+					var h_frame := hslot.find_child("HoverFrame", true, false) as NinePatchRect
+					_assert(hsr.position.x >= prev_hr_right, "Hotbar slots overlap or not horizontal at %s" % sz)
+					prev_hr_right = hsr.end.x
+					_assert(int(hslot.get("hotkey_index")) == i + 1, "Hotbar slot %d hotkey_index mismatch" % i)
+					_assert(sk_ico != null and sk_ico.visible and sk_ico.texture != null, "Hotbar slot %d SkillIcon missing" % i)
+					_assert(k_cap != null and k_cap.visible and k_cap.texture != null, "Hotbar slot %d KeyCap missing" % i)
+					_assert(h_frame != null and not h_frame.visible, "Hotbar slot %d HoverFrame must start hidden" % i)
+					if item_tooltip:
+						hslot.mouse_entered.emit()
+						await process_frame
+						_assert(h_frame.visible, "Hotbar slot %d HoverFrame must show on hover" % i)
+						_assert(item_tooltip.visible, "ItemTooltip did not open on Hotbar slot %d hover" % i)
+						var tr := item_tooltip.get_global_rect()
+						_assert(screen.encloses(tr), "Hotbar ItemTooltip clipped off-screen at %s" % sz)
+						_assert(tr.end.y <= hsr.position.y, "Hotbar ItemTooltip must float above slot at %s" % sz)
+						hslot.mouse_exited.emit()
+						await process_frame
+						_assert(not h_frame.visible, "Hotbar slot %d HoverFrame must hide on exit" % i)
+						_assert(not item_tooltip.visible, "Hotbar ItemTooltip did not hide after mouse_exited")
 
 			_assert(row.get_child_count() == 4, "Expected 4 buttons in ButtonRow")
 			var prev_right := -1.0

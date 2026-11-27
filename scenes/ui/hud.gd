@@ -11,6 +11,8 @@ const BUTTON_LABELS := {
 
 @onready var root_control: Control = $RootControl
 @onready var safe_margin: MarginContainer = $RootControl/SafeMargin
+@onready var hotbar_margin: MarginContainer = $RootControl/HotbarMargin
+@onready var skill_hotbar_panel: PanelContainer = %SkillHotbarPanel
 @onready var button_row: HBoxContainer = %ButtonRow
 @onready var hover_bubble: PanelContainer = %HoverBubble
 @onready var bubble_label: Label = %BubbleLabel
@@ -35,6 +37,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_wire_buttons()
 	_wire_equipment_tooltips()
+	_wire_skills_tooltips()
+	_wire_hotbar_tooltips()
 	if hover_bubble:
 		hover_bubble.visible = false
 	if item_tooltip:
@@ -54,6 +58,9 @@ func _apply_safe_area() -> void:
 	var to_ui := vp_size / win.size
 	safe_margin.add_theme_constant_override("margin_right", base + maxi(0, int((win.end.x - inner.end.x) * to_ui.x)))
 	safe_margin.add_theme_constant_override("margin_bottom", base + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
+	if hotbar_margin:
+		hotbar_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
+		hotbar_margin.add_theme_constant_override("margin_bottom", base + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
 
 
 func _wire_buttons() -> void:
@@ -147,14 +154,14 @@ func _on_skills_button_pressed() -> void:
 #Helper Container
 func _toggle_panel(panel: PanelContainer)->void:
 	panel.visible=not panel.visible
-	if panel == equipment_panel and not panel.visible:
+	if (panel == equipment_panel or panel == skills_panel) and not panel.visible:
 		_hide_item_tooltip()
 
 
 func _wire_equipment_tooltips() -> void:
 	if equipment_panel == null:
 		return
-	equipment_panel.visibility_changed.connect(_on_equipment_panel_visibility_changed)
+	equipment_panel.visibility_changed.connect(_on_tooltip_panel_visibility_changed.bind(equipment_panel))
 	var eq_content := equipment_panel.find_child("EquipmentPanelContent", true, false)
 	if eq_content:
 		if eq_content.has_signal("item_hovered"):
@@ -163,8 +170,29 @@ func _wire_equipment_tooltips() -> void:
 			eq_content.item_unhovered.connect(_on_item_unhovered)
 
 
-func _on_equipment_panel_visibility_changed() -> void:
-	if equipment_panel and not equipment_panel.visible:
+func _wire_skills_tooltips() -> void:
+	if skills_panel == null:
+		return
+	skills_panel.visibility_changed.connect(_on_tooltip_panel_visibility_changed.bind(skills_panel))
+	var sk_content := skills_panel.find_child("SkillsPanelContent", true, false)
+	if sk_content:
+		if sk_content.has_signal("skill_hovered"):
+			sk_content.skill_hovered.connect(_show_item_tooltip)
+		if sk_content.has_signal("skill_unhovered"):
+			sk_content.skill_unhovered.connect(_on_item_unhovered)
+
+
+func _wire_hotbar_tooltips() -> void:
+	if skill_hotbar_panel == null:
+		return
+	if skill_hotbar_panel.has_signal("skill_hovered"):
+		skill_hotbar_panel.skill_hovered.connect(_show_item_tooltip)
+	if skill_hotbar_panel.has_signal("skill_unhovered"):
+		skill_hotbar_panel.skill_unhovered.connect(_on_item_unhovered)
+
+
+func _on_tooltip_panel_visibility_changed(panel: PanelContainer) -> void:
+	if panel and not panel.visible and _active_slot and panel.is_ancestor_of(_active_slot):
 		_hide_item_tooltip()
 
 
@@ -194,9 +222,12 @@ func _show_item_tooltip(slot: Control, item_data: Dictionary) -> void:
 	var srect := slot.get_global_rect()
 	var vp_rect := root_control.get_global_rect()
 	var x := srect.end.x + 10.0
-	if x + tsize.x > vp_rect.size.x - 8.0:
-		x = maxf(8.0, srect.position.x - tsize.x - 10.0)
 	var y := clampf(srect.position.y - 6.0, 8.0, maxf(8.0, vp_rect.size.y - tsize.y - 8.0))
+	if skill_hotbar_panel and skill_hotbar_panel.is_ancestor_of(slot):
+		x = clampf(srect.position.x, 8.0, maxf(8.0, vp_rect.size.x - tsize.x - 8.0))
+		y = maxf(8.0, srect.position.y - tsize.y - 10.0)
+	elif x + tsize.x > vp_rect.size.x - 8.0:
+		x = maxf(8.0, srect.position.x - tsize.x - 10.0)
 	item_tooltip.global_position = Vector2(roundf(x), roundf(y))
 
 
