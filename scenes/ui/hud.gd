@@ -38,6 +38,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_wire_buttons()
 	_wire_equipment_tooltips()
+	_wire_inventory_tooltips()
 	_wire_skills_tooltips()
 	_wire_hotbar_tooltips()
 	if hover_bubble:
@@ -158,8 +159,20 @@ func _on_skills_button_pressed() -> void:
 #Helper Container
 func _toggle_panel(panel: PanelContainer)->void:
 	panel.visible=not panel.visible
-	if (panel == equipment_panel or panel == skills_panel) and not panel.visible:
+	if (panel == equipment_panel or panel == inventory_panel or panel == skills_panel) and not panel.visible:
 		_hide_item_tooltip()
+
+
+func _wire_inventory_tooltips() -> void:
+	if inventory_panel == null:
+		return
+	inventory_panel.visibility_changed.connect(_on_tooltip_panel_visibility_changed.bind(inventory_panel))
+	var inv_content := inventory_panel.find_child("InventoryGrid", true, false)
+	if inv_content:
+		if inv_content.has_signal("item_hovered"):
+			inv_content.item_hovered.connect(_show_item_tooltip)
+		if inv_content.has_signal("item_unhovered"):
+			inv_content.item_unhovered.connect(_on_item_unhovered)
 
 
 func _wire_equipment_tooltips() -> void:

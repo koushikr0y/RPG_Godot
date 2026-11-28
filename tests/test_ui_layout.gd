@@ -84,9 +84,14 @@ func _initialize() -> void:
 			_assert(inv_r.position.x >= eq_r.end.x, "Equipment and Inventory not side-by-side at %s" % sz)
 			_assert(is_equal_approx(eq_r.position.y, inv_r.position.y), "Equipment and Inventory not aligned horizontally at %s" % sz)
 
-			# Verify InventoryPanel contains a 5x5 grid of 25 placeholder InventorySlot cells inside its rect
+			# Verify InventoryPanel contains a 5x5 grid of 25 InventorySlot cells and Bag/Gold header inside its rect
 			var slot_grid := inv_p.find_child("SlotGrid", true, false) as GridContainer
-			_assert(slot_grid != null, "SlotGrid missing inside InventoryPanel at %s" % sz)
+			var bag_lbl := inv_p.find_child("BagCapacityLabel", true, false) as Label
+			var gold_lbl := inv_p.find_child("GoldLabel", true, false) as Label
+			_assert(slot_grid != null and bag_lbl != null and gold_lbl != null, "InventoryGrid nodes missing inside InventoryPanel at %s" % sz)
+			if bag_lbl and gold_lbl:
+				_assert(inv_r.encloses(bag_lbl.get_global_rect()), "BagCapacityLabel overflows InventoryPanel at %s" % sz)
+				_assert(inv_r.encloses(gold_lbl.get_global_rect()), "GoldLabel overflows InventoryPanel at %s" % sz)
 			if slot_grid:
 				_assert(slot_grid.columns == 5, "SlotGrid must have 5 columns")
 				_assert(slot_grid.get_child_count() == 25, "SlotGrid must have 25 slots, got %d" % slot_grid.get_child_count())

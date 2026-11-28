@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Potion/WaterPot.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"mana_potion"
+display_name = "Azure Mana Vial"
+category = 0
+equip_slot = 0
+rarity = "Common"
+rarity_color = Color(0.88, 0.91, 0.94, 1)
+icon = ExtResource("2_icon")
+stackable = true
+max_stack = 20
+restore_mp = 5.0
+description = "Distilled spring essence that replenishes spent mana."

@@ -4,101 +4,101 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/skill_slot.tscn" id="2_yq3uo"]
 [ext_resource type="Script" path="res://scenes/ui/skill_slot.gd" id="3_f1ftt"]
 
-[node name="SkillsPanelContent" type="VBoxContainer" unique_id=1596294840]
+[node name="SkillsPanelContent" type="VBoxContainer" unique_id=1957798265]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 script = ExtResource("1_aved8")
 
-[node name="TopStrip" type="HBoxContainer" parent="." unique_id=99825309]
+[node name="TopStrip" type="HBoxContainer" parent="." unique_id=17420653]
 layout_mode = 2
 
-[node name="UnlockedLabel" type="Label" parent="TopStrip" unique_id=279845176]
+[node name="UnlockedLabel" type="Label" parent="TopStrip" unique_id=391099865]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "Unlocked: 0 / 9"
 
-[node name="TotalSkillsLabel" type="Label" parent="TopStrip" unique_id=1498219138]
+[node name="TotalSkillsLabel" type="Label" parent="TopStrip" unique_id=207157972]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsHeaderLabel"
 text = "Total: 9"
 horizontal_alignment = 2
 
-[node name="SkillsSep" type="HSeparator" parent="." unique_id=1413984594]
+[node name="SkillsSep" type="HSeparator" parent="." unique_id=1551145816]
 layout_mode = 2
 
-[node name="SkillCenter" type="CenterContainer" parent="." unique_id=263308960]
+[node name="SkillCenter" type="CenterContainer" parent="." unique_id=1019750214]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SkillGrid" type="GridContainer" parent="SkillCenter" unique_id=59249571]
+[node name="SkillGrid" type="GridContainer" parent="SkillCenter" unique_id=1588559913]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 10
 columns = 3
 
-[node name="SkillSlot_01" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=770681760 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_01" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1763160359 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_02" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1867151047 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_02" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=780664052 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_03" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1553020142 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_03" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1918101455 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_04" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=405589186 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_04" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=2126963862 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_05" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=555377380 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_05" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=777835757 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_06" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=471776910 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_06" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1468419859 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_07" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=868186409 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_07" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1675804558 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_08" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=306802819 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_08" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=1281802026 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_f1ftt")
 
-[node name="SkillSlot_09" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=295990953 instance=ExtResource("2_yq3uo")]
+[node name="SkillSlot_09" type="PanelContainer" parent="SkillCenter/SkillGrid" unique_id=47779444 instance=ExtResource("2_yq3uo")]
 custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 focus_mode = 2

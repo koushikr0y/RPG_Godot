@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Sprites/armor-sheet.png" id="2_atlas"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_atlas")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_item")
+id = &"knights_cuirass"
+display_name = "Knight's Iron Cuirass"
+category = 1
+equip_slot = 3
+rarity = "Uncommon"
+rarity_color = Color(0.48, 0.92, 0.56, 1)
+icon = SubResource("AtlasTexture_icon")
+stackable = false
+max_stack = 1
+bonus_health = 8.0
+bonus_damage = 2.0
+description = "Riveted steel plates lined with boiled leather."

@@ -1,17 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/ui/inventory_slot.gd" id="1_kscix"]
+[ext_resource type="Script" path="res://scenes/ui/inventory_slot.gd" id="1_ru537"]
+[ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png" id="2_r4ab7"]
 
-[node name="InventorySlot" type="PanelContainer" unique_id=382793084]
-custom_minimum_size = Vector2(46, 46)
+[node name="InventorySlot" type="PanelContainer" unique_id=969201916]
+custom_minimum_size = Vector2(42, 42)
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
-script = ExtResource("1_kscix")
+script = ExtResource("1_ru537")
 
-[node name="ItemIcon" type="TextureRect" parent="." unique_id=922728614]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=742985898]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -19,7 +20,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CountLabel" type="Label" parent="." unique_id=1570963814]
+[node name="CountLabel" type="Label" parent="." unique_id=2134275610]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -28,3 +29,14 @@ size_flags_vertical = 8
 theme_type_variation = &"SlotCountLabel"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=1703966734]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.9, 0.5, 0.95)
+layout_mode = 2
+texture = ExtResource("2_r4ab7")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3

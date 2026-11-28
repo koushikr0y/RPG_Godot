@@ -20,6 +20,7 @@ class_name Player
 
 
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var inventory_component: InventoryComponent = get_node_or_null("InventoryComponent") as InventoryComponent
 @onready var animated_sprite: AnimatedSprite2D = $AnimSprite
 @onready var fsm: FSM = $FSM
 @onready var enemy_area: Area2D = %EnemyAttackArea
@@ -97,11 +98,18 @@ func level_up()->void:
 
 func setup()->void:
 	_capture_base_stats()
+	if inventory_component:
+		inventory_component.setup(self)
 	_recalculate_stats(true)
 	reset_health()
 	reset_mana()
 	next_level_exp = base_exp
 	EventBus.on_player_created.emit()
+	EventBus.on_player_stats_updated.emit()
+
+
+func refresh_equipment_stats() -> void:
+	_recalculate_stats(false)
 	EventBus.on_player_stats_updated.emit()
 
 
@@ -142,16 +150,17 @@ func _recalculate_stats(initial: bool) -> void:
 	var str_bonus := maxi(0, strength - _base_strength)
 	var dex_bonus := maxi(0, dexterity - _base_dexterity)
 	var int_bonus := maxi(0, intelligence - _base_intelligence)
+	var gear := inventory_component.get_total_equipment_bonuses() if inventory_component else {}
 
 	var prev_max_hp := max_health
 	var prev_max_mp := max_mana
 
-	max_health = _base_max_health + str_bonus * 2.0
-	damage = _base_damage + str_bonus * 1.5
-	move_speed = _base_move_speed + dex_bonus * 5.0
-	crit_chance = _base_crit_chance + dex_bonus * 2.5
-	max_mana = _base_max_mana + int_bonus * 2.0
-	crit_damage = _base_crit_damage + int_bonus * 10.0
+	max_health = _base_max_health + str_bonus * 2.0 + float(gear.get("health", 0.0))
+	damage = _base_damage + str_bonus * 1.5 + float(gear.get("damage", 0.0))
+	move_speed = _base_move_speed + dex_bonus * 5.0 + float(gear.get("speed", 0.0))
+	crit_chance = _base_crit_chance + dex_bonus * 2.5 + float(gear.get("crit_chance", 0.0))
+	max_mana = _base_max_mana + int_bonus * 2.0 + float(gear.get("mana", 0.0))
+	crit_damage = _base_crit_damage + int_bonus * 10.0 + float(gear.get("crit_damage", 0.0))
 
 	if not initial and health_component:
 		var hp_gain := maxf(0.0, max_health - prev_max_hp)
@@ -179,6 +188,22 @@ func use_mana(value: float)->void:
 	curr_mana-=value
 	curr_mana=max(curr_mana,0)
 	EventBus.on_player_mana_updated.emit(curr_mana,max_mana)
+
+
+func heal_health(value: float) -> bool:
+	if health_component == null or value <= 0.0 or health_component.curr_health >= max_health:
+		return false
+	health_component.curr_health = minf(max_health, health_component.curr_health + value)
+	EventBus.on_player_health_updated.emit(health_component.curr_health, max_health)
+	return true
+
+
+func restore_mana(value: float) -> bool:
+	if value <= 0.0 or curr_mana >= max_mana:
+		return false
+	curr_mana = minf(max_mana, curr_mana + value)
+	EventBus.on_player_mana_updated.emit(curr_mana, max_mana)
+	return true
 	
 func enable_weapon_collision(value: bool)->void:
 	enemy_area.monitoring=value

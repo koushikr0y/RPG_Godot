@@ -1,13 +1,18 @@
 extends CenterContainer
 ## Paper-doll equipment layout (Helmet, Sword, Portrait, Ring, Chest, Legs)
-## populated with dummy RPG items for hover inspection.
+## synchronized with Player InventoryComponent equipped gear and supporting
+## hover inspection plus right-click/double-click unequipping.
 
 signal item_hovered(slot: Control, item_data: Dictionary)
 signal item_unhovered(slot: Control)
 
-const ARMOR_SHEET := preload("res://Sprites/armor-sheet.png")
-const SWORD_ICON := preload("res://Sprites/Items/Weapons/Sword/Sprite.png")
-const RING_ICON := preload("res://Sprites/Ui/Skill Icon/Items & Weapon/Ring.png")
+const FALLBACK_CATALOG := {
+	ItemData.EquipSlot.HELMET: "res://resources/items/catalog/iron_helm.tres",
+	ItemData.EquipSlot.SWORD: "res://resources/items/catalog/oakvale_sword.tres",
+	ItemData.EquipSlot.CHEST: "res://resources/items/catalog/knights_cuirass.tres",
+	ItemData.EquipSlot.LEGS: "res://resources/items/catalog/scouts_greaves.tres",
+	ItemData.EquipSlot.RING: "res://resources/items/catalog/sapphire_ring.tres",
+}
 
 @onready var helmet_slot: PanelContainer = %HelmetSlot
 @onready var sword_slot: PanelContainer = %SwordSlot
@@ -17,72 +22,60 @@ const RING_ICON := preload("res://Sprites/Ui/Skill Icon/Items & Weapon/Ring.png"
 
 
 func _ready() -> void:
-	_populate_dummy_items()
 	for slot: PanelContainer in [helmet_slot, sword_slot, ring_slot, chest_slot, legs_slot]:
 		if slot:
 			slot.slot_hovered.connect(_on_slot_hovered)
 			slot.slot_unhovered.connect(_on_slot_unhovered)
+			if slot.has_signal("slot_activated"):
+				slot.slot_activated.connect(_on_slot_activated)
+
+	var bus := get_node_or_null("/root/EventBus")
+	if bus:
+		if bus.has_signal("on_player_created"):
+			bus.on_player_created.connect(_refresh)
+		if bus.has_signal("on_equipment_updated"):
+			bus.on_equipment_updated.connect(_refresh)
+
+	_refresh()
 
 
-func _make_armor_region(x_px: int, y_px: int) -> AtlasTexture:
-	var at := AtlasTexture.new()
-	at.atlas = ARMOR_SHEET
-	at.region = Rect2(x_px, y_px, 32, 32)
-	return at
+func _get_inventory_component() -> InventoryComponent:
+	if get_tree() == null:
+		return null
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return null
+	return player.get("inventory_component") as InventoryComponent
 
 
-func _populate_dummy_items() -> void:
-	var dummy_items := {
-		helmet_slot: {
-			"name": "Iron Vanguard Helm",
-			"slot": "Helmet",
-			"rarity": "Common",
-			"rarity_color": Color(0.88, 0.91, 0.94, 1.0),
-			"stats": ["+4 Max Health", "+5% Crit Resist"],
-			"description": "Forged in Oakvale to turn aside glancing blows.",
-			"icon": _make_armor_region(32, 0),
-		},
-		sword_slot: {
-			"name": "Oakvale Steel Blade",
-			"slot": "Sword",
-			"rarity": "Uncommon",
-			"rarity_color": Color(0.48, 0.92, 0.56, 1.0),
-			"stats": ["+6 Damage", "+8% Crit Chance"],
-			"description": "A balanced steel blade favored by town rangers.",
-			"icon": SWORD_ICON,
-		},
-		chest_slot: {
-			"name": "Knight's Iron Cuirass",
-			"slot": "Chest",
-			"rarity": "Uncommon",
-			"rarity_color": Color(0.48, 0.92, 0.56, 1.0),
-			"stats": ["+8 Max Health", "+2 Damage"],
-			"description": "Riveted steel plates lined with boiled leather.",
-			"icon": _make_armor_region(0, 0),
-		},
-		legs_slot: {
-			"name": "Scout's Iron Greaves",
-			"slot": "Legs",
-			"rarity": "Common",
-			"rarity_color": Color(0.88, 0.91, 0.94, 1.0),
-			"stats": ["+15 Move Speed", "+3 Max Health"],
-			"description": "Light articulated greaves built for long patrols.",
-			"icon": _make_armor_region(96, 0),
-		},
-		ring_slot: {
-			"name": "Sapphire Focus Ring",
-			"slot": "Ring",
-			"rarity": "Rare",
-			"rarity_color": Color(0.45, 0.76, 1.0, 1.0),
-			"stats": ["+10% Crit Chance", "+25% Crit Damage", "+5 Max Mana"],
-			"description": "Hums softly with concentrated arcane clarity.",
-			"icon": RING_ICON,
-		},
+func _slot_map() -> Dictionary:
+	return {
+		ItemData.EquipSlot.HELMET: helmet_slot,
+		ItemData.EquipSlot.SWORD: sword_slot,
+		ItemData.EquipSlot.CHEST: chest_slot,
+		ItemData.EquipSlot.LEGS: legs_slot,
+		ItemData.EquipSlot.RING: ring_slot,
 	}
 
-	for slot: PanelContainer in dummy_items:
-		if slot and slot.has_method("set_item_data"):
-			slot.set_item_data(dummy_items[slot])
+
+func _refresh() -> void:
+	var inv := _get_inventory_component()
+	var mapping := _slot_map()
+	for equip_key: int in mapping:
+		var slot := mapping[equip_key] as PanelContainer
+		if slot == null:
+			continue
+		var item: ItemData = null
+		if inv:
+			item = inv.equipped.get(equip_key, null) as ItemData
+		elif FALLBACK_CATALOG.has(equip_key):
+			item = load(str(FALLBACK_CATALOG[equip_key])) as ItemData
+
+		if item and slot.has_method("set_item_data"):
+			var hint := "Right-click to Unequip" if inv else ""
+			slot.set_item_data(item.to_tooltip_dict(1, hint))
+		elif slot.has_method("clear_item"):
+			slot.clear_item()
 
 
 func _on_slot_hovered(slot: Control, item_data: Dictionary) -> void:
@@ -91,3 +84,14 @@ func _on_slot_hovered(slot: Control, item_data: Dictionary) -> void:
 
 func _on_slot_unhovered(slot: Control) -> void:
 	item_unhovered.emit(slot)
+
+
+func _on_slot_activated(slot: Control) -> void:
+	var inv := _get_inventory_component()
+	if inv == null:
+		return
+	var mapping := _slot_map()
+	for equip_key: int in mapping:
+		if mapping[equip_key] == slot and inv.unequip_slot(equip_key):
+			item_unhovered.emit(slot)
+			return

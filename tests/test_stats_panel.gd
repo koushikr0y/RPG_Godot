@@ -59,25 +59,25 @@ func _initialize() -> void:
 		_assert(lvl.text == "Lv. 2" and pts.text == "Points: 4", "UI did not update on level up")
 		_assert(not str_btn.disabled and not dex_btn.disabled and not int_btn.disabled, "+ buttons must enable after level up")
 
-		# Allocate 1 STR -> +2 Max HP, +1.5 Damage
+		# Allocate 1 STR -> +2 Max HP, +1.5 Damage (with starter gear: +15 HP, +8 DMG)
 		str_btn.pressed.emit()
 		await process_frame
 		_assert(player.strength == 6 and player.curr_points == 3, "STR allocation failed")
 		_assert(str_lbl.text == "6" and pts.text == "Points: 3", "STR UI did not update")
-		_assert(hp_lbl.text == "12/12", "HP UI mismatch after STR: %s" % hp_lbl.text)
-		_assert(dmg_lbl.text == "6.5", "DMG UI mismatch after STR: %s" % dmg_lbl.text)
+		_assert(hp_lbl.text == "27/27", "HP UI mismatch after STR: %s" % hp_lbl.text)
+		_assert(dmg_lbl.text == "14.5", "DMG UI mismatch after STR: %s" % dmg_lbl.text)
 
-		# Allocate 1 DEX -> +5 Move Speed, +2.5% Crit Chance
+		# Allocate 1 DEX -> +5 Move Speed, +2.5% Crit Chance (with starter gear: +15 SPD, +18% CRIT)
 		dex_btn.pressed.emit()
 		await process_frame
 		_assert(player.dexterity == 6 and player.curr_points == 2, "DEX allocation failed")
-		_assert(dex_lbl.text == "6" and spd_lbl.text == "65" and crit_lbl.text == "2.5%", "DEX UI mismatch")
+		_assert(dex_lbl.text == "6" and spd_lbl.text == "80" and crit_lbl.text == "20.5%", "DEX UI mismatch")
 
-		# Allocate 1 INT -> +2 Max Mana, +10% Crit Damage
+		# Allocate 1 INT -> +2 Max Mana, +10% Crit Damage (with starter gear: +5 MP, +25% CDMG)
 		int_btn.pressed.emit()
 		await process_frame
 		_assert(player.intelligence == 6 and player.curr_points == 1, "INT allocation failed")
-		_assert(int_lbl.text == "6" and mp_lbl.text == "12/12" and cdmg_lbl.text == "10%", "INT UI mismatch")
+		_assert(int_lbl.text == "6" and mp_lbl.text == "17/17" and cdmg_lbl.text == "35%", "INT UI mismatch")
 
 		# Verify PlayerStatusPanel live HP / Mana / EXP / Level synchronization
 		var status_panel := hud.get_node_or_null("%PlayerStatusPanel") as PanelContainer
@@ -92,19 +92,19 @@ func _initialize() -> void:
 			var exp_bar_lbl := status_panel.find_child("ExpBarLabel", true, false) as Label
 
 			_assert(sp_lvl.text == "Lv. 2", "Status panel level mismatch: %s" % sp_lvl.text)
-			_assert(is_equal_approx(hp_bar.value, 12.0) and hp_bar_lbl.text == "HP  12 / 12", "Initial status HP mismatch: %s" % hp_bar_lbl.text)
-			_assert(is_equal_approx(mp_bar.value, 12.0) and mp_bar_lbl.text == "MP  12 / 12", "Initial status MP mismatch: %s" % mp_bar_lbl.text)
+			_assert(is_equal_approx(hp_bar.value, 27.0) and hp_bar_lbl.text == "HP  27 / 27", "Initial status HP mismatch: %s" % hp_bar_lbl.text)
+			_assert(is_equal_approx(mp_bar.value, 17.0) and mp_bar_lbl.text == "MP  17 / 17", "Initial status MP mismatch: %s" % mp_bar_lbl.text)
 			_assert(is_equal_approx(exp_bar.value, 0.0) and is_equal_approx(exp_bar.max_value, 200.0) and exp_bar_lbl.text == "EXP  0 / 200", "Status EXP mismatch after level up: %s" % exp_bar_lbl.text)
 
 			# Take damage -> live HP bar update
 			player.health_component.take_damage(4.0)
 			await process_frame
-			_assert(is_equal_approx(hp_bar.value, 8.0) and hp_bar_lbl.text == "HP  8 / 12", "Status HP did not update after damage: %s" % hp_bar_lbl.text)
+			_assert(is_equal_approx(hp_bar.value, 23.0) and hp_bar_lbl.text == "HP  23 / 27", "Status HP did not update after damage: %s" % hp_bar_lbl.text)
 
 			# Spend mana -> live MP bar update
 			player.use_mana(5.0)
 			await process_frame
-			_assert(is_equal_approx(mp_bar.value, 7.0) and mp_bar_lbl.text == "MP  7 / 12", "Status MP did not update after use_mana: %s" % mp_bar_lbl.text)
+			_assert(is_equal_approx(mp_bar.value, 12.0) and mp_bar_lbl.text == "MP  12 / 17", "Status MP did not update after use_mana: %s" % mp_bar_lbl.text)
 
 			# Gain partial EXP -> live EXP bar update
 			player.add_exp(75.0)

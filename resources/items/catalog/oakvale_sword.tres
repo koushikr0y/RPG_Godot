@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Weapons/Sword/Sprite.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"oakvale_sword"
+display_name = "Oakvale Steel Blade"
+category = 1
+equip_slot = 2
+rarity = "Uncommon"
+rarity_color = Color(0.48, 0.92, 0.56, 1)
+icon = ExtResource("2_icon")
+stackable = false
+max_stack = 1
+bonus_damage = 6.0
+bonus_crit_chance = 8.0
+description = "A balanced steel blade favored by town rangers."

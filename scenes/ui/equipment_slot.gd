@@ -5,6 +5,7 @@ extends PanelContainer
 
 signal slot_hovered(slot: Control, item_data: Dictionary)
 signal slot_unhovered(slot: Control)
+signal slot_activated(slot: Control)
 
 @export var slot_type: String = "Helmet"
 @export var placeholder_icon: Texture2D:
@@ -58,3 +59,13 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	slot_unhovered.emit(self)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if item_data.is_empty():
+		return
+	if event is InputEventMouseButton and event.pressed:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_RIGHT or (mb.button_index == MOUSE_BUTTON_LEFT and mb.double_click):
+			slot_activated.emit(self)
+			accept_event()

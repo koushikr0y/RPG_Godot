@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ylfgs2a5yalq" path="res://scenes/player/states/player_attack_state.gd" id="8_qek5x"]
 [ext_resource type="PackedScene" uid="uid://b2juuar6mtp8g" path="res://scenes/health_component/health_component.tscn" id="9_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://3p8iooj1mo5j" path="res://Sprites/Items/Weapons/Lance/Sprite.png" id="11_je7p5"]
+[ext_resource type="Script" path="res://scenes/inventory/inventory_component.gd" id="12_invcomp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ioxgp"]
 atlas = ExtResource("3_h17s1")
@@ -306,6 +307,9 @@ unique_name_in_owner = true
 position = Vector2(-3, -18)
 
 [node name="HealthComponent" parent="." unique_id=1426430318 instance=ExtResource("9_5gtgg")]
+
+[node name="InventoryComponent" type="Node" parent="." unique_id=1742908111]
+script = ExtResource("12_invcomp")
 
 [node name="FSM" type="Node" parent="." unique_id=704982207]
 script = ExtResource("5_p47bc")

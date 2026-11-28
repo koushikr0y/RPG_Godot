@@ -376,7 +376,7 @@ func _build_window_panel() -> PanelContainer:
 func _build_inventory_slot() -> PanelContainer:
 	var slot := PanelContainer.new()
 	slot.name = "InventorySlot"
-	slot.custom_minimum_size = Vector2(46, 46)
+	slot.custom_minimum_size = Vector2(42, 42)
 	slot.focus_mode = Control.FOCUS_ALL
 	slot.mouse_filter = Control.MOUSE_FILTER_STOP
 	slot.theme_type_variation = &"InventorySlot"
@@ -386,7 +386,7 @@ func _build_inventory_slot() -> PanelContainer:
 	icon.name = "ItemIcon"
 	icon.unique_name_in_owner = true
 	icon.visible = false
-	icon.custom_minimum_size = Vector2(32, 32)
+	icon.custom_minimum_size = Vector2(28, 28)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -408,33 +408,83 @@ func _build_inventory_slot() -> PanelContainer:
 	slot.add_child(count)
 	count.owner = slot
 
+	var hover_frame := NinePatchRect.new()
+	hover_frame.name = "HoverFrame"
+	hover_frame.unique_name_in_owner = true
+	hover_frame.visible = false
+	hover_frame.texture = load("res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png")
+	hover_frame.patch_margin_left = 3
+	hover_frame.patch_margin_right = 3
+	hover_frame.patch_margin_top = 3
+	hover_frame.patch_margin_bottom = 3
+	hover_frame.modulate = Color(1.0, 0.9, 0.5, 0.95)
+	hover_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(hover_frame)
+	hover_frame.owner = slot
+
 	return slot
 
 
-func _build_inventory_grid(slot_scene: PackedScene) -> CenterContainer:
+func _build_inventory_grid(slot_scene: PackedScene) -> VBoxContainer:
+	var root := VBoxContainer.new()
+	root.name = "InventoryGrid"
+	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_theme_constant_override("separation", 4)
+	root.set_script(load("res://scenes/ui/inventory_grid.gd"))
+	root.set("slot_scene", slot_scene)
+
+	var top_strip := HBoxContainer.new()
+	top_strip.name = "TopStrip"
+	root.add_child(top_strip)
+	top_strip.owner = root
+
+	var cap := Label.new()
+	cap.name = "BagCapacityLabel"
+	cap.unique_name_in_owner = true
+	cap.text = "Bag: 0 / 25"
+	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cap.theme_type_variation = &"StatsDerivedKey"
+	top_strip.add_child(cap)
+	cap.owner = root
+
+	var gold := Label.new()
+	gold.name = "GoldLabel"
+	gold.unique_name_in_owner = true
+	gold.text = "Gold: 0"
+	gold.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	gold.theme_type_variation = &"StatsAttrValue"
+	top_strip.add_child(gold)
+	gold.owner = root
+
+	var sep := HSeparator.new()
+	sep.name = "InventorySep"
+	root.add_child(sep)
+	sep.owner = root
+
 	var center := CenterContainer.new()
-	center.name = "InventoryGrid"
+	center.name = "GridCenter"
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	center.set_script(load("res://scenes/ui/inventory_grid.gd"))
-	center.set("slot_scene", slot_scene)
+	root.add_child(center)
+	center.owner = root
 
 	var grid := GridContainer.new()
 	grid.name = "SlotGrid"
 	grid.unique_name_in_owner = true
 	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 5)
-	grid.add_theme_constant_override("v_separation", 5)
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
 	center.add_child(grid)
-	grid.owner = center
+	grid.owner = root
 
 	for i in 25:
 		var slot := slot_scene.instantiate()
 		slot.name = "Slot_%02d" % (i + 1)
 		grid.add_child(slot)
-		slot.owner = center
+		slot.owner = root
 
-	return center
+	return root
 
 
 func _build_equipment_slot() -> PanelContainer:
