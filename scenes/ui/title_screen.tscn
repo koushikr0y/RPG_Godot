@@ -1,0 +1,290 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/title_screen.gd" id="1_ts"]
+[ext_resource type="Theme" path="res://ui/wood_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title_diorama.tscn" id="3_diorama"]
+[ext_resource type="Texture2D" path="res://Sprites/Rune.png" id="4_rune"]
+
+[sub_resource type="Gradient" id="Gradient_top"]
+colors = PackedColorArray(0.05, 0.03, 0.04, 0.78, 0.05, 0.03, 0.04, 0.0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_top"]
+gradient = SubResource("Gradient_top")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="Gradient_bot"]
+colors = PackedColorArray(0.04, 0.02, 0.02, 0.0, 0.04, 0.02, 0.02, 0.85)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bot"]
+gradient = SubResource("Gradient_bot")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="Gradient_firefly"]
+colors = PackedColorArray(1, 0.9, 0.45, 0, 1, 0.88, 0.42, 0.85, 1, 0.76, 0.3, 0)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_ts")
+
+[node name="BackdropViewport" type="SubViewportContainer" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="BackdropViewport"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="TitleDiorama" parent="BackdropViewport/SubViewport" instance=ExtResource("3_diorama")]
+
+[node name="TopScrim" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 240.0
+texture = SubResource("GradientTexture2D_top")
+mouse_filter = 2
+
+[node name="BottomScrim" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -210.0
+texture = SubResource("GradientTexture2D_bot")
+mouse_filter = 2
+
+[node name="ValleyFireflies" type="CPUParticles2D" parent="."]
+position = Vector2(640, 480)
+amount = 24
+lifetime = 5.5
+emission_shape = 3
+emission_rect_extents = Vector2(540, 160)
+direction = Vector2(0.3, -1)
+spread = 45.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_firefly")
+
+[node name="ContentMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 22
+
+[node name="MainVBox" type="VBoxContainer" parent="ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleHeaderBox" type="VBoxContainer" parent="ContentMargin/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="BadgeRow" type="HBoxContainer" parent="ContentMargin/MainVBox/TitleHeaderBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="RuneLeft" type="TextureRect" parent="ContentMargin/MainVBox/TitleHeaderBox/BadgeRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("4_rune")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActBadge" type="Label" parent="ContentMargin/MainVBox/TitleHeaderBox/BadgeRow"]
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "OAKVALE CHRONICLES  •  ACT I"
+
+[node name="RuneRight" type="TextureRect" parent="ContentMargin/MainVBox/TitleHeaderBox/BadgeRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("4_rune")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameTitle" type="Label" parent="ContentMargin/MainVBox/TitleHeaderBox"]
+layout_mode = 2
+theme_type_variation = &"WindowTitleLabel"
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 46
+text = "The Three Seals of Oakvale"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ContentMargin/MainVBox/TitleHeaderBox"]
+layout_mode = 2
+theme_type_variation = &"TooltipDesc"
+theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 4
+text = "Rekindle the three elemental shrines and shatter the Demon Citadel's curse."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="ContentMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="ContentMargin/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ItemTooltip"
+
+[node name="MenuRow" type="HBoxContainer" parent="ContentMargin/MainVBox/MenuPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="ContinueBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 42)
+layout_mode = 2
+text = "Continue"
+
+[node name="NewJourneyBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 42)
+layout_mode = 2
+text = "New Journey"
+
+[node name="ReplayStoryBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 42)
+layout_mode = 2
+text = "Prologue"
+
+[node name="SettingsBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(138, 42)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+text = "Quit"
+
+[node name="FooterHint" type="Label" parent="ContentMargin/MainVBox"]
+layout_mode = 2
+theme_type_variation = &"TooltipDesc"
+theme_override_colors/font_color = Color(0.86, 0.8, 0.68, 0.9)
+theme_override_constants/outline_size = 3
+text = "WASD: Move   •   Space: Attack   •   1-4: Skills   •   E: Interact   •   M: Map   •   Esc: Pause"
+horizontal_alignment = 1
+
+[node name="SettingsCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="SettingsCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_type_variation = &"ItemTooltip"
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsCenter/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsHdr" type="HBoxContainer" parent="SettingsCenter/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="SettingsTitle" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox/SettingsHdr"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TooltipTitle"
+text = "Settings & Controls"
+
+[node name="CloseSettingsBtn" type="Button" parent="SettingsCenter/SettingsPanel/SettingsVBox/SettingsHdr"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+text = "Close"
+
+[node name="BgmRow" type="HBoxContainer" parent="SettingsCenter/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BgmLbl" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox/BgmRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"TooltipDesc"
+text = "BGM Volume"
+
+[node name="BgmSlider" type="HSlider" parent="SettingsCenter/SettingsPanel/SettingsVBox/BgmRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+value = 80.0
+
+[node name="BgmValueLabel" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox/BgmRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="SettingsCenter/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SfxLbl" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox/SfxRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"TooltipDesc"
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsCenter/SettingsPanel/SettingsVBox/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+value = 90.0
+
+[node name="SfxValueLabel" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "90%"
+horizontal_alignment = 2
+
+[node name="ControlsLegend" type="Label" parent="SettingsCenter/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_type_variation = &"TooltipDesc"
+text = "Move: WASD   |   Attack: Space   |   Skills: 1 - 4
+Interact: E   |   Map: M   |   Pause / Save: Esc"
+autowrap_mode = 3

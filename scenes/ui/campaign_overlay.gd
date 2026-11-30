@@ -29,9 +29,6 @@ func _ready() -> void:
 		if bus.has_signal("on_campaign_completed"):
 			bus.on_campaign_completed.connect(_on_campaign_completed)
 
-	if DisplayServer.get_name() != "headless":
-		call_deferred("_check_saved_resume")
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
@@ -63,13 +60,11 @@ func open_resume_prompt() -> void:
 func open_pause_menu() -> void:
 	_mode = &"pause"
 	_set_player_locked(true)
-	var sm := get_node_or_null("/root/SaveManager")
-	var can_load := sm != null and sm.has_method("has_save") and bool(sm.has_save())
 	if title_label:
 		title_label.text = "Journey Paused"
 	if body_label:
-		body_label.text = "Save your progress at any time, reload your last checkpoint, or restart from Oakvale."
-	_configure_buttons("Resume", "Save Progress", "Load Save" if can_load else "New Journey")
+		body_label.text = "Save your progress at any time, or return to the Oakvale Title Screen."
+	_configure_buttons("Resume", "Save Progress", "Title Screen")
 	visible = true
 
 
@@ -156,12 +151,12 @@ func _on_secondary_pressed() -> void:
 func _on_tertiary_pressed() -> void:
 	if _mode != &"pause":
 		return
-	var sm := get_node_or_null("/root/SaveManager")
-	if sm and sm.has_method("has_save") and sm.has_save():
-		sm.load_game()
-		_close()
-	else:
-		_start_new_journey()
+	_close()
+	var st := get_node_or_null("/root/SceneTransition")
+	if st and st.has_method("change_scene_to_file"):
+		st.change_scene_to_file("res://scenes/ui/title_screen.tscn")
+	elif get_tree():
+		get_tree().change_scene_to_file("res://scenes/ui/title_screen.tscn")
 
 
 func _start_new_journey() -> void:

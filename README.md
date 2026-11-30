@@ -25,6 +25,9 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - 25-slot stackable bag with drag-and-drop swapping/merging and hover tooltips
   - 5 paper-doll equipment slots (`Helmet`, `Sword`, `Chest`, `Legs`, `Ring`) that recalculate player stats live
   - 12 data-driven `ItemData` `.tres` items (potions, food, weapons, armor, ring, materials)
+- **Title Screen & Pixel-Art Comic Prologue (`scenes/ui/title_screen.tscn`, `scenes/ui/intro_cinematic.tscn`)**:
+  - Live 16×16 pixel-art panoramic `TitleDiorama` (`Continue`, `New Journey`, `Prologue`, `Settings` with persisted BGM/SFX sliders, `Quit`) powered by `SceneTransition` fades
+  - 4-panel pixel-art comic/visual-novel intro (`I. The Quiet Valley` → `IV. Call to Arms`) with `SubViewport` dioramas, typewriter dialogue, `Faceset.png` portraits, `Auto` mode, `Skip Intro`, and keyboard navigation
 - **Wood-Themed HUD (`scenes/ui/`, `ui/wood_theme.tres`)**:
   - Top-left `PlayerStatusPanel` (live HP, MP, EXP bars + Level), top-center `BossHealthBar`, and top-right `QuestTrackerPanel` (active quest & Three Seals progress)
   - Bottom-center `DialogueBox` with `Faceset.png` portraits and choice buttons, plus `CampaignOverlay` (Pause/Save `Esc`, Fallen in Battle, Saved-Run Resume, and Victory Epilogue)
@@ -43,8 +46,8 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Merchant `ShopPanel` (buy consumables/weapons/armor, Tier-2 stock on quest completion, sell loot for Gold)
   - 4 one-time `TreasureChest`s, 3 guardian-gated `SealShrine`s, and `CitadelBarrier` gating Demon Citadel until all 3 Seals are cleansed
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
-  - Generator scripts `tools/build_world.gd` and `tools/build_ui.gd`
-  - Headless integration tests for the map, HUD layout, stats panel, and inventory
+  - Generator scripts `tools/build_world.gd`, `tools/build_ui.gd`, `tools/build_title_diorama.gd`, and `tools/build_intro_cinematic.gd`
+  - 11 headless integration tests covering Title/Prologue, map, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
 
 ---
 
@@ -93,7 +96,7 @@ RPG_Godot/
 
 ### Running the Game
 1. Open the repository folder in Godot 4.7.
-2. Press **F5** to launch the main scene (`res://scenes/town/town.tscn`).
+2. Press **F5** to launch the Title Screen (`res://scenes/ui/title_screen.tscn`), then select **New Journey** or **Continue Saved Run** to enter `res://scenes/town/town.tscn`.
 
 ### Controls
 | Action | Key |
@@ -118,7 +121,13 @@ godot --headless --path . --script res://tools/build_world.gd
 # Regenerate wood_theme.tres and UI scenes
 godot --headless --path . --script res://tools/build_ui.gd
 
+# Regenerate Title Screen diorama and 4-panel Comic Intro
+godot --headless --path . --script res://tools/build_title_diorama.gd
+godot --headless --path . --script res://tools/build_intro_cinematic.gd
+
 # Run headless verification tests
+godot --headless --path . --script res://tests/test_title_and_story.gd
+godot --headless --path . --script res://tests/test_end_to_end_campaign.gd
 godot --headless --path . --script res://tests/test_town_map.gd
 godot --headless --path . --script res://tests/test_ui_layout.gd
 godot --headless --path . --script res://tests/test_stats_panel.gd

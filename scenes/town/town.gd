@@ -22,6 +22,12 @@ func _ready() -> void:
 			cam.position_smoothing_enabled = true
 			cam.position_smoothing_speed = 8.0
 		_update_biome(true)
+		var st := get_node_or_null("/root/SceneTransition")
+		if st and bool(st.get("load_save_on_town_enter")):
+			st.set("load_save_on_town_enter", false)
+			var sm := get_node_or_null("/root/SaveManager")
+			if sm and sm.has_method("load_game"):
+				sm.call_deferred("load_game")
 
 
 func _process(_delta: float) -> void:

@@ -1,0 +1,1087 @@
+[gd_scene format=4]
+
+[ext_resource type="Theme" path="res://ui/wood_theme.tres" id="1_sdyhu"]
+[ext_resource type="Script" path="res://scenes/ui/intro_cinematic.gd" id="2_15vfe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title_diorama.tscn" id="3_1xfhi"]
+[ext_resource type="Texture2D" path="res://Sprites/FX/Magic/Aura/SpriteSheet.png" id="4_8hmcn"]
+[ext_resource type="TileSet" path="res://tiles/world_tileset.tres" id="5_hvt78"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/DemonCyclop/Idle.png" id="6_e1ugo"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Cyclope/SpriteSheet.png" id="7_d4j7p"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/DragonYellow/SpriteSheet.png" id="8_btyek"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png" id="9_l87en"]
+[ext_resource type="Texture2D" path="res://Sprites/FX/Magic/Circle/SpriteSheetSpark2.png" id="10_4rpw6"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/Boy/SeparateAnim/Attack.png" id="11_oavkj"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Weapons/Sword/Sprite.png" id="12_4nvxi"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/OldMan/SeparateAnim/Idle.png" id="13_106ax"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/OldMan/Faceset.png" id="14_aohk2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dckr6"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo5o8"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3rij"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c4cd"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhnwx"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_45ryv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dckr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo5o8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3rij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c4cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhnwx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yuii"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ce7m"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14b7e"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8rup"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh5bd"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_541qi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yuii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ce7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14b7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8rup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh5bd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxbro"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7ouj"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_683hk"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eeov"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pvb4"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1u6ei"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxbro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7ouj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_683hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eeov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pvb4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vle8"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7tws"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33056"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djwkj"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e102o"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kpixs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vle8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7tws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33056")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djwkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e102o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1lmh"]
+atlas = ExtResource("6_e1ugo")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gc2w"]
+atlas = ExtResource("6_e1ugo")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gybd6"]
+atlas = ExtResource("6_e1ugo")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjmsm"]
+atlas = ExtResource("6_e1ugo")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c72w"]
+atlas = ExtResource("6_e1ugo")
+region = Rect2(200, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hrh64"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1lmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gc2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gybd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjmsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c72w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q88eu"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8s3p"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eha6p"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol5nr"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa4r8"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ekmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q88eu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8s3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eha6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol5nr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa4r8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_732fd"]
+atlas = ExtResource("7_d4j7p")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6xn4"]
+atlas = ExtResource("7_d4j7p")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aahnm"]
+atlas = ExtResource("7_d4j7p")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5u87i"]
+atlas = ExtResource("7_d4j7p")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_by436"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_732fd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6xn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aahnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5u87i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vx7jq"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tkfl"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpdkc"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkga8"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3873"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fli5s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vx7jq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tkfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpdkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkga8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3873")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm5qy"]
+atlas = ExtResource("8_btyek")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv4ny"]
+atlas = ExtResource("8_btyek")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5rwy"]
+atlas = ExtResource("8_btyek")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kxt8"]
+atlas = ExtResource("8_btyek")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_al877"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jm5qy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv4ny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5rwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kxt8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebjqy"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6vyk"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eob1c"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1ah4"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lh1td"]
+atlas = ExtResource("4_8hmcn")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fyuj5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebjqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6vyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eob1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1ah4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lh1td")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oy0oy"]
+atlas = ExtResource("9_l87en")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8jy4"]
+atlas = ExtResource("9_l87en")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa7su"]
+atlas = ExtResource("9_l87en")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3f6r"]
+atlas = ExtResource("9_l87en")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gpjxt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oy0oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8jy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa7su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3f6r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fr0jx"]
+atlas = ExtResource("10_4rpw6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10ove"]
+atlas = ExtResource("10_4rpw6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at611"]
+atlas = ExtResource("10_4rpw6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16iq6"]
+atlas = ExtResource("10_4rpw6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw6w7"]
+atlas = ExtResource("10_4rpw6")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rc3fj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fr0jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10ove")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at611")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16iq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw6w7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="IntroCinematic" type="Control" unique_id=1303331500]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_sdyhu")
+script = ExtResource("2_15vfe")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1041009461]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.05, 0.04, 1)
+
+[node name="OuterMargin" type="MarginContainer" parent="." unique_id=1635161336]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="OuterMargin" unique_id=1714804687]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="HBoxContainer" parent="OuterMargin/MainVBox" unique_id=1630556045]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BadgePanel" type="PanelContainer" parent="OuterMargin/MainVBox/TopBar" unique_id=1208672590]
+layout_mode = 2
+theme_type_variation = &"ItemTooltip"
+
+[node name="PanelBadge" type="Label" parent="OuterMargin/MainVBox/TopBar/BadgePanel" unique_id=439205473]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "PANEL 1 / 4"
+
+[node name="ChapterTitleLabel" type="Label" parent="OuterMargin/MainVBox/TopBar" unique_id=284038373]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WindowTitleLabel"
+text = "I. The Quiet Valley"
+
+[node name="PanelDotsRow" type="HBoxContainer" parent="OuterMargin/MainVBox/TopBar" unique_id=2105960157]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="Dot_0" type="ColorRect" parent="OuterMargin/MainVBox/TopBar/PanelDotsRow" unique_id=955241660]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+color = Color(1, 0.84, 0.32, 1)
+
+[node name="Dot_1" type="ColorRect" parent="OuterMargin/MainVBox/TopBar/PanelDotsRow" unique_id=593180335]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+color = Color(0.36, 0.22, 0.14, 1)
+
+[node name="Dot_2" type="ColorRect" parent="OuterMargin/MainVBox/TopBar/PanelDotsRow" unique_id=1207312993]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+color = Color(0.36, 0.22, 0.14, 1)
+
+[node name="Dot_3" type="ColorRect" parent="OuterMargin/MainVBox/TopBar/PanelDotsRow" unique_id=2060801317]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+color = Color(0.36, 0.22, 0.14, 1)
+
+[node name="AutoPlayBtn" type="Button" parent="OuterMargin/MainVBox/TopBar" unique_id=637975314]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 34)
+layout_mode = 2
+text = "Auto: Off"
+
+[node name="SkipIntroBtn" type="Button" parent="OuterMargin/MainVBox/TopBar" unique_id=559062801]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+text = "Skip Intro >>"
+
+[node name="ComicStageHolder" type="Control" parent="OuterMargin/MainVBox" unique_id=2108194481]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel1_QuietValley" type="HBoxContainer" parent="OuterMargin/MainVBox/ComicStageHolder" unique_id=488843694]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="LeftFrame" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley" unique_id=1185040379]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@2" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/LeftFrame" unique_id=128233656]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@3" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/LeftFrame/@SubViewportContainer@2" unique_id=844350017]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(760, 420)
+render_target_update_mode = 4
+
+[node name="TitleDiorama" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/LeftFrame/@SubViewportContainer@2/@SubViewport@3" unique_id=1113365116 instance=ExtResource("3_1xfhi")]
+texture_filter = 1
+
+[node name="@MarginContainer@4" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/LeftFrame" unique_id=42455154]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@5" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/LeftFrame/@MarginContainer@4" unique_id=1320067332]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_constants/outline_size = 5
+text = "OAKVALE VALLEY — BEFORE THE TREMOR"
+
+[node name="RightFrame" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley" unique_id=808693632]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@6" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame" unique_id=1851994784]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@7" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6" unique_id=753188112]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(360, 420)
+render_target_update_mode = 4
+
+[node name="SealsScene" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7" unique_id=1445317200]
+
+[node name="@ColorRect@8" type="ColorRect" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7/SealsScene" unique_id=78435510]
+offset_right = 360.0
+offset_bottom = 420.0
+color = Color(0.11, 0.14, 0.18, 1)
+
+[node name="@Camera2D@9" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7/SealsScene" unique_id=1686983479]
+position = Vector2(180, 210)
+zoom = Vector2(3.5, 3.5)
+
+[node name="SealForest" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7/SealsScene" unique_id=1656944746]
+modulate = Color(0.45, 1, 0.58, 1)
+position = Vector2(148, 210)
+sprite_frames = SubResource("SpriteFrames_45ryv")
+autoplay = "default"
+
+[node name="SealSun" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7/SealsScene" unique_id=1346393576]
+modulate = Color(1, 0.85, 0.35, 1)
+position = Vector2(180, 185)
+sprite_frames = SubResource("SpriteFrames_541qi")
+autoplay = "default"
+
+[node name="SealSpirit" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@SubViewportContainer@6/@SubViewport@7/SealsScene" unique_id=1412366163]
+modulate = Color(0.45, 0.88, 1, 1)
+position = Vector2(212, 210)
+sprite_frames = SubResource("SpriteFrames_1u6ei")
+autoplay = "default"
+
+[node name="@MarginContainer@10" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame" unique_id=548674811]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@11" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel1_QuietValley/RightFrame/@MarginContainer@10" unique_id=103227931]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_constants/outline_size = 5
+text = "THE THREE ANCIENT SEALS"
+
+[node name="Panel2_Shattering" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder" unique_id=184255707]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@12" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering" unique_id=1787507284]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@13" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12" unique_id=477437776]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1180, 420)
+render_target_update_mode = 4
+
+[node name="CitadelScene" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12/@SubViewport@13" unique_id=1827190179]
+
+[node name="Ground" type="TileMapLayer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12/@SubViewport@13/CitadelScene" unique_id=1226403263]
+tile_map_data = PackedByteArray("AAAAAAAAAAABABYAAAABAAAAAAABABYAAAACAAAAAAABABYAAAADAAAAAAABABYAAAAEAAAAAAABABYAAAAFAAAAAAABABYAAAAGAAAAAAABABYAAAAHAAAAAAABABYAAAAIAAAAAAABABYAAAAJAAAAAAABABYAAAAKAAAAAAABABYAAAALAAAAAAABABYAAAAMAAAAAAABABYAAAANAAAAAAABABYAAAAOAAAAAAABABYAAAAPAAAAAAABABYAAAAQAAAAAAABABYAAAARAAAAAAABABYAAAASAAAAAAABABYAAAATAAAAAAABABYAAAAUAAAAAAABABYAAAAVAAAAAAABABYAAAAWAAAAAAABABYAAAAXAAAAAAABABYAAAAAAAEAAAABABYAAAABAAEAAAABABYAAAACAAEAAAABABYAAAADAAEAAAABABYAAAAEAAEAAAABABYAAAAFAAEAAAABABYAAAAGAAEAAAABABYAAAAHAAEAAAABABYAAAAIAAEAAAABABYAAAAJAAEAAAABABYAAAAKAAEAAAABABYAAAALAAEAAAABABYAAAAMAAEAAAABABYAAAANAAEAAAABABYAAAAOAAEAAAABABYAAAAPAAEAAAABABYAAAAQAAEAAAABABYAAAARAAEAAAABABYAAAASAAEAAAABABYAAAATAAEAAAABABYAAAAUAAEAAAABABYAAAAVAAEAAAABABYAAAAWAAEAAAABABYAAAAXAAEAAAABABYAAAAAAAIAAAABABYAAAABAAIAAAABABYAAAACAAIAAAABABYAAAADAAIAAAABABYAAAAEAAIAAAABABYAAAAFAAIAAAABABYAAAAGAAIAAAABABYAAAAHAAIAAAABABYAAAAIAAIAAAABABYAAAAJAAIAAAABABYAAAAKAAIAAAABABYAAAALAAIAAAABABYAAAAMAAIAAAABABYAAAANAAIAAAABABYAAAAOAAIAAAABABYAAAAPAAIAAAABABYAAAAQAAIAAAABABYAAAARAAIAAAABABYAAAASAAIAAAABABYAAAATAAIAAAABABYAAAAUAAIAAAABABYAAAAVAAIAAAABABYAAAAWAAIAAAABABYAAAAXAAIAAAABABYAAAAAAAMAAAABABYAAAABAAMAAAABABYAAAACAAMAAAABABYAAAADAAMAAAABABYAAAAEAAMAAAABABYAAAAFAAMAAAABABYAAAAGAAMAAAABABYAAAAHAAMAAAABABYAAAAIAAMAAAABABYAAAAJAAMAAAABABYAAAAKAAMAAAABABYAAAALAAMAAAABABYAAAAMAAMAAAABABYAAAANAAMAAAABABYAAAAOAAMAAAABABYAAAAPAAMAAAABABYAAAAQAAMAAAABABYAAAARAAMAAAABABYAAAASAAMAAAABABYAAAATAAMAAAABABYAAAAUAAMAAAABABYAAAAVAAMAAAABABYAAAAWAAMAAAABABYAAAAXAAMAAAABABYAAAAAAAQAAAABABYAAAABAAQAAAABABYAAAACAAQAAAABABYAAAADAAQAAAABABYAAAAEAAQAAAABABYAAAAFAAQAAAABABYAAAAGAAQAAAABABYAAAAHAAQAAAABABYAAAAIAAQAAAABABYAAAAJAAQACgAGAAIAAAAKAAQAAAABABYAAAALAAQAAAABABYAAAAMAAQAAAABABYAAAANAAQAAAABABYAAAAOAAQACgAEAAIAAAAPAAQAAAABABYAAAAQAAQAAAABABYAAAARAAQAAAABABYAAAASAAQAAAABABYAAAATAAQAAAABABYAAAAUAAQAAAABABYAAAAVAAQAAAABABYAAAAWAAQAAAABABYAAAAXAAQAAAABABYAAAAAAAUAAAABABYAAAABAAUAAAABABYAAAACAAUAAAABABYAAAADAAUAAAABABYAAAAEAAUAAAABABYAAAAFAAUAAAABABYAAAAGAAUAAAABABYAAAAHAAUAAAABABYAAAAIAAUAAAABABYAAAAJAAUAAAABABYAAAAKAAUAAAABABYAAAALAAUAAAABABYAAAAMAAUAAAABABYAAAANAAUAAAABABYAAAAOAAUAAAABABYAAAAPAAUAAAABABYAAAAQAAUAAAABABYAAAARAAUAAAABABYAAAASAAUAAAABABYAAAATAAUAAAABABYAAAAUAAUAAAABABYAAAAVAAUAAAABABYAAAAWAAUAAAABABYAAAAXAAUAAAABABYAAAAAAAYAAAABABYAAAABAAYAAAABABYAAAACAAYAAAABABYAAAADAAYAAAABABYAAAAEAAYAAAABABYAAAAFAAYAAAABABYAAAAGAAYAAAABABYAAAAHAAYAAAABABYAAAAIAAYAAAABABYAAAAJAAYAAAABABYAAAAKAAYAAAABABYAAAALAAYAAAABABYAAAAMAAYAAAABABYAAAANAAYAAAABABYAAAAOAAYAAAABABYAAAAPAAYAAAABABYAAAAQAAYAAAABABYAAAARAAYAAAABABYAAAASAAYAAAABABYAAAATAAYAAAABABYAAAAUAAYAAAABABYAAAAVAAYAAAABABYAAAAWAAYAAAABABYAAAAXAAYAAAABABYAAAAAAAcAAAABABYAAAABAAcAAAABABYAAAACAAcAAAABABYAAAADAAcAAAABABYAAAAEAAcAAAABABYAAAAFAAcAAAABABYAAAAGAAcAAAABABYAAAAHAAcAAAABABYAAAAIAAcAAAABABYAAAAJAAcAAAABABYAAAAKAAcAAAABABYAAAALAAcAAAABABYAAAAMAAcAAAABABYAAAANAAcAAAABABYAAAAOAAcAAAABABYAAAAPAAcAAAABABYAAAAQAAcAAAABABYAAAARAAcAAAABABYAAAASAAcAAAABABYAAAATAAcAAAABABYAAAAUAAcAAAABABYAAAAVAAcAAAABABYAAAAWAAcAAAABABYAAAAXAAcAAAABABYAAAAAAAgAAAABABYAAAABAAgAAAABABYAAAACAAgAAAABABYAAAADAAgAAAABABYAAAAEAAgAAAABABYAAAAFAAgAAAABABYAAAAGAAgAAAABABYAAAAHAAgAAAABABYAAAAIAAgAAAABABYAAAAJAAgAAAABABYAAAAKAAgAAAABABYAAAALAAgAAAABABYAAAAMAAgAAAABABYAAAANAAgAAAABABYAAAAOAAgAAAABABYAAAAPAAgAAAABABYAAAAQAAgAAAABABYAAAARAAgAAAABABYAAAASAAgAAAABABYAAAATAAgAAAABABYAAAAUAAgAAAABABYAAAAVAAgAAAABABYAAAAWAAgAAAABABYAAAAXAAgAAAABABYAAAAAAAkAAAABABYAAAABAAkAAAABABYAAAACAAkAAAABABYAAAADAAkAAAABABYAAAAEAAkAAAABABYAAAAFAAkAAAABABYAAAAGAAkAAAABABYAAAAHAAkAAAABABYAAAAIAAkAAAABABYAAAAJAAkAAAABABYAAAAKAAkAAAABABYAAAALAAkAAAABABYAAAAMAAkAAAABABYAAAANAAkAAAABABYAAAAOAAkAAAABABYAAAAPAAkAAAABABYAAAAQAAkAAAABABYAAAARAAkAAAABABYAAAASAAkAAAABABYAAAATAAkAAAABABYAAAAUAAkAAAABABYAAAAVAAkAAAABABYAAAAWAAkAAAABABYAAAAXAAkAAAABABYAAAAAAAoAAAABABYAAAABAAoAAAABABYAAAACAAoAAAABABYAAAADAAoAAAABABYAAAAEAAoAAAABABYAAAAFAAoAAAABABYAAAAGAAoAAAABABYAAAAHAAoAAAABABYAAAAIAAoAAAABABYAAAAJAAoAAAABABYAAAAKAAoAAAABABYAAAALAAoAAAABABYAAAAMAAoAAAABABYAAAANAAoAAAABABYAAAAOAAoAAAABABYAAAAPAAoAAAABABYAAAAQAAoAAAABABYAAAARAAoAAAABABYAAAASAAoAAAABABYAAAATAAoAAAABABYAAAAUAAoAAAABABYAAAAVAAoAAAABABYAAAAWAAoAAAABABYAAAAXAAoAAAABABYAAAAAAAsAAAABABYAAAABAAsAAAABABYAAAACAAsAAAABABYAAAADAAsAAAABABYAAAAEAAsAAAABABYAAAAFAAsAAAABABYAAAAGAAsAAAABABYAAAAHAAsAAAABABYAAAAIAAsAAAABABYAAAAJAAsAAAABABYAAAAKAAsAAAABABYAAAALAAsAAAABABYAAAAMAAsAAAABABYAAAANAAsAAAABABYAAAAOAAsAAAABABYAAAAPAAsAAAABABYAAAAQAAsAAAABABYAAAARAAsAAAABABYAAAASAAsAAAABABYAAAATAAsAAAABABYAAAAUAAsAAAABABYAAAAVAAsAAAABABYAAAAWAAsAAAABABYAAAAXAAsAAAABABYAAAA=")
+tile_set = ExtResource("5_hvt78")
+collision_enabled = false
+
+[node name="AwakenedAura" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12/@SubViewport@13/CitadelScene" unique_id=2025501142]
+modulate = Color(1, 0.25, 0.45, 0.9)
+position = Vector2(188, 92)
+scale = Vector2(2.4, 2.4)
+sprite_frames = SubResource("SpriteFrames_kpixs")
+autoplay = "default"
+
+[node name="DemonCyclops" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12/@SubViewport@13/CitadelScene" unique_id=307408950]
+modulate = Color(1, 0.88, 0.9, 1)
+position = Vector2(188, 86)
+scale = Vector2(1.45, 1.45)
+sprite_frames = SubResource("SpriteFrames_hrh64")
+autoplay = "default"
+
+[node name="@Camera2D@14" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@SubViewportContainer@12/@SubViewport@13/CitadelScene" unique_id=1301692719]
+position = Vector2(188, 86)
+zoom = Vector2(4.2, 4.2)
+
+[node name="@MarginContainer@15" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering" unique_id=330356659]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@16" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel2_Shattering/@MarginContainer@15" unique_id=1219926138]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(1, 0.55, 0.62, 1)
+theme_override_constants/outline_size = 5
+text = "KRAAAK!! — THE DEMON CITADEL AWAKENS"
+
+[node name="Panel3_ThreeSeals" type="HBoxContainer" parent="OuterMargin/MainVBox/ComicStageHolder" unique_id=1300642127]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="SealCard_0" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals" unique_id=1406837001]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@17" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0" unique_id=17571829]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@18" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17" unique_id=2054941902]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(380, 420)
+render_target_update_mode = 4
+
+[node name="@Node2D@19" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17/@SubViewport@18" unique_id=1010074153]
+
+[node name="Ground" type="TileMapLayer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17/@SubViewport@18/@Node2D@19" unique_id=2077661789]
+tile_map_data = PackedByteArray("AAAAAAAAAAAMAAwAAAABAAAAAAAMAAwAAAACAAAAAAAMAAwAAAADAAAAAAAMAAwAAAAEAAAAAAAMAAwAAAAFAAAAAAAMAAwAAAAGAAAAAAAMAAwAAAAHAAAAAAAMAAwAAAAIAAAAAAAMAAwAAAAJAAAAAAAMAAwAAAAKAAAAAAAMAAwAAAALAAAAAAAMAAwAAAAMAAAAAAAMAAwAAAANAAAAAAAMAAwAAAAAAAEAAAAMAAwAAAABAAEAAAAMAAwAAAACAAEAAAAMAAwAAAADAAEAAAAMAAwAAAAEAAEAAAAMAAwAAAAFAAEAAAAMAAwAAAAGAAEAAAAMAAwAAAAHAAEAAAAMAAwAAAAIAAEAAAAMAAwAAAAJAAEAAAAMAAwAAAAKAAEAAAAMAAwAAAALAAEAAAAMAAwAAAAMAAEAAAAMAAwAAAANAAEAAAAMAAwAAAAAAAIAAAAMAAwAAAABAAIAAAAMAAwAAAACAAIAAAAMAAwAAAADAAIAAAAMAAwAAAAEAAIAAAAMAAwAAAAFAAIAAAAMAAwAAAAGAAIAAAAMAAwAAAAHAAIAAAAMAAwAAAAIAAIAAAAMAAwAAAAJAAIAAAAMAAwAAAAKAAIAAAAMAAwAAAALAAIAAAAMAAwAAAAMAAIAAAAMAAwAAAANAAIAAAAMAAwAAAAAAAMAAAAMAAwAAAABAAMAAAAMAAwAAAACAAMAAAAMAAwAAAADAAMAAAAMAAwAAAAEAAMAAAAMAAwAAAAFAAMAAAAMAAwAAAAGAAMAAAAMAAwAAAAHAAMAAAAMAAwAAAAIAAMAAAAMAAwAAAAJAAMAAAAMAAwAAAAKAAMAAAAMAAwAAAALAAMAAAAMAAwAAAAMAAMAAAAMAAwAAAANAAMAAAAMAAwAAAAAAAQAAAAMAAwAAAABAAQAAAAMAAwAAAACAAQAAAAMAAwAAAADAAQAAAAMAAwAAAAEAAQAAAAMAAwAAAAFAAQAAAAMAAwAAAAGAAQAAAAMAAwAAAAHAAQAAAAMAAwAAAAIAAQAAAAMAAwAAAAJAAQAAAAMAAwAAAAKAAQAAAAMAAwAAAALAAQAAAAMAAwAAAAMAAQAAAAMAAwAAAANAAQAAAAMAAwAAAAAAAUAAAAMAAwAAAABAAUAAAAMAAwAAAACAAUAAAAMAAwAAAADAAUAAAAMAAwAAAAEAAUAAAAMAAwAAAAFAAUAAAAMAAwAAAAGAAUACgACAAIAAAAHAAUAAAAMAAwAAAAIAAUAAAAMAAwAAAAJAAUAAAAMAAwAAAAKAAUAAAAMAAwAAAALAAUAAAAMAAwAAAAMAAUAAAAMAAwAAAANAAUAAAAMAAwAAAAAAAYAAAAMAAwAAAABAAYAAAAMAAwAAAACAAYAAAAMAAwAAAADAAYAAAAMAAwAAAAEAAYAAAAMAAwAAAAFAAYAAAAMAAwAAAAGAAYAAAAMAAwAAAAHAAYAAAAMAAwAAAAIAAYAAAAMAAwAAAAJAAYAAAAMAAwAAAAKAAYAAAAMAAwAAAALAAYAAAAMAAwAAAAMAAYAAAAMAAwAAAANAAYAAAAMAAwAAAAAAAcAAAAMAAwAAAABAAcAAAAMAAwAAAACAAcAAAAMAAwAAAADAAcAAAAMAAwAAAAEAAcAAAAMAAwAAAAFAAcAAAAMAAwAAAAGAAcAAAAMAAwAAAAHAAcAAAAMAAwAAAAIAAcAAAAMAAwAAAAJAAcAAAAMAAwAAAAKAAcAAAAMAAwAAAALAAcAAAAMAAwAAAAMAAcAAAAMAAwAAAANAAcAAAAMAAwAAAAAAAgAAAAMAAwAAAABAAgAAAAMAAwAAAACAAgAAAAMAAwAAAADAAgAAAAMAAwAAAAEAAgAAAAMAAwAAAAFAAgAAAAMAAwAAAAGAAgAAAAMAAwAAAAHAAgAAAAMAAwAAAAIAAgAAAAMAAwAAAAJAAgAAAAMAAwAAAAKAAgAAAAMAAwAAAALAAgAAAAMAAwAAAAMAAgAAAAMAAwAAAANAAgAAAAMAAwAAAAAAAkAAAAMAAwAAAABAAkAAAAMAAwAAAACAAkAAAAMAAwAAAADAAkAAAAMAAwAAAAEAAkAAAAMAAwAAAAFAAkAAAAMAAwAAAAGAAkAAAAMAAwAAAAHAAkAAAAMAAwAAAAIAAkAAAAMAAwAAAAJAAkAAAAMAAwAAAAKAAkAAAAMAAwAAAALAAkAAAAMAAwAAAAMAAkAAAAMAAwAAAANAAkAAAAMAAwAAAAAAAoAAAAMAAwAAAABAAoAAAAMAAwAAAACAAoAAAAMAAwAAAADAAoAAAAMAAwAAAAEAAoAAAAMAAwAAAAFAAoAAAAMAAwAAAAGAAoAAAAMAAwAAAAHAAoAAAAMAAwAAAAIAAoAAAAMAAwAAAAJAAoAAAAMAAwAAAAKAAoAAAAMAAwAAAALAAoAAAAMAAwAAAAMAAoAAAAMAAwAAAANAAoAAAAMAAwAAAAAAAsAAAAMAAwAAAABAAsAAAAMAAwAAAACAAsAAAAMAAwAAAADAAsAAAAMAAwAAAAEAAsAAAAMAAwAAAAFAAsAAAAMAAwAAAAGAAsAAAAMAAwAAAAHAAsAAAAMAAwAAAAIAAsAAAAMAAwAAAAJAAsAAAAMAAwAAAAKAAsAAAAMAAwAAAALAAsAAAAMAAwAAAAMAAsAAAAMAAwAAAANAAsAAAAMAAwAAAA=")
+tile_set = ExtResource("5_hvt78")
+collision_enabled = false
+
+[node name="Aura" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17/@SubViewport@18/@Node2D@19" unique_id=972437298]
+modulate = Color(0.45, 1, 0.58, 1)
+position = Vector2(104, 80)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_2ekmb")
+autoplay = "default"
+
+[node name="Mob" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17/@SubViewport@18/@Node2D@19" unique_id=1009493211]
+position = Vector2(104, 108)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_by436")
+autoplay = "default"
+
+[node name="@Camera2D@20" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@SubViewportContainer@17/@SubViewport@18/@Node2D@19" unique_id=1481522029]
+position = Vector2(104, 92)
+zoom = Vector2(4, 4)
+
+[node name="@MarginContainer@21" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0" unique_id=997688518]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@22" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_0/@MarginContainer@21" unique_id=296067042]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(0.45, 1, 0.58, 1)
+theme_override_constants/outline_size = 5
+text = "1. DARKWOOD RUINS  •  Unlocks: Fireball"
+
+[node name="SealCard_1" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals" unique_id=1080119915]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@23" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1" unique_id=1471823000]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@24" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23" unique_id=1993102067]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(380, 420)
+render_target_update_mode = 4
+
+[node name="@Node2D@25" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23/@SubViewport@24" unique_id=442462047]
+
+[node name="Ground" type="TileMapLayer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23/@SubViewport@24/@Node2D@25" unique_id=43287019]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAUAAAABAAAAAAABAAUAAAACAAAAAAABAAUAAAADAAAAAAABAAUAAAAEAAAAAAABAAUAAAAFAAAAAAABAAUAAAAGAAAAAAABAAUAAAAHAAAAAAABAAUAAAAIAAAAAAABAAUAAAAJAAAAAAABAAUAAAAKAAAAAAABAAUAAAALAAAAAAABAAUAAAAMAAAAAAABAAUAAAANAAAAAAABAAUAAAAAAAEAAAABAAUAAAABAAEAAAABAAUAAAACAAEAAAABAAUAAAADAAEAAAABAAUAAAAEAAEAAAABAAUAAAAFAAEAAAABAAUAAAAGAAEAAAABAAUAAAAHAAEAAAABAAUAAAAIAAEAAAABAAUAAAAJAAEAAAABAAUAAAAKAAEAAAABAAUAAAALAAEAAAABAAUAAAAMAAEAAAABAAUAAAANAAEAAAABAAUAAAAAAAIAAAABAAUAAAABAAIAAAABAAUAAAACAAIAAAABAAUAAAADAAIAAAABAAUAAAAEAAIAAAABAAUAAAAFAAIAAAABAAUAAAAGAAIAAAABAAUAAAAHAAIAAAABAAUAAAAIAAIAAAABAAUAAAAJAAIAAAABAAUAAAAKAAIAAAABAAUAAAALAAIAAAABAAUAAAAMAAIAAAABAAUAAAANAAIAAAABAAUAAAAAAAMAAAABAAUAAAABAAMAAAABAAUAAAACAAMAAAABAAUAAAADAAMAAAABAAUAAAAEAAMAAAABAAUAAAAFAAMAAAABAAUAAAAGAAMAAAABAAUAAAAHAAMAAAABAAUAAAAIAAMAAAABAAUAAAAJAAMAAAABAAUAAAAKAAMAAAABAAUAAAALAAMAAAABAAUAAAAMAAMAAAABAAUAAAANAAMAAAABAAUAAAAAAAQAAAABAAUAAAABAAQAAAABAAUAAAACAAQAAAABAAUAAAADAAQAAAABAAUAAAAEAAQAAAABAAUAAAAFAAQAAAABAAUAAAAGAAQAAAABAAUAAAAHAAQAAAABAAUAAAAIAAQAAAABAAUAAAAJAAQAAAABAAUAAAAKAAQAAAABAAUAAAALAAQAAAABAAUAAAAMAAQAAAABAAUAAAANAAQAAAABAAUAAAAAAAUAAAABAAUAAAABAAUAAAABAAUAAAACAAUAAAABAAUAAAADAAUAAAABAAUAAAAEAAUAAAABAAUAAAAFAAUAAAABAAUAAAAGAAUACgACAAIAAAAHAAUAAAABAAUAAAAIAAUAAAABAAUAAAAJAAUAAAABAAUAAAAKAAUAAAABAAUAAAALAAUAAAABAAUAAAAMAAUAAAABAAUAAAANAAUAAAABAAUAAAAAAAYAAAABAAUAAAABAAYAAAABAAUAAAACAAYAAAABAAUAAAADAAYAAAABAAUAAAAEAAYAAAABAAUAAAAFAAYAAAABAAUAAAAGAAYAAAABAAUAAAAHAAYAAAABAAUAAAAIAAYAAAABAAUAAAAJAAYAAAABAAUAAAAKAAYAAAABAAUAAAALAAYAAAABAAUAAAAMAAYAAAABAAUAAAANAAYAAAABAAUAAAAAAAcAAAABAAUAAAABAAcAAAABAAUAAAACAAcAAAABAAUAAAADAAcAAAABAAUAAAAEAAcAAAABAAUAAAAFAAcAAAABAAUAAAAGAAcAAAABAAUAAAAHAAcAAAABAAUAAAAIAAcAAAABAAUAAAAJAAcAAAABAAUAAAAKAAcAAAABAAUAAAALAAcAAAABAAUAAAAMAAcAAAABAAUAAAANAAcAAAABAAUAAAAAAAgAAAABAAUAAAABAAgAAAABAAUAAAACAAgAAAABAAUAAAADAAgAAAABAAUAAAAEAAgAAAABAAUAAAAFAAgAAAABAAUAAAAGAAgAAAABAAUAAAAHAAgAAAABAAUAAAAIAAgAAAABAAUAAAAJAAgAAAABAAUAAAAKAAgAAAABAAUAAAALAAgAAAABAAUAAAAMAAgAAAABAAUAAAANAAgAAAABAAUAAAAAAAkAAAABAAUAAAABAAkAAAABAAUAAAACAAkAAAABAAUAAAADAAkAAAABAAUAAAAEAAkAAAABAAUAAAAFAAkAAAABAAUAAAAGAAkAAAABAAUAAAAHAAkAAAABAAUAAAAIAAkAAAABAAUAAAAJAAkAAAABAAUAAAAKAAkAAAABAAUAAAALAAkAAAABAAUAAAAMAAkAAAABAAUAAAANAAkAAAABAAUAAAAAAAoAAAABAAUAAAABAAoAAAABAAUAAAACAAoAAAABAAUAAAADAAoAAAABAAUAAAAEAAoAAAABAAUAAAAFAAoAAAABAAUAAAAGAAoAAAABAAUAAAAHAAoAAAABAAUAAAAIAAoAAAABAAUAAAAJAAoAAAABAAUAAAAKAAoAAAABAAUAAAALAAoAAAABAAUAAAAMAAoAAAABAAUAAAANAAoAAAABAAUAAAAAAAsAAAABAAUAAAABAAsAAAABAAUAAAACAAsAAAABAAUAAAADAAsAAAABAAUAAAAEAAsAAAABAAUAAAAFAAsAAAABAAUAAAAGAAsAAAABAAUAAAAHAAsAAAABAAUAAAAIAAsAAAABAAUAAAAJAAsAAAABAAUAAAAKAAsAAAABAAUAAAALAAsAAAABAAUAAAAMAAsAAAABAAUAAAANAAsAAAABAAUAAAA=")
+tile_set = ExtResource("5_hvt78")
+collision_enabled = false
+
+[node name="Aura" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23/@SubViewport@24/@Node2D@25" unique_id=1121436466]
+modulate = Color(1, 0.78, 0.32, 1)
+position = Vector2(104, 80)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_fli5s")
+autoplay = "default"
+
+[node name="Mob" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23/@SubViewport@24/@Node2D@25" unique_id=1085083639]
+position = Vector2(104, 108)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_al877")
+autoplay = "default"
+
+[node name="@Camera2D@26" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@SubViewportContainer@23/@SubViewport@24/@Node2D@25" unique_id=1226170015]
+position = Vector2(104, 92)
+zoom = Vector2(4, 4)
+
+[node name="@MarginContainer@27" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1" unique_id=1485266836]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@28" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_1/@MarginContainer@27" unique_id=1299892522]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(1, 0.78, 0.32, 1)
+theme_override_constants/outline_size = 5
+text = "2. DESERT KEEP  •  Unlocks: Water Canon"
+
+[node name="SealCard_2" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals" unique_id=64994075]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@29" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2" unique_id=245813046]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@30" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29" unique_id=1306214709]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(380, 420)
+render_target_update_mode = 4
+
+[node name="@Node2D@31" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29/@SubViewport@30" unique_id=1357083702]
+
+[node name="Ground" type="TileMapLayer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29/@SubViewport@30/@Node2D@31" unique_id=1865329089]
+tile_map_data = PackedByteArray("AAAAAAAAAAAMABMAAAABAAAAAAAMABMAAAACAAAAAAAMABMAAAADAAAAAAAMABMAAAAEAAAAAAAMABMAAAAFAAAAAAAMABMAAAAGAAAAAAAMABMAAAAHAAAAAAAMABMAAAAIAAAAAAAMABMAAAAJAAAAAAAMABMAAAAKAAAAAAAMABMAAAALAAAAAAAMABMAAAAMAAAAAAAMABMAAAANAAAAAAAMABMAAAAAAAEAAAAMABMAAAABAAEAAAAMABMAAAACAAEAAAAMABMAAAADAAEAAAAMABMAAAAEAAEAAAAMABMAAAAFAAEAAAAMABMAAAAGAAEAAAAMABMAAAAHAAEAAAAMABMAAAAIAAEAAAAMABMAAAAJAAEAAAAMABMAAAAKAAEAAAAMABMAAAALAAEAAAAMABMAAAAMAAEAAAAMABMAAAANAAEAAAAMABMAAAAAAAIAAAAMABMAAAABAAIAAAAMABMAAAACAAIAAAAMABMAAAADAAIAAAAMABMAAAAEAAIAAAAMABMAAAAFAAIAAAAMABMAAAAGAAIAAAAMABMAAAAHAAIAAAAMABMAAAAIAAIAAAAMABMAAAAJAAIAAAAMABMAAAAKAAIAAAAMABMAAAALAAIAAAAMABMAAAAMAAIAAAAMABMAAAANAAIAAAAMABMAAAAAAAMAAAAMABMAAAABAAMAAAAMABMAAAACAAMAAAAMABMAAAADAAMAAAAMABMAAAAEAAMAAAAMABMAAAAFAAMAAAAMABMAAAAGAAMAAAAMABMAAAAHAAMAAAAMABMAAAAIAAMAAAAMABMAAAAJAAMAAAAMABMAAAAKAAMAAAAMABMAAAALAAMAAAAMABMAAAAMAAMAAAAMABMAAAANAAMAAAAMABMAAAAAAAQAAAAMABMAAAABAAQAAAAMABMAAAACAAQAAAAMABMAAAADAAQAAAAMABMAAAAEAAQAAAAMABMAAAAFAAQAAAAMABMAAAAGAAQAAAAMABMAAAAHAAQAAAAMABMAAAAIAAQAAAAMABMAAAAJAAQAAAAMABMAAAAKAAQAAAAMABMAAAALAAQAAAAMABMAAAAMAAQAAAAMABMAAAANAAQAAAAMABMAAAAAAAUAAAAMABMAAAABAAUAAAAMABMAAAACAAUAAAAMABMAAAADAAUAAAAMABMAAAAEAAUAAAAMABMAAAAFAAUAAAAMABMAAAAGAAUACgACAAIAAAAHAAUAAAAMABMAAAAIAAUAAAAMABMAAAAJAAUAAAAMABMAAAAKAAUAAAAMABMAAAALAAUAAAAMABMAAAAMAAUAAAAMABMAAAANAAUAAAAMABMAAAAAAAYAAAAMABMAAAABAAYAAAAMABMAAAACAAYAAAAMABMAAAADAAYAAAAMABMAAAAEAAYAAAAMABMAAAAFAAYAAAAMABMAAAAGAAYAAAAMABMAAAAHAAYAAAAMABMAAAAIAAYAAAAMABMAAAAJAAYAAAAMABMAAAAKAAYAAAAMABMAAAALAAYAAAAMABMAAAAMAAYAAAAMABMAAAANAAYAAAAMABMAAAAAAAcAAAAMABMAAAABAAcAAAAMABMAAAACAAcAAAAMABMAAAADAAcAAAAMABMAAAAEAAcAAAAMABMAAAAFAAcAAAAMABMAAAAGAAcAAAAMABMAAAAHAAcAAAAMABMAAAAIAAcAAAAMABMAAAAJAAcAAAAMABMAAAAKAAcAAAAMABMAAAALAAcAAAAMABMAAAAMAAcAAAAMABMAAAANAAcAAAAMABMAAAAAAAgAAAAMABMAAAABAAgAAAAMABMAAAACAAgAAAAMABMAAAADAAgAAAAMABMAAAAEAAgAAAAMABMAAAAFAAgAAAAMABMAAAAGAAgAAAAMABMAAAAHAAgAAAAMABMAAAAIAAgAAAAMABMAAAAJAAgAAAAMABMAAAAKAAgAAAAMABMAAAALAAgAAAAMABMAAAAMAAgAAAAMABMAAAANAAgAAAAMABMAAAAAAAkAAAAMABMAAAABAAkAAAAMABMAAAACAAkAAAAMABMAAAADAAkAAAAMABMAAAAEAAkAAAAMABMAAAAFAAkAAAAMABMAAAAGAAkAAAAMABMAAAAHAAkAAAAMABMAAAAIAAkAAAAMABMAAAAJAAkAAAAMABMAAAAKAAkAAAAMABMAAAALAAkAAAAMABMAAAAMAAkAAAAMABMAAAANAAkAAAAMABMAAAAAAAoAAAAMABMAAAABAAoAAAAMABMAAAACAAoAAAAMABMAAAADAAoAAAAMABMAAAAEAAoAAAAMABMAAAAFAAoAAAAMABMAAAAGAAoAAAAMABMAAAAHAAoAAAAMABMAAAAIAAoAAAAMABMAAAAJAAoAAAAMABMAAAAKAAoAAAAMABMAAAALAAoAAAAMABMAAAAMAAoAAAAMABMAAAANAAoAAAAMABMAAAAAAAsAAAAMABMAAAABAAsAAAAMABMAAAACAAsAAAAMABMAAAADAAsAAAAMABMAAAAEAAsAAAAMABMAAAAFAAsAAAAMABMAAAAGAAsAAAAMABMAAAAHAAsAAAAMABMAAAAIAAsAAAAMABMAAAAJAAsAAAAMABMAAAAKAAsAAAAMABMAAAALAAsAAAAMABMAAAAMAAsAAAAMABMAAAANAAsAAAAMABMAAAA=")
+tile_set = ExtResource("5_hvt78")
+collision_enabled = false
+
+[node name="Aura" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29/@SubViewport@30/@Node2D@31" unique_id=1390422258]
+modulate = Color(0.72, 0.52, 1, 1)
+position = Vector2(104, 80)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_fyuj5")
+autoplay = "default"
+
+[node name="Mob" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29/@SubViewport@30/@Node2D@31" unique_id=832515124]
+position = Vector2(104, 108)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_gpjxt")
+autoplay = "default"
+
+[node name="@Camera2D@32" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@SubViewportContainer@29/@SubViewport@30/@Node2D@31" unique_id=2030176844]
+position = Vector2(104, 92)
+zoom = Vector2(4, 4)
+
+[node name="@MarginContainer@33" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2" unique_id=1887287441]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@34" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel3_ThreeSeals/SealCard_2/@MarginContainer@33" unique_id=1365414649]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(0.72, 0.52, 1, 1)
+theme_override_constants/outline_size = 5
+text = "3. SHADOWFEN  •  Unlocks: Renewal"
+
+[node name="Panel4_CallToArms" type="PanelContainer" parent="OuterMargin/MainVBox/ComicStageHolder" unique_id=713669473]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"ItemTooltip"
+
+[node name="@SubViewportContainer@35" type="SubViewportContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms" unique_id=572889524]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="@SubViewport@36" type="SubViewport" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35" unique_id=1316998928]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1180, 420)
+render_target_update_mode = 4
+
+[node name="HeroStage" type="Node2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36" unique_id=1587822985]
+
+[node name="Ground" type="TileMapLayer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=1821029588]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAwAAAABAAAAAAABAAwAAAACAAAAAAABAAwAAAADAAAAAAABAAwAAAAEAAAAAAABAAwAAAAFAAAAAAABAAwAAAAGAAAAAAABAAwAAAAHAAAAAAABAAwAAAAIAAAAAAABAAwAAAAJAAAAAAABAAwAAAAKAAAAAAABAAwAAAALAAAAAAABAAwAAAAMAAAAAAABAAwAAAANAAAAAAABAAwAAAAOAAAAAAABAAwAAAAPAAAAAAABAAwAAAAQAAAAAAABAAwAAAARAAAAAAABAAwAAAASAAAAAAABAAwAAAATAAAAAAABAAwAAAAUAAAAAAABAAwAAAAVAAAAAAABAAwAAAAWAAAAAAABAAwAAAAXAAAAAAABAAwAAAAAAAEAAAABAAwAAAABAAEAAAABAAwAAAACAAEAAAABAAwAAAADAAEAAAABAAwAAAAEAAEAAAABAAwAAAAFAAEAAAABAAwAAAAGAAEAAAABAAwAAAAHAAEAAAABAAwAAAAIAAEAAAABAAwAAAAJAAEAAAABAAwAAAAKAAEAAAABAAwAAAALAAEAAAABAAwAAAAMAAEAAAABAAwAAAANAAEAAAABAAwAAAAOAAEAAAABAAwAAAAPAAEAAAABAAwAAAAQAAEAAAABAAwAAAARAAEAAAABAAwAAAASAAEAAAABAAwAAAATAAEAAAABAAwAAAAUAAEAAAABAAwAAAAVAAEAAAABAAwAAAAWAAEAAAABAAwAAAAXAAEAAAABAAwAAAAAAAIAAAABAAwAAAABAAIAAAABAAwAAAACAAIAAAABAAwAAAADAAIAAAABAAwAAAAEAAIAAAABAAwAAAAFAAIAAAABAAwAAAAGAAIAAAABAAwAAAAHAAIAAAABAAwAAAAIAAIAAAABAAwAAAAJAAIAAAABAAwAAAAKAAIAAAABAAwAAAALAAIAAAABAAwAAAAMAAIAAAABAAwAAAANAAIAAAABAAwAAAAOAAIAAAABAAwAAAAPAAIAAAABAAwAAAAQAAIAAAABAAwAAAARAAIAAAABAAwAAAASAAIAAAABAAwAAAATAAIAAAABAAwAAAAUAAIAAAABAAwAAAAVAAIAAAABAAwAAAAWAAIAAAABAAwAAAAXAAIAAAABAAwAAAAAAAMAAAABAAwAAAABAAMAAAABAAwAAAACAAMAAAABAAwAAAADAAMAAAABAAwAAAAEAAMAAAABAAwAAAAFAAMAAAABAAwAAAAGAAMAAAABAAwAAAAHAAMAAAABAAwAAAAIAAMAAAABAAwAAAAJAAMAAAABAAwAAAAKAAMAAAABAAwAAAALAAMAAAABAAwAAAAMAAMAAAABAAwAAAANAAMAAAABAAwAAAAOAAMAAAABAAwAAAAPAAMAAAABAAwAAAAQAAMAAAABAAwAAAARAAMAAAABAAwAAAASAAMAAAABAAwAAAATAAMAAAABAAwAAAAUAAMAAAABAAwAAAAVAAMAAAABAAwAAAAWAAMAAAABAAwAAAAXAAMAAAABAAwAAAAAAAQAAAABAAwAAAABAAQAAAABAAwAAAACAAQAAAABAAwAAAADAAQAAAABAAwAAAAEAAQAAAABAAwAAAAFAAQAAAABAAwAAAAGAAQAAAABAAwAAAAHAAQAAAABAAwAAAAIAAQAAAABAAwAAAAJAAQAAAABAAwAAAAKAAQAAAABAAwAAAALAAQAAAABAAwAAAAMAAQAAAABAAwAAAANAAQAAAABAAwAAAAOAAQAAAABAAwAAAAPAAQAAAABAAwAAAAQAAQAAAABAAwAAAARAAQAAAABAAwAAAASAAQAAAABAAwAAAATAAQAAAABAAwAAAAUAAQAAAABAAwAAAAVAAQAAAABAAwAAAAWAAQAAAABAAwAAAAXAAQAAAABAAwAAAAAAAUAAAABAAwAAAABAAUAAAABAAwAAAACAAUAAAABAAwAAAADAAUAAAABAAwAAAAEAAUAAAABAAwAAAAFAAUAAAABAAwAAAAGAAUAAAABAAwAAAAHAAUAAAABAAwAAAAIAAUAAAABAAwAAAAJAAUAAAABAAwAAAAKAAUAAAABAAwAAAALAAUAAAABAAwAAAAMAAUAAAABAAwAAAANAAUAAAABAAwAAAAOAAUAAAABAAwAAAAPAAUAAAABAAwAAAAQAAUAAAABAAwAAAARAAUAAAABAAwAAAASAAUAAAABAAwAAAATAAUAAAABAAwAAAAUAAUAAAABAAwAAAAVAAUAAAABAAwAAAAWAAUAAAABAAwAAAAXAAUAAAABAAwAAAAAAAYAAAABAAEAAAABAAYAAAABAAEAAAACAAYAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAABAAEAAAAJAAYAAAABAAEAAAAKAAYAAAABAAEAAAALAAYAAAABAAEAAAAMAAYAAAABAAEAAAANAAYAAAABAAEAAAAOAAYAAAABAAEAAAAPAAYAAAABAAEAAAAQAAYAAAABAAEAAAARAAYAAAABAAEAAAASAAYAAAABAAEAAAATAAYAAAABAAEAAAAUAAYAAAABAAEAAAAVAAYAAAABAAEAAAAWAAYAAAABAAEAAAAXAAYAAAABAAEAAAAAAAcAAAABAAEAAAABAAcAAAABAAEAAAACAAcAAAABAAEAAAADAAcAAAABAAEAAAAEAAcAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAAHAAcAAAABAAEAAAAIAAcAAAABAAEAAAAJAAcAAAABAAEAAAAKAAcAAAABAAEAAAALAAcAAAABAAEAAAAMAAcAAAABAAEAAAANAAcAAAABAAEAAAAOAAcAAAABAAEAAAAPAAcAAAABAAEAAAAQAAcAAAABAAEAAAARAAcAAAABAAEAAAASAAcAAAABAAEAAAATAAcAAAABAAEAAAAUAAcAAAABAAEAAAAVAAcAAAABAAEAAAAWAAcAAAABAAEAAAAXAAcAAAABAAEAAAAAAAgAAAABAAEAAAABAAgAAAABAAEAAAACAAgAAAABAAEAAAADAAgAAAABAAEAAAAEAAgAAAABAAEAAAAFAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAgAAAABAAEAAAAIAAgAAAABAAEAAAAJAAgAAAABAAEAAAAKAAgAAAABAAEAAAALAAgAAAABAAEAAAAMAAgAAAABAAEAAAANAAgAAAABAAEAAAAOAAgAAAABAAEAAAAPAAgAAAABAAEAAAAQAAgAAAABAAEAAAARAAgAAAABAAEAAAASAAgAAAABAAEAAAATAAgAAAABAAEAAAAUAAgAAAABAAEAAAAVAAgAAAABAAEAAAAWAAgAAAABAAEAAAAXAAgAAAABAAEAAAAAAAkAAAABAAEAAAABAAkAAAABAAEAAAACAAkAAAABAAEAAAADAAkAAAABAAEAAAAEAAkAAAABAAEAAAAFAAkAAAABAAEAAAAGAAkAAAABAAEAAAAHAAkAAAABAAEAAAAIAAkAAAABAAEAAAAJAAkAAAABAAEAAAAKAAkAAAABAAEAAAALAAkAAAABAAEAAAAMAAkAAAABAAEAAAANAAkAAAABAAEAAAAOAAkAAAABAAEAAAAPAAkAAAABAAEAAAAQAAkAAAABAAEAAAARAAkAAAABAAEAAAASAAkAAAABAAEAAAATAAkAAAABAAEAAAAUAAkAAAABAAEAAAAVAAkAAAABAAEAAAAWAAkAAAABAAEAAAAXAAkAAAABAAEAAAAAAAoAAAABAAEAAAABAAoAAAABAAEAAAACAAoAAAABAAEAAAADAAoAAAABAAEAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAABAAEAAAAHAAoAAAABAAEAAAAIAAoAAAABAAEAAAAJAAoAAAABAAEAAAAKAAoAAAABAAEAAAALAAoAAAABAAEAAAAMAAoAAAABAAEAAAANAAoAAAABAAEAAAAOAAoAAAABAAEAAAAPAAoAAAABAAEAAAAQAAoAAAABAAEAAAARAAoAAAABAAEAAAASAAoAAAABAAEAAAATAAoAAAABAAEAAAAUAAoAAAABAAEAAAAVAAoAAAABAAEAAAAWAAoAAAABAAEAAAAXAAoAAAABAAEAAAAAAAsAAAABAAEAAAABAAsAAAABAAEAAAACAAsAAAABAAEAAAADAAsAAAABAAEAAAAEAAsAAAABAAEAAAAFAAsAAAABAAEAAAAGAAsAAAABAAEAAAAHAAsAAAABAAEAAAAIAAsAAAABAAEAAAAJAAsAAAABAAEAAAAKAAsAAAABAAEAAAALAAsAAAABAAEAAAAMAAsAAAABAAEAAAANAAsAAAABAAEAAAAOAAsAAAABAAEAAAAPAAsAAAABAAEAAAAQAAsAAAABAAEAAAARAAsAAAABAAEAAAASAAsAAAABAAEAAAATAAsAAAABAAEAAAAUAAsAAAABAAEAAAAVAAsAAAABAAEAAAAWAAsAAAABAAEAAAAXAAsAAAABAAEAAAA=")
+tile_set = ExtResource("5_hvt78")
+collision_enabled = false
+
+[node name="HeroAura" type="AnimatedSprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=1947019372]
+modulate = Color(1, 0.9, 0.45, 0.9)
+position = Vector2(176, 98)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_rc3fj")
+autoplay = "default"
+
+[node name="Hero" type="Sprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=1423183740]
+position = Vector2(172, 100)
+texture = ExtResource("11_oavkj")
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Sword" type="Sprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=718074929]
+position = Vector2(186, 98)
+rotation = 1.5707964
+texture = ExtResource("12_4nvxi")
+
+[node name="Elder" type="Sprite2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=653180512]
+position = Vector2(212, 100)
+texture = ExtResource("13_106ax")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="@Camera2D@37" type="Camera2D" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@SubViewportContainer@35/@SubViewport@36/HeroStage" unique_id=2113746596]
+position = Vector2(188, 96)
+zoom = Vector2(4.6, 4.6)
+
+[node name="@MarginContainer@38" type="MarginContainer" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms" unique_id=1041098480]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+
+[node name="@Label@39" type="Label" parent="OuterMargin/MainVBox/ComicStageHolder/Panel4_CallToArms/@MarginContainer@38" unique_id=1811592081]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TooltipTitle"
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_constants/outline_size = 5
+text = "DAWN OF THE THREE SEALS — ENTER OAKVALE"
+
+[node name="StoryDialogueBox" type="PanelContainer" parent="OuterMargin/MainVBox" unique_id=995070191]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+theme_type_variation = &"ItemTooltip"
+
+[node name="VnRow" type="HBoxContainer" parent="OuterMargin/MainVBox/StoryDialogueBox" unique_id=10150178]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PortraitCol" type="VBoxContainer" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow" unique_id=926009059]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PortraitFrame" type="PanelContainer" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/PortraitCol" unique_id=708478373]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+theme_type_variation = &"PortraitFrame"
+
+[node name="StoryPortrait" type="TextureRect" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/PortraitCol/PortraitFrame" unique_id=1909113203]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_aohk2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StorySpeakerLabel" type="Label" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/PortraitCol" unique_id=158367585]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlayerLevelLabel"
+text = "Elder Rowan"
+horizontal_alignment = 1
+
+[node name="TextCol" type="VBoxContainer" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow" unique_id=772431774]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StoryCaptionLabel" type="Label" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/TextCol" unique_id=759225504]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"TooltipTitle"
+autowrap_mode = 3
+
+[node name="CtrlRow" type="HBoxContainer" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/TextCol" unique_id=2017949384]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HintLabel" type="Label" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/TextCol/CtrlRow" unique_id=1924086627]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TooltipMeta"
+text = "Space / E: Continue   •   Left / Right: Browse   •   Esc: Skip"
+
+[node name="StoryBackBtn" type="Button" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/TextCol/CtrlRow" unique_id=1993181684]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+text = "Back"
+
+[node name="StoryNextBtn" type="Button" parent="OuterMargin/MainVBox/StoryDialogueBox/VnRow/TextCol/CtrlRow" unique_id=1898221444]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(154, 34)
+layout_mode = 2
+text = "Continue →"
