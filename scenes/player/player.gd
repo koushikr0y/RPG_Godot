@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 const FLOATING_TEXT_SCENE := preload("res://scenes/fx/floating_text.tscn")
+const UNARMED_WEAPON_TEX := preload("res://Sprites/Items/Weapons/Stick/Sprite.png")
 
 const DIR_VECTORS := {
 	"down": Vector2.DOWN,
@@ -35,6 +36,7 @@ const DIR_VECTORS := {
 @onready var fsm: FSM = $FSM
 @onready var enemy_area: Area2D = %EnemyAttackArea
 @onready var weapon: Node2D = $Weapon
+@onready var weapon_icon: Sprite2D = get_node_or_null("Weapon/Icon") as Sprite2D
 
 @onready var attack_positions: Dictionary = {
 	"down": %Down,
@@ -83,6 +85,11 @@ func _ready() -> void:
 			enemy_area.body_entered.connect(_on_enemy_area_entered)
 		if not enemy_area.area_entered.is_connected(_on_enemy_area_entered):
 			enemy_area.area_entered.connect(_on_enemy_area_entered)
+	var bus := get_node_or_null("/root/EventBus")
+	if bus and bus.has_signal("on_equipment_updated"):
+		if not bus.on_equipment_updated.is_connected(_refresh_weapon_visual):
+			bus.on_equipment_updated.connect(_refresh_weapon_visual)
+	_refresh_weapon_visual()
 
 func _process(delta: float) -> void:
 	if _invuln_timer > 0.0:
@@ -142,6 +149,7 @@ func setup()->void:
 	if skill_manager and skill_manager.has_method("setup"):
 		skill_manager.setup(self)
 	_recalculate_stats(true)
+	_refresh_weapon_visual()
 	reset_health()
 	reset_mana()
 	next_level_exp = base_exp
@@ -151,7 +159,35 @@ func setup()->void:
 
 func refresh_equipment_stats() -> void:
 	_recalculate_stats(false)
+	_refresh_weapon_visual()
 	EventBus.on_player_stats_updated.emit()
+
+
+func _refresh_weapon_visual() -> void:
+	if weapon_icon == null:
+		return
+	var sword_item: ItemData = null
+	if inventory_component:
+		sword_item = inventory_component.equipped.get(ItemData.EquipSlot.SWORD, null) as ItemData
+	if sword_item and sword_item.icon:
+		weapon_icon.texture = sword_item.icon
+	else:
+		weapon_icon.texture = UNARMED_WEAPON_TEX
+
+
+func get_weapon_slash_tint() -> Color:
+	var sword_item: ItemData = null
+	if inventory_component:
+		sword_item = inventory_component.equipped.get(ItemData.EquipSlot.SWORD, null) as ItemData
+	if sword_item == null:
+		return Color(0.88, 0.82, 0.72, 1.0)
+	match sword_item.id:
+		&"sunfire_blade":
+			return Color(1.0, 0.72, 0.28, 1.0)
+		&"katana_blade":
+			return Color(0.58, 0.9, 1.0, 1.0)
+		_:
+			return Color(1.0, 1.0, 1.0, 1.0)
 
 
 func allocate_attribute(attr: StringName) -> bool:

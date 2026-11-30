@@ -28,6 +28,8 @@ const BUTTON_LABELS := {
 @onready var inventory_panel: PanelContainer = %InventoryPanel
 @onready var stats_panel: PanelContainer = %StatsPanel
 @onready var skills_panel: PanelContainer = %SkillsPanel
+@onready var world_map_btn: Button = get_node_or_null("%WorldMapBtn") as Button
+@onready var world_map_overlay: PanelContainer = get_node_or_null("%WorldMapOverlay") as PanelContainer
 
 
 var _active_button: Button = null
@@ -43,6 +45,8 @@ func _ready() -> void:
 	_wire_inventory_tooltips()
 	_wire_skills_tooltips()
 	_wire_hotbar_tooltips()
+	if world_map_btn and world_map_overlay and world_map_overlay.has_method("toggle_map"):
+		world_map_btn.pressed.connect(func() -> void: world_map_overlay.toggle_map())
 	if hover_bubble:
 		hover_bubble.visible = false
 	if item_tooltip:

@@ -42,6 +42,8 @@ func _spawn_slash_fx() -> void:
 	var fx := SLASH_FX_SCENE.instantiate() as AnimatedSprite2D
 	fx.global_position = player.weapon.global_position + player.get_direction_vector() * 6.0
 	fx.rotation_degrees = float(weapon_rotations[player.last_direction])
+	if player.has_method("get_weapon_slash_tint"):
+		fx.modulate = player.get_weapon_slash_tint()
 	parent.add_child(fx)
 
 func _on_animation_finished()->void:

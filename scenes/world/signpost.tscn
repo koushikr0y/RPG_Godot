@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/signpost.gd" id="1_sign"]
+[ext_resource type="Texture2D" path="res://Sprites/Ui/Input/Keyboard/KeyE.png" id="2_keye"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sign"]
+radius = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.07, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.51, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Signpost" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_sign")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_sign")
+
+[node name="PromptAnchor" type="Node2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(0.34, 0.34)
+z_index = 20
+
+[node name="PromptBox" type="PanelContainer" parent="PromptAnchor"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="PromptRow" type="HBoxContainer" parent="PromptAnchor/PromptBox"]
+theme_override_constants/separation = 6
+
+[node name="KeyIcon" type="TextureRect" parent="PromptAnchor/PromptBox/PromptRow"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("2_keye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptLabel" type="Label" parent="PromptAnchor/PromptBox/PromptRow"]
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "Read"

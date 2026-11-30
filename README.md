@@ -29,8 +29,9 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Live 16×16 pixel-art panoramic `TitleDiorama` (`Continue`, `New Journey`, `Prologue`, `Settings` with persisted BGM/SFX sliders, `Quit`) powered by `SceneTransition` fades
   - 4-panel pixel-art comic/visual-novel intro (`I. The Quiet Valley` → `IV. Call to Arms`) with `SubViewport` dioramas, typewriter dialogue, `Faceset.png` portraits, `Auto` mode, `Skip Intro`, and keyboard navigation
 - **Wood-Themed HUD (`scenes/ui/`, `ui/wood_theme.tres`)**:
-  - Top-left `PlayerStatusPanel` (live HP, MP, EXP bars + Level), top-center `BossHealthBar`, and top-right `QuestTrackerPanel` (active quest & Three Seals progress)
-  - Bottom-center `DialogueBox` with `Faceset.png` portraits and choice buttons, plus `CampaignOverlay` (Pause/Save `Esc`, Fallen in Battle, Saved-Run Resume, and Victory Epilogue)
+  - Top-left `PlayerStatusPanel` (live HP, MP, EXP bars + Level), top-center `BossHealthBar`, and top-right `QuestTrackerPanel` (active quest, Three Seals progress, and `World Map [M]` button)
+  - Centered tactical **World Map** (`M`) generated from the live `128x84` tilemap with real-time player, NPC, Seal Shrine, Chest, and Boss pins
+  - Bottom-center `DialogueBox` with `Faceset.png` portraits and choice buttons, plus `CampaignOverlay` (Pause/Save `Esc`, Fallen in Battle, and Victory Epilogue)
   - Toggleable `Equipment`, `Inventory`, `Stats`, and `Skills` windows (with live Lv. 1–7 & Seal skill unlocks and click-to-bind)
   - Bottom-left live `SkillHotbar` (`1`–`4` casting, cooldown overlays, lock dimming) and bottom-right action bar with animated hover bubbles
 - **Biome Audio (`autoloads/audio_manager.gd`)**:
@@ -41,13 +42,14 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Melee hitbox (`EnemyAttackArea`) with crit rolls, knockback, `SlashFX`, and crisp `FloatingText` damage/XP/loot popups
   - 15 live `Enemy` actors (`DojoSparringSlime`, Darkwood, Desert + `DesertDragon1`, Shadowfen, Citadel + `DemonCyclopBoss` with Phase 2 radial projectile bursts)
   - Collectible `LootPickup` drops (Gold & `ItemData`), `0.55s` player i-frames, and checkpoint respawn on death
-- **Oakvale Story NPCs, Shop, Shrines & Chests (`scenes/world/`, `scenes/ui/shop_panel.gd`)**:
-  - 5 interactive NPCs (`Elder Rowan`, `Master Kaito`, `Merchant Mira`, `Priestess Lyra`, `Captain Vance`) with `[E]` prompts, quest markers, and story quests managed by `QuestManager` (`autoloads/quest_manager.gd`) and `SaveManager` (`autoloads/save_manager.gd`)
+- **Living Oakvale, Signposts, Weapons & Interactables (`scenes/world/`, `scenes/ui/shop_panel.gd`)**:
+  - Dynamic equipped sword visuals (`Oakvale Steel Blade`, `Wind-Forged Katana`, `Sunfire Greatsword`) + tinted melee `SlashFX`
+  - 5 interactive NPCs (`Elder Rowan`, `Master Kaito`, `Merchant Mira`, `Priestess Lyra`, `Captain Vance`), 4 readable wooden `Signpost`s, 6 wandering `TownAnimal`s, and biome `AmbientParticles` (Oakvale leaves, Darkwood spores, Desert sparks, Citadel ash, chimney smoke)
   - Merchant `ShopPanel` (buy consumables/weapons/armor, Tier-2 stock on quest completion, sell loot for Gold)
   - 4 one-time `TreasureChest`s, 3 guardian-gated `SealShrine`s, and `CitadelBarrier` gating Demon Citadel until all 3 Seals are cleansed
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
   - Generator scripts `tools/build_world.gd`, `tools/build_ui.gd`, `tools/build_title_diorama.gd`, and `tools/build_intro_cinematic.gd`
-  - 11 headless integration tests covering Title/Prologue, map, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+  - 12 headless integration tests covering Title/Prologue, World Map & living town, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
 
 ---
 
@@ -105,6 +107,7 @@ RPG_Godot/
 | Interact / Advance Dialogue | `E` |
 | Attack | `Space` |
 | Cast Hotbar Skills | `1` – `4` (or click slot) |
+| Toggle World Map | `M` |
 | Pause / Save / Load Menu | `Escape` |
 | Open/Inspect HUD Panels | Click bottom-right buttons (`Equipment`, `Inventory`, `Stats`, `Skills`) |
 | Use / Equip / Unequip Item | Right-click or double-click item slot |
@@ -127,6 +130,7 @@ godot --headless --path . --script res://tools/build_intro_cinematic.gd
 
 # Run headless verification tests
 godot --headless --path . --script res://tests/test_title_and_story.gd
+godot --headless --path . --script res://tests/test_world_map_and_living_town.gd
 godot --headless --path . --script res://tests/test_end_to_end_campaign.gd
 godot --headless --path . --script res://tests/test_town_map.gd
 godot --headless --path . --script res://tests/test_ui_layout.gd

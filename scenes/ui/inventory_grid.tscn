@@ -4,214 +4,214 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_slot.tscn" id="2_f8pm4"]
 [ext_resource type="Script" path="res://scenes/ui/inventory_slot.gd" id="3_p3pqj"]
 
-[node name="InventoryGrid" type="VBoxContainer" unique_id=486970721]
+[node name="InventoryGrid" type="VBoxContainer" unique_id=584100172]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 script = ExtResource("1_5dx6h")
 slot_scene = ExtResource("2_f8pm4")
 
-[node name="TopStrip" type="HBoxContainer" parent="." unique_id=1799871866]
+[node name="TopStrip" type="HBoxContainer" parent="." unique_id=1079223429]
 layout_mode = 2
 
-[node name="BagCapacityLabel" type="Label" parent="TopStrip" unique_id=456825848]
+[node name="BagCapacityLabel" type="Label" parent="TopStrip" unique_id=1838787181]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "Bag: 0 / 25"
 
-[node name="GoldLabel" type="Label" parent="TopStrip" unique_id=516605936]
+[node name="GoldLabel" type="Label" parent="TopStrip" unique_id=1777219735]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsAttrValue"
 text = "Gold: 0"
 horizontal_alignment = 2
 
-[node name="InventorySep" type="HSeparator" parent="." unique_id=1083332762]
+[node name="InventorySep" type="HSeparator" parent="." unique_id=1009775413]
 layout_mode = 2
 
-[node name="GridCenter" type="CenterContainer" parent="." unique_id=1868054883]
+[node name="GridCenter" type="CenterContainer" parent="." unique_id=2048460399]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SlotGrid" type="GridContainer" parent="GridCenter" unique_id=1674264307]
+[node name="SlotGrid" type="GridContainer" parent="GridCenter" unique_id=467443753]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 5
 
-[node name="Slot_01" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=19413080 instance=ExtResource("2_f8pm4")]
+[node name="Slot_01" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=830535059 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_02" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1631458753 instance=ExtResource("2_f8pm4")]
+[node name="Slot_02" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1484448256 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_03" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1269256104 instance=ExtResource("2_f8pm4")]
+[node name="Slot_03" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1732498641 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_04" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1034965718 instance=ExtResource("2_f8pm4")]
+[node name="Slot_04" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=2033375640 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_05" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=302043518 instance=ExtResource("2_f8pm4")]
+[node name="Slot_05" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=2019543286 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_06" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1461237625 instance=ExtResource("2_f8pm4")]
+[node name="Slot_06" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=705949635 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_07" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1414645612 instance=ExtResource("2_f8pm4")]
+[node name="Slot_07" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1030672939 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_08" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=680622065 instance=ExtResource("2_f8pm4")]
+[node name="Slot_08" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=221674189 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_09" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1362910482 instance=ExtResource("2_f8pm4")]
+[node name="Slot_09" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=269219470 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_10" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=571657826 instance=ExtResource("2_f8pm4")]
+[node name="Slot_10" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=783237462 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_11" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=662587755 instance=ExtResource("2_f8pm4")]
+[node name="Slot_11" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=2039895370 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_12" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1146541447 instance=ExtResource("2_f8pm4")]
+[node name="Slot_12" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=139483614 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_13" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=2042939574 instance=ExtResource("2_f8pm4")]
+[node name="Slot_13" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=846051773 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_14" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1967703548 instance=ExtResource("2_f8pm4")]
+[node name="Slot_14" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1492686840 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_15" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=314325549 instance=ExtResource("2_f8pm4")]
+[node name="Slot_15" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1571733392 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_16" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=388863917 instance=ExtResource("2_f8pm4")]
+[node name="Slot_16" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=603626168 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_17" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=320595173 instance=ExtResource("2_f8pm4")]
+[node name="Slot_17" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=897672189 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_18" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1493580361 instance=ExtResource("2_f8pm4")]
+[node name="Slot_18" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1304092711 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_19" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=821668713 instance=ExtResource("2_f8pm4")]
+[node name="Slot_19" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=250781620 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_20" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=600441056 instance=ExtResource("2_f8pm4")]
+[node name="Slot_20" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=684724787 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_21" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=298002965 instance=ExtResource("2_f8pm4")]
+[node name="Slot_21" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1096097054 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_22" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=859591729 instance=ExtResource("2_f8pm4")]
+[node name="Slot_22" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1506829055 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_23" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=730099857 instance=ExtResource("2_f8pm4")]
+[node name="Slot_23" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1938457800 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_24" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=621574971 instance=ExtResource("2_f8pm4")]
+[node name="Slot_24" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1000575415 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("3_p3pqj")
 
-[node name="Slot_25" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=656585425 instance=ExtResource("2_f8pm4")]
+[node name="Slot_25" type="PanelContainer" parent="GridCenter/SlotGrid" unique_id=1665073514 instance=ExtResource("2_f8pm4")]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 focus_mode = 2

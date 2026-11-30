@@ -183,7 +183,15 @@ func _get_player() -> Node:
 
 func _is_player_busy() -> bool:
 	var p := _get_player()
-	return p != null and (bool(p.get("input_locked")) or bool(p.get("is_dead")))
+	if p != null and (bool(p.get("input_locked")) or bool(p.get("is_dead"))):
+		return true
+	var hud := get_parent().get_parent().get_parent() if get_parent() and get_parent().get_parent() else null
+	if hud:
+		for nname: String in ["%WorldMapOverlay", "%DialogueBox", "%ShopPanel"]:
+			var node := hud.get_node_or_null(nname) as Control
+			if node and node.visible:
+				return true
+	return false
 
 
 func _set_player_locked(locked: bool) -> void:

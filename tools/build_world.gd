@@ -588,6 +588,11 @@ func _build_town_scene(ts: TileSet) -> Node2D:
 	_build_world_borders_and_flora(ground, details, cliffs, structs, overhead, biome_grid, dirt_grid, water_grid, rng)
 
 	# ------------------------------------------------------------------
+	# 5b. INTERACTIVE SIGNPOSTS, PEACEFUL ANIMALS & AMBIENT PARTICLES
+	# ------------------------------------------------------------------
+	_place_living_world_details(structs, ysort, root)
+
+	# ------------------------------------------------------------------
 	# 6. PLAYER SPAWN IN OAKVALE TOWN SQUARE & HUD OVERLAY
 	# ------------------------------------------------------------------
 	var player_scene := load(PLAYER_SCENE_PATH) as PackedScene
@@ -1616,3 +1621,136 @@ func _add_citadel_barrier(parent: Node2D, owner_node: Node, node_name: String, s
 	barrier.set("barrier_size", size_px)
 	parent.add_child(barrier)
 	barrier.owner = owner_node
+
+
+func _place_living_world_details(structs: TileMapLayer, ysort: Node2D, owner_node: Node) -> void:
+	# Desert gate wooden signpost tile (other 3 signpost tiles already placed per biome)
+	structs.set_cell(Vector2i(88, 23), SRC_ELEMENT, Vector2i(0, 2))
+
+	var sign_scene := load("res://scenes/world/signpost.tscn") as PackedScene
+	if sign_scene:
+		var signs := [
+			{
+				"name": "TownSquareSign",
+				"pos": Vector2(33 * 16 + 8, 28 * 16 + 8),
+				"title": "Oakvale Town Crossroads",
+				"lines": PackedStringArray([
+					"North: Town Hall (Elder Rowan) & Oakvale Dojo (Master Kaito).",
+					"West: Oakvale Outfitters (Merchant Mira) & Bakery.",
+					"East: East Gate -> Darkwood Ruins & Sunscorched Desert.",
+					"South: River Crossing -> Priestess Lyra & Shadowfen Swamp.",
+				]),
+			},
+			{
+				"name": "EastGateSign",
+				"pos": Vector2(67 * 16 + 8, 23 * 16 + 8),
+				"title": "East Gate Warning",
+				"lines": PackedStringArray([
+					"Ahead lie the overgrown Darkwood Ruins.",
+					"Defeat the Ruins Cyclops to cleanse the Darkwood Seal Shrine at (77, 23), or continue east toward the Sunscorched Desert.",
+				]),
+			},
+			{
+				"name": "DesertTrailSign",
+				"pos": Vector2(88 * 16 + 8, 23 * 16 + 8),
+				"title": "Sunscorched Desert Trail",
+				"lines": PackedStringArray([
+					"Northeast: Sandstone Bandit Keep & Sun Seal Shrine guarded by the Desert Dragon.",
+					"Travel south past the Oasis to reach the eastern cliff approach above the Demon Citadel.",
+				]),
+			},
+			{
+				"name": "ShadowfenSign",
+				"pos": Vector2(37 * 16 + 8, 52 * 16 + 8),
+				"title": "Shadowfen Marsh Marker",
+				"lines": PackedStringArray([
+					"Cross the timber bridges carefully over Shadowfen's cursed mire.",
+					"Follow the gauntlet east to cleanse the Spirit Seal Shrine and confront the Demon Cyclops.",
+				]),
+			},
+		]
+		for cfg: Dictionary in signs:
+			var sign_node := sign_scene.instantiate()
+			sign_node.name = str(cfg["name"])
+			sign_node.position = cfg["pos"]
+			sign_node.set("sign_title", str(cfg["title"]))
+			sign_node.set("sign_lines", cfg["lines"])
+			ysort.add_child(sign_node)
+			sign_node.owner = owner_node
+
+	var animal_scene := load("res://scenes/world/town_animal.tscn") as PackedScene
+	if animal_scene:
+		var animals := [
+			{
+				"name": "OakvaleCat",
+				"tex": "res://Sprites/Actor/Animals/Cat/SpriteSheet.png",
+				"pos": Vector2(25 * 16 + 8, 21 * 16 + 8),
+				"speed": 15.0,
+				"hop": 1.4,
+			},
+			{
+				"name": "OakvaleDog",
+				"tex": "res://Sprites/Actor/Animals/Dog/SpriteSheet.png",
+				"pos": Vector2(31 * 16 + 8, 25 * 16 + 8),
+				"speed": 19.0,
+				"hop": 1.8,
+			},
+			{
+				"name": "FarmCow",
+				"tex": "res://Sprites/Actor/Animals/Cow/SpriteSheetWhite.png",
+				"pos": Vector2(10 * 16 + 8, 24 * 16 + 8),
+				"speed": 10.0,
+				"hop": 0.7,
+			},
+			{
+				"name": "BakeryChicken1",
+				"tex": "res://Sprites/Actor/Animals/Chicken/SpriteSheetWhite.png",
+				"pos": Vector2(20 * 16 + 8, 22 * 16 + 8),
+				"speed": 17.0,
+				"hop": 2.0,
+			},
+			{
+				"name": "BakeryChicken2",
+				"tex": "res://Sprites/Actor/Animals/Chicken/SpriteSheetBrown.png",
+				"pos": Vector2(21 * 16 + 8, 24 * 16 + 8),
+				"speed": 16.0,
+				"hop": 2.0,
+			},
+			{
+				"name": "DojoCat",
+				"tex": "res://Sprites/Actor/Animals/Cat/SpriteSheet.png",
+				"pos": Vector2(49 * 16 + 8, 21 * 16 + 8),
+				"speed": 14.0,
+				"hop": 1.4,
+			},
+		]
+		for cfg: Dictionary in animals:
+			var animal := animal_scene.instantiate()
+			animal.name = str(cfg["name"])
+			animal.position = cfg["pos"]
+			animal.set("sprite_sheet", load(str(cfg["tex"])))
+			animal.set("move_speed", float(cfg["speed"]))
+			animal.set("hop_amplitude", float(cfg["hop"]))
+			ysort.add_child(animal)
+			animal.owner = owner_node
+
+	var particle_script := load("res://scenes/fx/ambient_particles.gd") as Script
+	if particle_script:
+		var emitters := [
+			{ "name": "OakvaleLeaves", "kind": "leaf", "pos": Vector2(34 * 16, 24 * 16), "size": Vector2(680, 480), "count": 18 },
+			{ "name": "DarkwoodSpores", "kind": "spore", "pos": Vector2(76 * 16, 26 * 16), "size": Vector2(360, 440), "count": 16 },
+			{ "name": "DesertSparks", "kind": "spark", "pos": Vector2(104 * 16, 25 * 16), "size": Vector2(540, 480), "count": 16 },
+			{ "name": "ShadowfenAsh", "kind": "ash", "pos": Vector2(72 * 16, 66 * 16), "size": Vector2(800, 360), "count": 18 },
+			{ "name": "BakerySmoke", "kind": "smoke", "pos": Vector2(23.5 * 16, 19.0 * 16), "size": Vector2(18, 22), "count": 6 },
+			{ "name": "CampfireSmoke", "kind": "smoke", "pos": Vector2(14.5 * 16, 9.6 * 16), "size": Vector2(16, 18), "count": 5 },
+		]
+		for cfg: Dictionary in emitters:
+			var em := Node2D.new()
+			em.name = str(cfg["name"])
+			em.position = cfg["pos"]
+			em.set_script(particle_script)
+			em.set("effect_kind", str(cfg["kind"]))
+			em.set("area_size", cfg["size"])
+			em.set("particle_count", int(cfg["count"]))
+			owner_node.add_child(em)
+			em.owner = owner_node

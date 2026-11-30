@@ -1267,6 +1267,7 @@ func _build_hud(
 	_add_shop_panel_to_hud(root_ctrl, hud)
 	_add_boss_bar_to_hud(root_ctrl, hud)
 	_add_campaign_overlay_to_hud(root_ctrl, hud)
+	_add_world_map_to_hud(root_ctrl, hud)
 
 	return hud
 
@@ -1356,6 +1357,14 @@ func _add_quest_tracker_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	side_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	q_vbox.add_child(side_lbl)
 	side_lbl.owner = hud
+
+	var map_btn := Button.new()
+	map_btn.name = "WorldMapBtn"
+	map_btn.unique_name_in_owner = true
+	map_btn.text = "World Map [M]"
+	map_btn.custom_minimum_size = Vector2(0, 26)
+	q_vbox.add_child(map_btn)
+	map_btn.owner = hud
 
 
 func _add_dialogue_box_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
@@ -1678,3 +1687,121 @@ func _add_campaign_overlay_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 		btn.custom_minimum_size = Vector2(128, 32)
 		c_btns.add_child(btn)
 		btn.owner = hud
+
+
+func _add_world_map_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var m_center := CenterContainer.new()
+	m_center.name = "WorldMapCenter"
+	m_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	m_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_ctrl.add_child(m_center)
+	m_center.owner = hud
+
+	var m_panel := PanelContainer.new()
+	m_panel.name = "WorldMapOverlay"
+	m_panel.unique_name_in_owner = true
+	m_panel.visible = false
+	m_panel.z_index = 28
+	m_panel.custom_minimum_size = Vector2(552, 468)
+	m_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	m_panel.theme_type_variation = &"ItemTooltip"
+	m_panel.set_script(load("res://scenes/ui/world_map_overlay.gd"))
+	m_center.add_child(m_panel)
+	m_panel.owner = hud
+
+	var m_vbox := VBoxContainer.new()
+	m_vbox.name = "MapVBox"
+	m_vbox.add_theme_constant_override("separation", 8)
+	m_panel.add_child(m_vbox)
+	m_vbox.owner = hud
+
+	var hdr := HBoxContainer.new()
+	hdr.name = "MapHeaderRow"
+	hdr.add_theme_constant_override("separation", 10)
+	m_vbox.add_child(hdr)
+	hdr.owner = hud
+
+	var m_title := Label.new()
+	m_title.name = "MapTitleLabel"
+	m_title.text = "World Map"
+	m_title.theme_type_variation = &"TooltipTitle"
+	hdr.add_child(m_title)
+	m_title.owner = hud
+
+	var z_badge := Label.new()
+	z_badge.name = "MapZoneBadge"
+	z_badge.unique_name_in_owner = true
+	z_badge.text = "Oakvale Valley"
+	z_badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	z_badge.theme_type_variation = &"TooltipMeta"
+	hdr.add_child(z_badge)
+	z_badge.owner = hud
+
+	var s_lbl := Label.new()
+	s_lbl.name = "MapSealsLabel"
+	s_lbl.unique_name_in_owner = true
+	s_lbl.text = "Seals: 0 / 3"
+	s_lbl.theme_type_variation = &"PlayerLevelLabel"
+	hdr.add_child(s_lbl)
+	s_lbl.owner = hud
+
+	var close_btn := Button.new()
+	close_btn.name = "MapCloseBtn"
+	close_btn.unique_name_in_owner = true
+	close_btn.text = "Close"
+	close_btn.custom_minimum_size = Vector2(68, 28)
+	hdr.add_child(close_btn)
+	close_btn.owner = hud
+
+	var canvas := Control.new()
+	canvas.name = "WorldMapCanvas"
+	canvas.unique_name_in_owner = true
+	canvas.custom_minimum_size = Vector2(512, 336)
+	canvas.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	canvas.set_script(load("res://scenes/ui/world_map_canvas.gd"))
+	m_vbox.add_child(canvas)
+	canvas.owner = hud
+
+	var legend := HBoxContainer.new()
+	legend.name = "MapLegendRow"
+	legend.alignment = BoxContainer.ALIGNMENT_CENTER
+	legend.add_theme_constant_override("separation", 14)
+	m_vbox.add_child(legend)
+	legend.owner = hud
+
+	var legend_defs := [
+		["You", Color(1.0, 0.96, 0.42, 1.0)],
+		["NPC", Color(0.40, 0.92, 1.0, 1.0)],
+		["Corrupted Seal", Color(0.96, 0.32, 0.62, 1.0)],
+		["Cleansed Seal", Color(0.35, 0.96, 0.58, 1.0)],
+		["Chest", Color(1.0, 0.86, 0.25, 1.0)],
+		["Boss", Color(1.0, 0.30, 0.30, 1.0)],
+	]
+	for entry: Array in legend_defs:
+		var item_row := HBoxContainer.new()
+		item_row.name = "Legend_%s" % str(entry[0]).replace(" ", "")
+		item_row.add_theme_constant_override("separation", 5)
+		legend.add_child(item_row)
+		item_row.owner = hud
+
+		var swatch := ColorRect.new()
+		swatch.custom_minimum_size = Vector2(10, 10)
+		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		swatch.color = entry[1]
+		item_row.add_child(swatch)
+		swatch.owner = hud
+
+		var lbl := Label.new()
+		lbl.text = str(entry[0])
+		lbl.theme_type_variation = &"TooltipDesc"
+		item_row.add_child(lbl)
+		lbl.owner = hud
+
+	var status_lbl := Label.new()
+	status_lbl.name = "MapStatusLabel"
+	status_lbl.unique_name_in_owner = true
+	status_lbl.text = "Hover any marker to inspect   •   [M] or [Esc] to close"
+	status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_lbl.theme_type_variation = &"TooltipMeta"
+	m_vbox.add_child(status_lbl)
+	status_lbl.owner = hud

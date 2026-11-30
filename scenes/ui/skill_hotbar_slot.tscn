@@ -3,13 +3,13 @@
 [ext_resource type="Script" path="res://scenes/ui/skill_hotbar_slot.gd" id="1_eve5h"]
 [ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png" id="2_834yd"]
 
-[node name="SkillHotbarSlot" type="PanelContainer" unique_id=1872732880]
+[node name="SkillHotbarSlot" type="PanelContainer" unique_id=522306201]
 custom_minimum_size = Vector2(56, 56)
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("1_eve5h")
 
-[node name="SkillIcon" type="TextureRect" parent="." unique_id=1109797908]
+[node name="SkillIcon" type="TextureRect" parent="." unique_id=1237015165]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(38, 38)
 layout_mode = 2
@@ -19,7 +19,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KeyCap" type="TextureRect" parent="." unique_id=1412883830]
+[node name="KeyCap" type="TextureRect" parent="." unique_id=1968865941]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
@@ -29,14 +29,14 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CooldownDim" type="ColorRect" parent="." unique_id=970402819]
+[node name="CooldownDim" type="ColorRect" parent="." unique_id=915609072]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.05, 0.04, 0.06, 0.52)
 
-[node name="CooldownLabel" type="Label" parent="." unique_id=982421188]
+[node name="CooldownLabel" type="Label" parent="." unique_id=1589887440]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -44,7 +44,7 @@ theme_type_variation = &"TooltipTitle"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=1413797423]
+[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=277099045]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 0.9, 0.5, 0.95)
