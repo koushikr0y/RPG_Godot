@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/DemonCyclop/Hit.png" id="1_pq081"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/DemonCyclop/Walk.png" id="2_dw3jt"]
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="3_ytyh0"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="4_x0h3l"]
+[ext_resource type="Resource" path="res://resources/items/catalog/fire_scroll.tres" id="5_xywk5"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="6_hxakn"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/DemonCyclop/Idle.png" id="7_lduab"]
+
+[resource]
+script = ExtResource("6_hxakn")
+id = &"demon_cyclop_boss"
+display_name = "Demon Cyclops"
+max_health = 300.0
+damage = 15.0
+move_speed = 42.0
+aggro_range = 150.0
+attack_range = 28.0
+leash_range = 260.0
+exp_reward = 400.0
+gold_min = 150
+gold_max = 200
+loot_items = Array[ExtResource("3_ytyh0")]([ExtResource("4_x0h3l"), ExtResource("5_xywk5")])
+loot_chances = Array[float]([1.0, 1.0])
+sprite_sheet = ExtResource("7_lduab")
+boss_walk_sheet = ExtResource("2_dw3jt")
+boss_hit_sheet = ExtResource("1_pq081")
+frame_size = Vector2i(50, 50)
+is_boss = true
+respawn_delay = 0.0

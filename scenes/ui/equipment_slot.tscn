@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://scenes/ui/equipment_slot.gd" id="1_lf8cf"]
 
-[node name="EquipmentSlot" type="PanelContainer" unique_id=952481949]
+[node name="EquipmentSlot" type="PanelContainer" unique_id=897922538]
 custom_minimum_size = Vector2(48, 48)
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("1_lf8cf")
 
-[node name="PlaceholderIcon" type="TextureRect" parent="." unique_id=191268162]
+[node name="PlaceholderIcon" type="TextureRect" parent="." unique_id=1060192136]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.3)
 custom_minimum_size = Vector2(30, 30)
@@ -19,7 +19,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ItemIcon" type="TextureRect" parent="." unique_id=159607714]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=911089443]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(32, 32)

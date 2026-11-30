@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_o5agr"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_52geh"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="3_6n5ee"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_sk3g5"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/SpiderRed/SpriteSheet.png" id="5_8jtm0"]
+
+[resource]
+script = ExtResource("4_sk3g5")
+id = &"spider_red"
+display_name = "Crimson Widow"
+max_health = 84.0
+damage = 11.0
+move_speed = 48.0
+aggro_range = 112.0
+exp_reward = 120.0
+gold_min = 30
+gold_max = 46
+loot_items = Array[ExtResource("1_o5agr")]([ExtResource("2_52geh"), ExtResource("3_6n5ee")])
+loot_chances = Array[float]([0.45, 0.3])
+sprite_sheet = ExtResource("5_8jtm0")
+respawn_delay = 40.0

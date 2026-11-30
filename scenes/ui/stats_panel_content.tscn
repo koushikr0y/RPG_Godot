@@ -3,48 +3,48 @@
 [ext_resource type="Script" path="res://scenes/ui/stats_panel_content.gd" id="1_6fhhm"]
 [ext_resource type="Texture2D" path="res://Sprites/Plus.png" id="2_ao8l3"]
 
-[node name="StatsPanelContent" type="VBoxContainer" unique_id=1675893809]
+[node name="StatsPanelContent" type="VBoxContainer" unique_id=1182579658]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 script = ExtResource("1_6fhhm")
 
-[node name="TopStrip" type="HBoxContainer" parent="." unique_id=781156931]
+[node name="TopStrip" type="HBoxContainer" parent="." unique_id=1762189443]
 layout_mode = 2
 
-[node name="LevelLabel" type="Label" parent="TopStrip" unique_id=107494997]
+[node name="LevelLabel" type="Label" parent="TopStrip" unique_id=1111365358]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsHeaderLabel"
 text = "Lv. 1"
 
-[node name="PointsLabel" type="Label" parent="TopStrip" unique_id=1492147181]
+[node name="PointsLabel" type="Label" parent="TopStrip" unique_id=757532385]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsHeaderLabel"
 text = "Points: 0"
 horizontal_alignment = 2
 
-[node name="AttrSep" type="HSeparator" parent="." unique_id=1794362965]
+[node name="AttrSep" type="HSeparator" parent="." unique_id=1958520321]
 layout_mode = 2
 
-[node name="AttributesBox" type="VBoxContainer" parent="." unique_id=802188145]
+[node name="AttributesBox" type="VBoxContainer" parent="." unique_id=1499185884]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="StrengthRow" type="HBoxContainer" parent="AttributesBox" unique_id=1452486039]
+[node name="StrengthRow" type="HBoxContainer" parent="AttributesBox" unique_id=2035945196]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="StrengthLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=195676436]
+[node name="StrengthLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=794595285]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsAttrName"
 text = "Strength"
 vertical_alignment = 1
 
-[node name="StrValueLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=1018630734]
+[node name="StrValueLabel" type="Label" parent="AttributesBox/StrengthRow" unique_id=898825487]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
@@ -53,7 +53,7 @@ text = "5"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="StrPlusBtn" type="Button" parent="AttributesBox/StrengthRow" unique_id=1507004504]
+[node name="StrPlusBtn" type="Button" parent="AttributesBox/StrengthRow" unique_id=366009597]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
@@ -63,18 +63,18 @@ icon = ExtResource("2_ao8l3")
 icon_alignment = 1
 expand_icon = true
 
-[node name="DexterityRow" type="HBoxContainer" parent="AttributesBox" unique_id=2045067303]
+[node name="DexterityRow" type="HBoxContainer" parent="AttributesBox" unique_id=651856175]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DexterityLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=1128269479]
+[node name="DexterityLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=1041815998]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsAttrName"
 text = "Dexterity"
 vertical_alignment = 1
 
-[node name="DexValueLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=615728805]
+[node name="DexValueLabel" type="Label" parent="AttributesBox/DexterityRow" unique_id=235695404]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
@@ -83,7 +83,7 @@ text = "5"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DexPlusBtn" type="Button" parent="AttributesBox/DexterityRow" unique_id=1677858148]
+[node name="DexPlusBtn" type="Button" parent="AttributesBox/DexterityRow" unique_id=526349677]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
@@ -93,18 +93,18 @@ icon = ExtResource("2_ao8l3")
 icon_alignment = 1
 expand_icon = true
 
-[node name="IntelligenceRow" type="HBoxContainer" parent="AttributesBox" unique_id=1626196484]
+[node name="IntelligenceRow" type="HBoxContainer" parent="AttributesBox" unique_id=1668694637]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="IntelligenceLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=1788771606]
+[node name="IntelligenceLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=2067499675]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsAttrName"
 text = "Intelligence"
 vertical_alignment = 1
 
-[node name="IntValueLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=1954290916]
+[node name="IntValueLabel" type="Label" parent="AttributesBox/IntelligenceRow" unique_id=116893130]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
@@ -113,7 +113,7 @@ text = "5"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="IntPlusBtn" type="Button" parent="AttributesBox/IntelligenceRow" unique_id=796370959]
+[node name="IntPlusBtn" type="Button" parent="AttributesBox/IntelligenceRow" unique_id=841204723]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
@@ -123,10 +123,10 @@ icon = ExtResource("2_ao8l3")
 icon_alignment = 1
 expand_icon = true
 
-[node name="CombatSep" type="HSeparator" parent="." unique_id=1094362043]
+[node name="CombatSep" type="HSeparator" parent="." unique_id=1707882630]
 layout_mode = 2
 
-[node name="CombatStatsGrid" type="GridContainer" parent="." unique_id=590665308]
+[node name="CombatStatsGrid" type="GridContainer" parent="." unique_id=570692478]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -134,102 +134,102 @@ theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="HPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=946568967]
+[node name="HPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=289609751]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HPKey" type="Label" parent="CombatStatsGrid/HPCell" unique_id=1261652124]
+[node name="HPKey" type="Label" parent="CombatStatsGrid/HPCell" unique_id=2092720357]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "HP"
 
-[node name="HpValueLabel" type="Label" parent="CombatStatsGrid/HPCell" unique_id=31362331]
+[node name="HpValueLabel" type="Label" parent="CombatStatsGrid/HPCell" unique_id=633457242]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"
 text = "10/10"
 horizontal_alignment = 2
 
-[node name="MPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=113943513]
+[node name="MPCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=1740255962]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MPKey" type="Label" parent="CombatStatsGrid/MPCell" unique_id=1687476874]
+[node name="MPKey" type="Label" parent="CombatStatsGrid/MPCell" unique_id=474818267]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "MP"
 
-[node name="MpValueLabel" type="Label" parent="CombatStatsGrid/MPCell" unique_id=2093432442]
+[node name="MpValueLabel" type="Label" parent="CombatStatsGrid/MPCell" unique_id=845628826]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"
 text = "10/10"
 horizontal_alignment = 2
 
-[node name="DMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=1433686787]
+[node name="DMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=1894555378]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DMGKey" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=1616867]
+[node name="DMGKey" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=968367734]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "DMG"
 
-[node name="DmgValueLabel" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=946900893]
+[node name="DmgValueLabel" type="Label" parent="CombatStatsGrid/DMGCell" unique_id=947180339]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"
 text = "5"
 horizontal_alignment = 2
 
-[node name="SPDCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=177193841]
+[node name="SPDCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=554343307]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SPDKey" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=1531960312]
+[node name="SPDKey" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=2073099426]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "SPD"
 
-[node name="SpdValueLabel" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=1397335326]
+[node name="SpdValueLabel" type="Label" parent="CombatStatsGrid/SPDCell" unique_id=1636018288]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"
 text = "60"
 horizontal_alignment = 2
 
-[node name="CRITCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=300927137]
+[node name="CRITCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=653428875]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CRITKey" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=1424762058]
+[node name="CRITKey" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=915390354]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "CRIT"
 
-[node name="CritValueLabel" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=108208284]
+[node name="CritValueLabel" type="Label" parent="CombatStatsGrid/CRITCell" unique_id=163776590]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"
 text = "0%"
 horizontal_alignment = 2
 
-[node name="CDMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=445833870]
+[node name="CDMGCell" type="HBoxContainer" parent="CombatStatsGrid" unique_id=91717843]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CDMGKey" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=2086831628]
+[node name="CDMGKey" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=79967171]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"StatsDerivedKey"
 text = "CDMG"
 
-[node name="CdmgValueLabel" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=1962689108]
+[node name="CdmgValueLabel" type="Label" parent="CombatStatsGrid/CDMGCell" unique_id=1243581963]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatsDerivedVal"

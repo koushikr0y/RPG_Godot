@@ -26,9 +26,22 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - 5 paper-doll equipment slots (`Helmet`, `Sword`, `Chest`, `Legs`, `Ring`) that recalculate player stats live
   - 12 data-driven `ItemData` `.tres` items (potions, food, weapons, armor, ring, materials)
 - **Wood-Themed HUD (`scenes/ui/`, `ui/wood_theme.tres`)**:
-  - Top-left `PlayerStatusPanel` (live HP, MP, EXP bars + Level)
-  - Toggleable `Equipment`, `Inventory`, `Stats`, and `Skills` windows
-  - Bottom-left `SkillHotbar` (UI preview) and bottom-right action bar with animated hover bubbles
+  - Top-left `PlayerStatusPanel` (live HP, MP, EXP bars + Level), top-center `BossHealthBar`, and top-right `QuestTrackerPanel` (active quest & Three Seals progress)
+  - Bottom-center `DialogueBox` with `Faceset.png` portraits and choice buttons, plus `CampaignOverlay` (Pause/Save `Esc`, Fallen in Battle, Saved-Run Resume, and Victory Epilogue)
+  - Toggleable `Equipment`, `Inventory`, `Stats`, and `Skills` windows (with live Lv. 1–7 & Seal skill unlocks and click-to-bind)
+  - Bottom-left live `SkillHotbar` (`1`–`4` casting, cooldown overlays, lock dimming) and bottom-right action bar with animated hover bubbles
+- **Biome Audio (`autoloads/audio_manager.gd`)**:
+  - Cross-zone BGM (`Oakvale`, `Darkwood`, `Desert`, `Shadowfen`, `Demon Cyclops Boss`, `Victory`) and combat/level-up/quest SFX & jingles
+- **Skills & Spells (`scenes/player/skill_manager.gd`, `resources/skills/skill_data.gd`)**:
+  - 9 data-driven skills (`Quick Slash`, `Iron Counter`, `Magic Weapon`, `Fireball`, `Water Canon`, `Rock Spike`, `Renewal`, `Arcane Explosion`, `Battle Mastery`) with projectiles (`scenes/fx/skill_projectile.tscn`) and AoE/heal/buff FX (`scenes/fx/aoe_burst_fx.gd`)
+- **Combat, Enemies & Loot (`scenes/enemies/`, `scenes/fx/`, `scenes/world/loot_pickup.tscn`)**:
+  - Melee hitbox (`EnemyAttackArea`) with crit rolls, knockback, `SlashFX`, and crisp `FloatingText` damage/XP/loot popups
+  - 15 live `Enemy` actors (`DojoSparringSlime`, Darkwood, Desert + `DesertDragon1`, Shadowfen, Citadel + `DemonCyclopBoss` with Phase 2 radial projectile bursts)
+  - Collectible `LootPickup` drops (Gold & `ItemData`), `0.55s` player i-frames, and checkpoint respawn on death
+- **Oakvale Story NPCs, Shop, Shrines & Chests (`scenes/world/`, `scenes/ui/shop_panel.gd`)**:
+  - 5 interactive NPCs (`Elder Rowan`, `Master Kaito`, `Merchant Mira`, `Priestess Lyra`, `Captain Vance`) with `[E]` prompts, quest markers, and story quests managed by `QuestManager` (`autoloads/quest_manager.gd`) and `SaveManager` (`autoloads/save_manager.gd`)
+  - Merchant `ShopPanel` (buy consumables/weapons/armor, Tier-2 stock on quest completion, sell loot for Gold)
+  - 4 one-time `TreasureChest`s, 3 guardian-gated `SealShrine`s, and `CitadelBarrier` gating Demon Citadel until all 3 Seals are cleansed
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
   - Generator scripts `tools/build_world.gd` and `tools/build_ui.gd`
   - Headless integration tests for the map, HUD layout, stats panel, and inventory
@@ -86,7 +99,10 @@ RPG_Godot/
 | Action | Key |
 | :--- | :--- |
 | Move Up / Down / Left / Right | `W` / `S` / `A` / `D` |
+| Interact / Advance Dialogue | `E` |
 | Attack | `Space` |
+| Cast Hotbar Skills | `1` – `4` (or click slot) |
+| Pause / Save / Load Menu | `Escape` |
 | Open/Inspect HUD Panels | Click bottom-right buttons (`Equipment`, `Inventory`, `Stats`, `Skills`) |
 | Use / Equip / Unequip Item | Right-click or double-click item slot |
 | Move / Merge Bag Stack | Drag and drop item slot |

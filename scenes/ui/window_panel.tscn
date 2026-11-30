@@ -2,31 +2,31 @@
 
 [ext_resource type="Script" path="res://scenes/ui/window_panel.gd" id="1_tgtni"]
 
-[node name="WindowPanel" type="PanelContainer" unique_id=1421190396]
+[node name="WindowPanel" type="PanelContainer" unique_id=1309958080]
 custom_minimum_size = Vector2(292, 340)
 theme_type_variation = &"WindowPanel"
 script = ExtResource("1_tgtni")
 
-[node name="Layout" type="VBoxContainer" parent="." unique_id=92342829]
+[node name="Layout" type="VBoxContainer" parent="." unique_id=148458699]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderBar" type="PanelContainer" parent="Layout" unique_id=497791564]
+[node name="HeaderBar" type="PanelContainer" parent="Layout" unique_id=1371770110]
 layout_mode = 2
 theme_type_variation = &"WindowHeader"
 
-[node name="HeaderRow" type="HBoxContainer" parent="Layout/HeaderBar" unique_id=1771736208]
+[node name="HeaderRow" type="HBoxContainer" parent="Layout/HeaderBar" unique_id=1791907200]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TitleIcon" type="TextureRect" parent="Layout/HeaderBar/HeaderRow" unique_id=1917840033]
+[node name="TitleIcon" type="TextureRect" parent="Layout/HeaderBar/HeaderRow" unique_id=1626784206]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleLabel" type="Label" parent="Layout/HeaderBar/HeaderRow" unique_id=1213012199]
+[node name="TitleLabel" type="Label" parent="Layout/HeaderBar/HeaderRow" unique_id=1940721461]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -34,12 +34,12 @@ theme_type_variation = &"WindowTitleLabel"
 text = "Panel"
 vertical_alignment = 1
 
-[node name="ContentWell" type="PanelContainer" parent="Layout" unique_id=1957474948]
+[node name="ContentWell" type="PanelContainer" parent="Layout" unique_id=1363927999]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"WindowWell"
 
-[node name="BodyContainer" type="VBoxContainer" parent="Layout/ContentWell" unique_id=1609642624]
+[node name="BodyContainer" type="VBoxContainer" parent="Layout/ContentWell" unique_id=873195212]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

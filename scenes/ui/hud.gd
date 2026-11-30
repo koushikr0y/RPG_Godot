@@ -13,6 +13,8 @@ const BUTTON_LABELS := {
 @onready var safe_margin: MarginContainer = $RootControl/SafeMargin
 @onready var hotbar_margin: MarginContainer = $RootControl/HotbarMargin
 @onready var player_status_margin: MarginContainer = $RootControl/PlayerStatusMargin
+@onready var quest_tracker_margin: MarginContainer = get_node_or_null("RootControl/QuestTrackerMargin") as MarginContainer
+@onready var dialogue_margin: MarginContainer = get_node_or_null("RootControl/DialogueMargin") as MarginContainer
 @onready var skill_hotbar_panel: PanelContainer = %SkillHotbarPanel
 @onready var button_row: HBoxContainer = %ButtonRow
 @onready var hover_bubble: PanelContainer = %HoverBubble
@@ -66,6 +68,11 @@ func _apply_safe_area() -> void:
 	if player_status_margin:
 		player_status_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
 		player_status_margin.add_theme_constant_override("margin_top", base + maxi(0, int((inner.position.y - win.position.y) * to_ui.y)))
+	if quest_tracker_margin:
+		quest_tracker_margin.add_theme_constant_override("margin_right", base + maxi(0, int((win.end.x - inner.end.x) * to_ui.x)))
+		quest_tracker_margin.add_theme_constant_override("margin_top", base + maxi(0, int((inner.position.y - win.position.y) * to_ui.y)))
+	if dialogue_margin:
+		dialogue_margin.add_theme_constant_override("margin_bottom", 96 + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
 
 
 func _wire_buttons() -> void:

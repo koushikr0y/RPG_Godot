@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/Shadow.png" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/OldMan/SeparateAnim/Idle.png" id="3_idle"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Characters/OldMan/Faceset.png" id="4_face"]
+[ext_resource type="Texture2D" path="res://Sprites/Ui/Input/Keyboard/KeyE.png" id="5_keye"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.07, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.51, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TownNPC" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_npc")
+idle_texture = ExtResource("3_idle")
+portrait_texture = ExtResource("4_face")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.39)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("2_shadow")
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("3_idle")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="EmoteSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -24)
+z_index = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="SolidBody" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="SolidCollision" type="CollisionShape2D" parent="SolidBody"]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_body")
+
+[node name="PromptAnchor" type="Node2D" parent="."]
+position = Vector2(0, -34)
+scale = Vector2(0.34, 0.34)
+z_index = 20
+
+[node name="PromptBox" type="PanelContainer" parent="PromptAnchor"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="PromptRow" type="HBoxContainer" parent="PromptAnchor/PromptBox"]
+theme_override_constants/separation = 6
+
+[node name="KeyIcon" type="TextureRect" parent="PromptAnchor/PromptBox/PromptRow"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("5_keye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptLabel" type="Label" parent="PromptAnchor/PromptBox/PromptRow"]
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "Talk"
+vertical_alignment = 1

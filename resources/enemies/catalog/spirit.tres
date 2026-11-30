@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_0sf3w"]
+[ext_resource type="Resource" path="res://resources/items/catalog/mana_potion.tres" id="2_487le"]
+[ext_resource type="Resource" path="res://resources/items/catalog/fire_scroll.tres" id="3_o6lib"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_kwn13"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png" id="5_dvya3"]
+
+[resource]
+script = ExtResource("4_kwn13")
+id = &"spirit"
+display_name = "Gauntlet Wraith"
+max_health = 96.0
+damage = 12.0
+move_speed = 45.0
+aggro_range = 116.0
+exp_reward = 140.0
+gold_min = 35
+gold_max = 52
+loot_items = Array[ExtResource("1_0sf3w")]([ExtResource("2_487le"), ExtResource("3_o6lib")])
+loot_chances = Array[float]([0.5, 0.4])
+sprite_sheet = ExtResource("5_dvya3")
+respawn_delay = 40.0

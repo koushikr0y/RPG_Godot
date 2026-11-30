@@ -1,10 +1,11 @@
 @tool
 extends PanelContainer
 ## Single bottom-left RPG hotbar skill slot displaying an equipped skill icon,
-## its 1-4 keyboard keycap indicator, hover highlight, and tooltip signals.
+## its 1-4 keyboard keycap indicator, lock dimming, live cooldown countdown, and click-to-cast.
 
 signal slot_hovered(slot: Control, skill_data: Dictionary)
 signal slot_unhovered(slot: Control)
+signal slot_clicked(hotkey_index: int)
 
 @export var hotkey_index: int = 1:
 	set(value):
@@ -19,14 +20,23 @@ signal slot_unhovered(slot: Control)
 @onready var skill_icon: TextureRect = %SkillIcon
 @onready var key_cap: TextureRect = %KeyCap
 @onready var hover_frame: NinePatchRect = %HoverFrame
+@onready var cooldown_dim: ColorRect = get_node_or_null("%CooldownDim") as ColorRect
+@onready var cooldown_label: Label = get_node_or_null("%CooldownLabel") as Label
 
 var skill_data: Dictionary = {}
+var _cooldown_remaining: float = 0.0
 
 
 func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	_sync_visuals()
+
+
+func _process(delta: float) -> void:
+	if _cooldown_remaining > 0.0:
+		_cooldown_remaining = maxf(0.0, _cooldown_remaining - delta)
+		_sync_cooldown_ui()
 
 
 func set_slot_data(data: Dictionary) -> void:
@@ -38,16 +48,41 @@ func set_slot_data(data: Dictionary) -> void:
 	_sync_visuals()
 
 
+func start_cooldown(duration: float) -> void:
+	_cooldown_remaining = maxf(0.0, duration)
+	_sync_cooldown_ui()
+
+
 func _sync_visuals() -> void:
 	if not is_node_ready():
 		return
-	var icon_tex: Texture2D = skill_data.get("icon", null)
+	var is_locked := bool(skill_data.get("locked", false))
+	var icon_tex: Texture2D = skill_data.get("disabled_icon" if is_locked else "icon", skill_data.get("icon", null))
 	if skill_icon:
 		skill_icon.texture = icon_tex
+		skill_icon.modulate = Color(0.55, 0.55, 0.62, 0.8) if is_locked else Color(1.0, 1.0, 1.0, 1.0)
 		skill_icon.visible = icon_tex != null
 	if key_cap:
 		key_cap.texture = key_icon
 		key_cap.visible = key_icon != null
+	_sync_cooldown_ui()
+
+
+func _sync_cooldown_ui() -> void:
+	var on_cd := _cooldown_remaining > 0.05
+	var is_locked := bool(skill_data.get("locked", false))
+	if cooldown_dim:
+		cooldown_dim.visible = on_cd or is_locked
+	if cooldown_label:
+		cooldown_label.visible = on_cd
+		if on_cd:
+			cooldown_label.text = "%.1f" % _cooldown_remaining
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		slot_clicked.emit(hotkey_index)
+		accept_event()
 
 
 func _on_mouse_entered() -> void:

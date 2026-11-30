@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_hs3os"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="2_v6n42"]
+[ext_resource type="Resource" path="res://resources/items/catalog/fire_scroll.tres" id="3_003gr"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_63m2b"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Dragon/SpriteSheet.png" id="5_6i11j"]
+
+[resource]
+script = ExtResource("4_63m2b")
+id = &"dragon_citadel"
+display_name = "Abyssal Drake"
+max_health = 128.0
+damage = 14.0
+move_speed = 48.0
+aggro_range = 120.0
+exp_reward = 175.0
+gold_min = 45
+gold_max = 65
+loot_items = Array[ExtResource("1_hs3os")]([ExtResource("2_v6n42"), ExtResource("3_003gr")])
+loot_chances = Array[float]([0.6, 0.4])
+sprite_sheet = ExtResource("5_6i11j")
+respawn_delay = 45.0

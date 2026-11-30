@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_kusd7"]
+[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="2_42fcn"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="3_e3las"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_6uv8b"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Snake/Snake.png" id="5_7cljy"]
+
+[resource]
+script = ExtResource("4_6uv8b")
+id = &"snake"
+display_name = "Sand Viper"
+max_health = 42.0
+damage = 6.0
+move_speed = 42.0
+aggro_range = 102.0
+exp_reward = 58.0
+gold_min = 16
+gold_max = 24
+loot_items = Array[ExtResource("1_kusd7")]([ExtResource("2_42fcn"), ExtResource("3_e3las")])
+loot_chances = Array[float]([0.3, 0.25])
+sprite_sheet = ExtResource("5_7cljy")

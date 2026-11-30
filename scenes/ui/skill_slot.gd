@@ -5,6 +5,7 @@ extends PanelContainer
 
 signal slot_hovered(slot: Control, skill_data: Dictionary)
 signal slot_unhovered(slot: Control)
+signal slot_pressed(slot: Control, skill_data: Dictionary)
 
 @export var locked: bool = true:
 	set(value):
@@ -58,3 +59,11 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	slot_unhovered.emit(self)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if locked or skill_data.is_empty():
+		return
+	if event is InputEventMouseButton and event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		slot_pressed.emit(self, skill_data)
+		accept_event()

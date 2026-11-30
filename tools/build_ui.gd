@@ -218,7 +218,9 @@ func _build_theme() -> Theme:
 	theme.set_type_variation("TooltipDesc", "Label")
 	theme.set_font("font", "TooltipDesc", regular_font)
 	theme.set_color("font_color", "TooltipDesc", Color(0.92, 0.88, 0.8, 1.0))
-	theme.set_font_size("font_size", "TooltipDesc", 14)
+	theme.set_color("font_outline_color", "TooltipDesc", Color(0.08, 0.05, 0.03, 1.0))
+	theme.set_constant("outline_size", "TooltipDesc", 2)
+	theme.set_font_size("font_size", "TooltipDesc", 15)
 
 	# Stats Panel typography & compact + buttons
 	theme.set_type_variation("StatsHeaderLabel", "Label")
@@ -884,6 +886,26 @@ func _build_skill_hotbar_slot() -> PanelContainer:
 	slot.add_child(key_cap)
 	key_cap.owner = slot
 
+	var cd_dim := ColorRect.new()
+	cd_dim.name = "CooldownDim"
+	cd_dim.unique_name_in_owner = true
+	cd_dim.visible = false
+	cd_dim.color = Color(0.05, 0.04, 0.06, 0.52)
+	cd_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(cd_dim)
+	cd_dim.owner = slot
+
+	var cd_lbl := Label.new()
+	cd_lbl.name = "CooldownLabel"
+	cd_lbl.unique_name_in_owner = true
+	cd_lbl.visible = false
+	cd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cd_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cd_lbl.theme_type_variation = &"TooltipTitle"
+	cd_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(cd_lbl)
+	cd_lbl.owner = slot
+
 	var hover_frame := NinePatchRect.new()
 	hover_frame.name = "HoverFrame"
 	hover_frame.unique_name_in_owner = true
@@ -1240,4 +1262,419 @@ func _build_hud(
 	tvbox.add_child(tdesc)
 	tdesc.owner = hud
 
+	_add_quest_tracker_to_hud(root_ctrl, hud)
+	_add_dialogue_box_to_hud(root_ctrl, hud)
+	_add_shop_panel_to_hud(root_ctrl, hud)
+	_add_boss_bar_to_hud(root_ctrl, hud)
+	_add_campaign_overlay_to_hud(root_ctrl, hud)
+
 	return hud
+
+
+func _add_quest_tracker_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var q_margin := MarginContainer.new()
+	q_margin.name = "QuestTrackerMargin"
+	q_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	q_margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	q_margin.grow_vertical = Control.GROW_DIRECTION_END
+	q_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_margin.add_theme_constant_override("margin_left", 16)
+	q_margin.add_theme_constant_override("margin_top", 16)
+	q_margin.add_theme_constant_override("margin_right", 16)
+	q_margin.add_theme_constant_override("margin_bottom", 16)
+	root_ctrl.add_child(q_margin)
+	q_margin.owner = hud
+
+	var q_panel := PanelContainer.new()
+	q_panel.name = "QuestTrackerPanel"
+	q_panel.unique_name_in_owner = true
+	q_panel.custom_minimum_size = Vector2(260, 0)
+	q_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	q_panel.theme_type_variation = &"ItemTooltip"
+	q_panel.set_script(load("res://scenes/ui/quest_tracker.gd"))
+	q_margin.add_child(q_panel)
+	q_panel.owner = hud
+
+	var q_vbox := VBoxContainer.new()
+	q_vbox.name = "QuestVBox"
+	q_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_vbox.add_theme_constant_override("separation", 4)
+	q_panel.add_child(q_vbox)
+	q_vbox.owner = hud
+
+	var q_hdr := HBoxContainer.new()
+	q_hdr.name = "QuestHeaderRow"
+	q_hdr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_vbox.add_child(q_hdr)
+	q_hdr.owner = hud
+
+	var q_hdr_lbl := Label.new()
+	q_hdr_lbl.name = "QuestHeaderLabel"
+	q_hdr_lbl.text = "Quest Log"
+	q_hdr_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	q_hdr_lbl.theme_type_variation = &"TooltipMeta"
+	q_hdr_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_hdr.add_child(q_hdr_lbl)
+	q_hdr_lbl.owner = hud
+
+	var seals_lbl := Label.new()
+	seals_lbl.name = "SealsBadgeLabel"
+	seals_lbl.unique_name_in_owner = true
+	seals_lbl.text = "Seals: 0 / 3"
+	seals_lbl.theme_type_variation = &"PlayerLevelLabel"
+	seals_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_hdr.add_child(seals_lbl)
+	seals_lbl.owner = hud
+
+	var mq_title := Label.new()
+	mq_title.name = "MainQuestTitle"
+	mq_title.unique_name_in_owner = true
+	mq_title.text = "The Shattered Seals"
+	mq_title.theme_type_variation = &"TooltipTitle"
+	mq_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_vbox.add_child(mq_title)
+	mq_title.owner = hud
+
+	var mq_obj := Label.new()
+	mq_obj.name = "MainQuestObjective"
+	mq_obj.unique_name_in_owner = true
+	mq_obj.custom_minimum_size = Vector2(228, 0)
+	mq_obj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mq_obj.text = "Speak with Elder Rowan at Oakvale Town Hall"
+	mq_obj.theme_type_variation = &"TooltipDesc"
+	mq_obj.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_vbox.add_child(mq_obj)
+	mq_obj.owner = hud
+
+	var side_lbl := Label.new()
+	side_lbl.name = "SideQuestsLabel"
+	side_lbl.unique_name_in_owner = true
+	side_lbl.visible = false
+	side_lbl.custom_minimum_size = Vector2(228, 0)
+	side_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	side_lbl.theme_type_variation = &"TooltipStats"
+	side_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q_vbox.add_child(side_lbl)
+	side_lbl.owner = hud
+
+
+func _add_dialogue_box_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var d_margin := MarginContainer.new()
+	d_margin.name = "DialogueMargin"
+	d_margin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	d_margin.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	d_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	d_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d_margin.add_theme_constant_override("margin_left", 16)
+	d_margin.add_theme_constant_override("margin_right", 16)
+	d_margin.add_theme_constant_override("margin_bottom", 96)
+	root_ctrl.add_child(d_margin)
+	d_margin.owner = hud
+
+	var d_box := PanelContainer.new()
+	d_box.name = "DialogueBox"
+	d_box.unique_name_in_owner = true
+	d_box.visible = false
+	d_box.z_index = 18
+	d_box.custom_minimum_size = Vector2(560, 132)
+	d_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	d_box.theme_type_variation = &"ItemTooltip"
+	d_box.set_script(load("res://scenes/ui/dialogue_box.gd"))
+	d_margin.add_child(d_box)
+	d_box.owner = hud
+
+	var d_row := HBoxContainer.new()
+	d_row.name = "DialogueRow"
+	d_row.add_theme_constant_override("separation", 12)
+	d_box.add_child(d_row)
+	d_row.owner = hud
+
+	var pframe := PanelContainer.new()
+	pframe.name = "DialoguePortraitFrame"
+	pframe.custom_minimum_size = Vector2(72, 72)
+	pframe.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pframe.theme_type_variation = &"PortraitFrame"
+	pframe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d_row.add_child(pframe)
+	pframe.owner = hud
+
+	var d_port := TextureRect.new()
+	d_port.name = "DialoguePortrait"
+	d_port.unique_name_in_owner = true
+	d_port.custom_minimum_size = Vector2(56, 56)
+	d_port.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	d_port.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	d_port.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	d_port.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	d_port.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pframe.add_child(d_port)
+	d_port.owner = hud
+
+	var d_col := VBoxContainer.new()
+	d_col.name = "DialogueTextColumn"
+	d_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	d_col.add_theme_constant_override("separation", 6)
+	d_row.add_child(d_col)
+	d_col.owner = hud
+
+	var d_spk := Label.new()
+	d_spk.name = "DialogueSpeaker"
+	d_spk.unique_name_in_owner = true
+	d_spk.text = "Speaker"
+	d_spk.theme_type_variation = &"TooltipTitle"
+	d_spk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d_col.add_child(d_spk)
+	d_spk.owner = hud
+
+	var d_body := Label.new()
+	d_body.name = "DialogueBody"
+	d_body.unique_name_in_owner = true
+	d_body.custom_minimum_size = Vector2(440, 48)
+	d_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	d_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d_body.theme_type_variation = &"TooltipDesc"
+	d_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d_col.add_child(d_body)
+	d_body.owner = hud
+
+	var d_choices := HBoxContainer.new()
+	d_choices.name = "DialogueChoices"
+	d_choices.unique_name_in_owner = true
+	d_choices.add_theme_constant_override("separation", 8)
+	d_col.add_child(d_choices)
+	d_choices.owner = hud
+
+	var d_hint := Label.new()
+	d_hint.name = "DialogueHint"
+	d_hint.unique_name_in_owner = true
+	d_hint.text = "[E / Space] Continue"
+	d_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	d_hint.theme_type_variation = &"TooltipMeta"
+	d_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d_col.add_child(d_hint)
+	d_hint.owner = hud
+
+
+func _add_shop_panel_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var s_center := CenterContainer.new()
+	s_center.name = "ShopCenter"
+	s_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	s_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_ctrl.add_child(s_center)
+	s_center.owner = hud
+
+	var s_panel := PanelContainer.new()
+	s_panel.name = "ShopPanel"
+	s_panel.unique_name_in_owner = true
+	s_panel.visible = false
+	s_panel.z_index = 22
+	s_panel.custom_minimum_size = Vector2(660, 360)
+	s_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	s_panel.theme_type_variation = &"ItemTooltip"
+	s_panel.set_script(load("res://scenes/ui/shop_panel.gd"))
+	s_center.add_child(s_panel)
+	s_panel.owner = hud
+
+	var s_vbox := VBoxContainer.new()
+	s_vbox.name = "ShopVBox"
+	s_vbox.add_theme_constant_override("separation", 8)
+	s_panel.add_child(s_vbox)
+	s_vbox.owner = hud
+
+	var s_hdr := HBoxContainer.new()
+	s_hdr.name = "ShopHeader"
+	s_hdr.add_theme_constant_override("separation", 10)
+	s_vbox.add_child(s_hdr)
+	s_hdr.owner = hud
+
+	var s_title := Label.new()
+	s_title.name = "ShopTitle"
+	s_title.text = "Oakvale Outfitters"
+	s_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s_title.theme_type_variation = &"TooltipTitle"
+	s_hdr.add_child(s_title)
+	s_title.owner = hud
+
+	var s_gold := Label.new()
+	s_gold.name = "ShopGoldLabel"
+	s_gold.unique_name_in_owner = true
+	s_gold.text = "Gold: 150"
+	s_gold.theme_type_variation = &"PlayerLevelLabel"
+	s_hdr.add_child(s_gold)
+	s_gold.owner = hud
+
+	var s_close := Button.new()
+	s_close.name = "ShopCloseBtn"
+	s_close.unique_name_in_owner = true
+	s_close.text = "Close"
+	s_close.custom_minimum_size = Vector2(72, 28)
+	s_hdr.add_child(s_close)
+	s_close.owner = hud
+
+	var s_stock := Label.new()
+	s_stock.name = "ShopStockLabel"
+	s_stock.unique_name_in_owner = true
+	s_stock.text = "Complete Caravan Supply for Tier-2 Gear"
+	s_stock.theme_type_variation = &"TooltipMeta"
+	s_vbox.add_child(s_stock)
+	s_stock.owner = hud
+
+	var s_cols := HBoxContainer.new()
+	s_cols.name = "ShopColumns"
+	s_cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	s_cols.add_theme_constant_override("separation", 14)
+	s_vbox.add_child(s_cols)
+	s_cols.owner = hud
+
+	for col_def: Array in [["Buy Goods", "ShopBuyList"], ["Sell Bag Items", "ShopSellList"]]:
+		var col_box := VBoxContainer.new()
+		col_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		col_box.add_theme_constant_override("separation", 4)
+		s_cols.add_child(col_box)
+		col_box.owner = hud
+
+		var chdr := Label.new()
+		chdr.text = str(col_def[0])
+		chdr.theme_type_variation = &"TooltipMeta"
+		col_box.add_child(chdr)
+		chdr.owner = hud
+
+		var scroll := ScrollContainer.new()
+		scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		col_box.add_child(scroll)
+		scroll.owner = hud
+
+		var list := VBoxContainer.new()
+		list.name = str(col_def[1])
+		list.unique_name_in_owner = true
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.add_theme_constant_override("separation", 4)
+		scroll.add_child(list)
+		list.owner = hud
+
+
+func _add_boss_bar_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var b_margin := MarginContainer.new()
+	b_margin.name = "BossBarMargin"
+	b_margin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	b_margin.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	b_margin.grow_vertical = Control.GROW_DIRECTION_END
+	b_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_margin.add_theme_constant_override("margin_top", 16)
+	root_ctrl.add_child(b_margin)
+	b_margin.owner = hud
+
+	var b_panel := PanelContainer.new()
+	b_panel.name = "BossHealthBar"
+	b_panel.unique_name_in_owner = true
+	b_panel.visible = false
+	b_panel.z_index = 16
+	b_panel.custom_minimum_size = Vector2(360, 0)
+	b_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_panel.theme_type_variation = &"ItemTooltip"
+	b_panel.set_script(load("res://scenes/ui/boss_health_bar.gd"))
+	b_margin.add_child(b_panel)
+	b_panel.owner = hud
+
+	var b_vbox := VBoxContainer.new()
+	b_vbox.name = "BossVBox"
+	b_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_vbox.add_theme_constant_override("separation", 4)
+	b_panel.add_child(b_vbox)
+	b_vbox.owner = hud
+
+	var b_name := Label.new()
+	b_name.name = "BossNameLabel"
+	b_name.unique_name_in_owner = true
+	b_name.text = "Demon Cyclops"
+	b_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b_name.theme_type_variation = &"TooltipTitle"
+	b_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_vbox.add_child(b_name)
+	b_name.owner = hud
+
+	var b_bar := ProgressBar.new()
+	b_bar.name = "BossHpBar"
+	b_bar.unique_name_in_owner = true
+	b_bar.custom_minimum_size = Vector2(336, 22)
+	b_bar.show_percentage = false
+	b_bar.theme_type_variation = &"HpProgressBar"
+	b_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_vbox.add_child(b_bar)
+	b_bar.owner = hud
+
+	var b_lbl := Label.new()
+	b_lbl.name = "BossHpLabel"
+	b_lbl.unique_name_in_owner = true
+	b_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	b_lbl.text = "300 / 300"
+	b_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	b_lbl.theme_type_variation = &"StatusBarLabel"
+	b_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_bar.add_child(b_lbl)
+	b_lbl.owner = hud
+
+
+func _add_campaign_overlay_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var c_center := CenterContainer.new()
+	c_center.name = "CampaignCenter"
+	c_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_ctrl.add_child(c_center)
+	c_center.owner = hud
+
+	var c_panel := PanelContainer.new()
+	c_panel.name = "CampaignOverlay"
+	c_panel.unique_name_in_owner = true
+	c_panel.visible = false
+	c_panel.z_index = 30
+	c_panel.custom_minimum_size = Vector2(440, 210)
+	c_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	c_panel.theme_type_variation = &"ItemTooltip"
+	c_panel.set_script(load("res://scenes/ui/campaign_overlay.gd"))
+	c_center.add_child(c_panel)
+	c_panel.owner = hud
+
+	var c_vbox := VBoxContainer.new()
+	c_vbox.name = "CampaignVBox"
+	c_vbox.add_theme_constant_override("separation", 12)
+	c_panel.add_child(c_vbox)
+	c_vbox.owner = hud
+
+	var c_title := Label.new()
+	c_title.name = "CampaignTitleLabel"
+	c_title.unique_name_in_owner = true
+	c_title.text = "Victory!"
+	c_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c_title.theme_type_variation = &"TooltipTitle"
+	c_vbox.add_child(c_title)
+	c_title.owner = hud
+
+	var c_body := Label.new()
+	c_body.name = "CampaignBodyLabel"
+	c_body.unique_name_in_owner = true
+	c_body.custom_minimum_size = Vector2(400, 72)
+	c_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	c_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	c_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c_body.theme_type_variation = &"TooltipDesc"
+	c_vbox.add_child(c_body)
+	c_body.owner = hud
+
+	var c_btns := HBoxContainer.new()
+	c_btns.name = "CampaignButtons"
+	c_btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	c_btns.add_theme_constant_override("separation", 10)
+	c_vbox.add_child(c_btns)
+	c_btns.owner = hud
+
+	for bname: String in ["CampaignPrimaryBtn", "CampaignSecondaryBtn", "CampaignTertiaryBtn"]:
+		var btn := Button.new()
+		btn.name = bname
+		btn.unique_name_in_owner = true
+		btn.custom_minimum_size = Vector2(128, 32)
+		c_btns.add_child(btn)
+		btn.owner = hud

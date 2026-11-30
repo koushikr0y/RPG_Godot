@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b2juuar6mtp8g" path="res://scenes/health_component/health_component.tscn" id="9_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://3p8iooj1mo5j" path="res://Sprites/Items/Weapons/Lance/Sprite.png" id="11_je7p5"]
 [ext_resource type="Script" path="res://scenes/inventory/inventory_component.gd" id="12_invcomp"]
+[ext_resource type="Script" path="res://scenes/player/skill_manager.gd" id="13_skillmgr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ioxgp"]
 atlas = ExtResource("3_h17s1")
@@ -251,6 +252,8 @@ radius = 7.0
 size = Vector2(6, 17)
 
 [node name="Player" type="CharacterBody2D" unique_id=1604893406]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_lvxji")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=2145603584]
@@ -310,6 +313,9 @@ position = Vector2(-3, -18)
 
 [node name="InventoryComponent" type="Node" parent="." unique_id=1742908111]
 script = ExtResource("12_invcomp")
+
+[node name="SkillManager" type="Node" parent="."]
+script = ExtResource("13_skillmgr")
 
 [node name="FSM" type="Node" parent="." unique_id=704982207]
 script = ExtResource("5_p47bc")

@@ -1,6 +1,15 @@
 extends CharacterBody2D
 class_name Player
 
+const FLOATING_TEXT_SCENE := preload("res://scenes/fx/floating_text.tscn")
+
+const DIR_VECTORS := {
+	"down": Vector2.DOWN,
+	"up": Vector2.UP,
+	"left": Vector2.LEFT,
+	"right": Vector2.RIGHT,
+}
+
 @export_group("Attributes")
 @export var strength: int = 5
 @export var dexterity: int = 5
@@ -21,6 +30,7 @@ class_name Player
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var inventory_component: InventoryComponent = get_node_or_null("InventoryComponent") as InventoryComponent
+@onready var skill_manager: Node = get_node_or_null("SkillManager")
 @onready var animated_sprite: AnimatedSprite2D = $AnimSprite
 @onready var fsm: FSM = $FSM
 @onready var enemy_area: Area2D = %EnemyAttackArea
@@ -40,6 +50,13 @@ var next_level_exp: float
 
 var curr_level: int = 1
 var curr_points: int = 0
+var input_locked: bool = false
+var is_dead: bool = false
+
+var _hit_targets: Array[Node] = []
+var _invuln_timer: float = 0.0
+var _knockback_vel: Vector2 = Vector2.ZERO
+var _death_seq: int = 0
 
 var _base_captured := false
 var _base_strength: int
@@ -56,12 +73,31 @@ var _base_crit_damage: float
 func _ready() -> void:
 	add_to_group("player")
 	_capture_base_stats()
-	if health_component and not health_component.on_health_changed.is_connected(_on_health_changed):
-		health_component.on_health_changed.connect(_on_health_changed)
+	if health_component:
+		if not health_component.on_health_changed.is_connected(_on_health_changed):
+			health_component.on_health_changed.connect(_on_health_changed)
+		if not health_component.on_dead.is_connected(_on_player_dead):
+			health_component.on_dead.connect(_on_player_dead)
+	if enemy_area:
+		if not enemy_area.body_entered.is_connected(_on_enemy_area_entered):
+			enemy_area.body_entered.connect(_on_enemy_area_entered)
+		if not enemy_area.area_entered.is_connected(_on_enemy_area_entered):
+			enemy_area.area_entered.connect(_on_enemy_area_entered)
 
 func _process(delta: float) -> void:
-	if fsm.curr_state: 
+	if _invuln_timer > 0.0:
+		_invuln_timer = maxf(0.0, _invuln_timer - delta)
+	if is_dead:
+		return
+	if fsm.curr_state:
 		fsm.curr_state.process_state(delta)
+
+
+func _physics_process(delta: float) -> void:
+	if _knockback_vel.length_squared() > 4.0:
+		velocity = _knockback_vel
+		move_and_slide()
+		_knockback_vel = _knockback_vel.move_toward(Vector2.ZERO, 600.0 * delta)
 		
 func is_moving() -> bool:
 	var move_input = ["move_down","move_left","move_right","move_up"]
@@ -93,13 +129,18 @@ func level_up()->void:
 	curr_exp-=next_level_exp
 	curr_level+=1
 	curr_points+=4
-	next_level_exp *= exp_multiplier
+	next_level_exp = roundf(next_level_exp * (exp_multiplier if curr_level == 2 else 1.45))
+	reset_health()
+	reset_mana()
+	spawn_floating_text("LEVEL UP!", Color(1.0, 0.88, 0.35, 1.0), true)
 	EventBus.on_player_stats_updated.emit()
 
 func setup()->void:
 	_capture_base_stats()
 	if inventory_component:
 		inventory_component.setup(self)
+	if skill_manager and skill_manager.has_method("setup"):
+		skill_manager.setup(self)
 	_recalculate_stats(true)
 	reset_health()
 	reset_mana()
@@ -151,14 +192,15 @@ func _recalculate_stats(initial: bool) -> void:
 	var dex_bonus := maxi(0, dexterity - _base_dexterity)
 	var int_bonus := maxi(0, intelligence - _base_intelligence)
 	var gear := inventory_component.get_total_equipment_bonuses() if inventory_component else {}
+	var skill_bonus: Dictionary = skill_manager.get_passive_bonuses() if skill_manager and skill_manager.has_method("get_passive_bonuses") else {}
 
 	var prev_max_hp := max_health
 	var prev_max_mp := max_mana
 
 	max_health = _base_max_health + str_bonus * 2.0 + float(gear.get("health", 0.0))
-	damage = _base_damage + str_bonus * 1.5 + float(gear.get("damage", 0.0))
+	damage = _base_damage + str_bonus * 1.5 + float(gear.get("damage", 0.0)) + float(skill_bonus.get("damage", 0.0))
 	move_speed = _base_move_speed + dex_bonus * 5.0 + float(gear.get("speed", 0.0))
-	crit_chance = _base_crit_chance + dex_bonus * 2.5 + float(gear.get("crit_chance", 0.0))
+	crit_chance = _base_crit_chance + dex_bonus * 2.5 + float(gear.get("crit_chance", 0.0)) + float(skill_bonus.get("crit_chance", 0.0))
 	max_mana = _base_max_mana + int_bonus * 2.0 + float(gear.get("mana", 0.0))
 	crit_damage = _base_crit_damage + int_bonus * 10.0 + float(gear.get("crit_damage", 0.0))
 
@@ -207,3 +249,120 @@ func restore_mana(value: float) -> bool:
 	
 func enable_weapon_collision(value: bool)->void:
 	enemy_area.monitoring=value
+
+
+func set_input_locked(locked: bool) -> void:
+	input_locked = locked
+	if locked:
+		velocity = Vector2.ZERO
+		if fsm and fsm.curr_state and fsm.curr_state.name == "Walk":
+			fsm.transition_to("Idle")
+
+
+func apply_shrine_blessing(hp_bonus: float, mp_bonus: float) -> void:
+	_capture_base_stats()
+	_base_max_health += hp_bonus
+	_base_max_mana += mp_bonus
+	_recalculate_stats(false)
+	EventBus.on_player_stats_updated.emit()
+
+
+func apply_dojo_mastery(dmg_bonus: float) -> void:
+	_capture_base_stats()
+	_base_damage += dmg_bonus
+	_recalculate_stats(false)
+	spawn_floating_text("+%d Base DMG!" % roundi(dmg_bonus), Color(1.0, 0.85, 0.35, 1.0), true)
+	EventBus.on_player_stats_updated.emit()
+
+
+func get_direction_vector() -> Vector2:
+	return DIR_VECTORS.get(last_direction, Vector2.DOWN) as Vector2
+
+
+func clear_swing_hits() -> void:
+	_hit_targets.clear()
+
+
+func check_overlapping_attack_targets() -> void:
+	if enemy_area == null or not enemy_area.monitoring:
+		return
+	for body in enemy_area.get_overlapping_bodies():
+		_on_enemy_area_entered(body)
+
+
+func compute_attack_damage(multiplier: float = 1.0) -> Dictionary:
+	var is_crit := (randf() * 100.0) < crit_chance
+	var crit_mult := 1.5 + (crit_damage / 100.0) if is_crit else 1.0
+	return {
+		"amount": maxf(1.0, roundf(damage * multiplier * crit_mult)),
+		"is_crit": is_crit,
+	}
+
+
+func receive_damage(amount: float, knockback: Vector2 = Vector2.ZERO) -> bool:
+	if is_dead or _invuln_timer > 0.0 or health_component == null or health_component.curr_health <= 0.0:
+		return false
+	_invuln_timer = 0.55
+	_knockback_vel = knockback
+	health_component.take_damage(amount)
+	spawn_floating_text("-%d" % roundi(amount), Color(1.0, 0.35, 0.35, 1.0), false)
+	if animated_sprite:
+		animated_sprite.modulate = Color(1.0, 0.35, 0.35, 1.0)
+		var tw := create_tween()
+		tw.tween_property(animated_sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.22)
+	return true
+
+
+func respawn_at_checkpoint(target_pos: Vector2 = Vector2.ZERO) -> void:
+	_death_seq += 1
+	is_dead = false
+	_invuln_timer = 1.0
+	_knockback_vel = Vector2.ZERO
+	var dest := target_pos
+	if dest == Vector2.ZERO:
+		var qm := get_node_or_null("/root/QuestManager")
+		dest = qm.respawn_position if qm else Vector2(35.0 * 16.0 + 8.0, 29.0 * 16.0 + 8.0)
+	global_position = dest
+	reset_health()
+	reset_mana()
+	set_input_locked(false)
+	if animated_sprite:
+		animated_sprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	if fsm:
+		fsm.transition_to("Idle")
+	EventBus.on_player_respawned.emit()
+
+
+func spawn_floating_text(text: String, color: Color = Color(1.0, 0.96, 0.88, 1.0), is_crit: bool = false) -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var ft := FLOATING_TEXT_SCENE.instantiate()
+	ft.global_position = global_position + Vector2(0.0, -18.0)
+	parent.add_child(ft)
+	ft.setup(text, color, is_crit)
+
+
+func _on_enemy_area_entered(target: Node) -> void:
+	if target == null or target == self or target in _hit_targets:
+		return
+	if not target.has_method("take_damage"):
+		return
+	_hit_targets.append(target)
+	var hit := compute_attack_damage(1.0)
+	var kb := get_direction_vector() * 135.0
+	target.take_damage(float(hit["amount"]), kb, bool(hit["is_crit"]), self)
+
+
+func _on_player_dead() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	_death_seq += 1
+	var my_seq := _death_seq
+	set_input_locked(true)
+	enable_weapon_collision(false)
+	EventBus.on_player_died.emit()
+	await get_tree().create_timer(1.5).timeout
+	if is_inside_tree() and is_dead and my_seq == _death_seq:
+		respawn_at_checkpoint()

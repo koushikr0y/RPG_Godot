@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_qvsoh"]
+[ext_resource type="Resource" path="res://resources/items/catalog/iron_bar.tres" id="2_2f0s6"]
+[ext_resource type="Resource" path="res://resources/items/catalog/mana_potion.tres" id="3_psq1t"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_ohiky"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Lizard/Lizard.png" id="5_d7vh8"]
+
+[resource]
+script = ExtResource("4_ohiky")
+id = &"lizard"
+display_name = "Dune Stalker"
+max_health = 54.0
+damage = 8.0
+move_speed = 44.0
+aggro_range = 108.0
+exp_reward = 75.0
+gold_min = 20
+gold_max = 32
+loot_items = Array[ExtResource("1_qvsoh")]([ExtResource("2_2f0s6"), ExtResource("3_psq1t")])
+loot_chances = Array[float]([0.5, 0.3])
+sprite_sheet = ExtResource("5_d7vh8")

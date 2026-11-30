@@ -6,6 +6,8 @@ const TILE_SIZE := 16
 
 @onready var player: Player = $WorldYSort/Player
 
+var _current_biome: StringName = &"oakvale"
+
 
 func _ready() -> void:
 	if player:
@@ -19,3 +21,27 @@ func _ready() -> void:
 			cam.limit_bottom = MAP_HEIGHT_TILES * TILE_SIZE
 			cam.position_smoothing_enabled = true
 			cam.position_smoothing_speed = 8.0
+		_update_biome(true)
+
+
+func _process(_delta: float) -> void:
+	if player:
+		_update_biome(false)
+
+
+func _update_biome(force: bool) -> void:
+	var tx := int(player.global_position.x / TILE_SIZE)
+	var ty := int(player.global_position.y / TILE_SIZE)
+	var next_biome: StringName = &"oakvale"
+	if ty >= 52:
+		next_biome = &"shadowfen"
+	elif tx >= 84:
+		next_biome = &"desert"
+	elif tx >= 66:
+		next_biome = &"darkwood"
+
+	if force or next_biome != _current_biome:
+		_current_biome = next_biome
+		var bus := get_node_or_null("/root/EventBus")
+		if bus and bus.has_signal("on_biome_changed"):
+			bus.on_biome_changed.emit(_current_biome)

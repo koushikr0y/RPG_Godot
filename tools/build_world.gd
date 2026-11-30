@@ -944,6 +944,9 @@ func _build_oakvale_town(
 	_add_animated_strip(details, root, "RiverRipple2", "res://Sprites/Backgrounds/Animated/Water Ripples/SpriteSheet16x16.png", 4, 6.0, Vector2(41 * 16 + 8, 38 * 16 + 8))
 	_add_animated_strip(details, root, "PondRipple1", "res://Sprites/Backgrounds/Animated/Water Ripples/SpriteSheet16x16.png", 4, 5.0, Vector2(62 * 16 + 8, 16 * 16 + 8))
 
+	_place_oakvale_npcs(ysort, root)
+	_add_enemy_actor(ysort, root, "DojoSparringSlime", "res://resources/enemies/catalog/dojo_slime.tres", Vector2(55 * 16 + 8, 19 * 16 + 8))
+
 
 func _build_darkwood_enemy_zone(
 	ground: TileMapLayer, details: TileMapLayer, cliffs: TileMapLayer,
@@ -978,7 +981,8 @@ func _build_darkwood_enemy_zone(
 	_place_rect(structs, 75, 19, 9, 4, 2, 2, SRC_ABANDONED) # Mossy Frog Statue
 	_place_rect(structs, 79, 19, 2, 3, 1, 3, SRC_ABANDONED) # Broken Pillar
 	_place_rect(structs, 73, 39, 9, 9, 3, 2, SRC_ABANDONED) # Mossy Palisade
-	structs.set_cell(Vector2i(76, 37), SRC_ELEMENT, Vector2i(6, 0)) # Bandit Ruin Chest
+	_add_treasure_chest(ysort, root, "DarkwoodRuinChest", "darkwood_ruin_chest", false, 60, ["res://resources/items/catalog/life_potion.tres", "res://resources/items/catalog/iron_bar.tres"], [2, 2], Vector2(76 * 16 + 8, 37 * 16 + 8))
+	_add_seal_shrine(ysort, root, "DarkwoodSealShrine", &"darkwood", "Darkwood Seal Shrine", PackedStringArray(["RuinsCyclope1"]), 150.0, 80, "Fireball", Vector2(77 * 16 + 8, 23 * 16 + 8))
 	structs.set_cell(Vector2i(74, 37), SRC_DETAIL, Vector2i(0, 0))  # Campfire
 
 	# Mossy Trees & Dead Trees framing Darkwood Ruins
@@ -1027,7 +1031,8 @@ func _build_desert_enemy_zone(
 	# Lion Statues & Treasures inside Bandit Keep
 	_place_rect(structs, 108, 14, 0, 9, 2, 3, SRC_DESERT)
 	_place_rect(structs, 119, 14, 0, 9, 2, 3, SRC_DESERT)
-	structs.set_cell(Vector2i(113, 13), SRC_ELEMENT, Vector2i(3, 1)) # Big Treasure Chest!
+	_add_treasure_chest(ysort, root, "DesertKeepChest", "desert_keep_chest", true, 110, ["res://resources/items/catalog/sunfire_blade.tres", "res://resources/items/catalog/ruby_gem.tres"], [1, 2], Vector2(113 * 16 + 8, 13 * 16 + 8))
+	_add_seal_shrine(ysort, root, "DesertSealShrine", &"desert", "Sun Seal Shrine", PackedStringArray(["DesertDragon1"]), 250.0, 140, "Water Canon", Vector2(115 * 16 + 8, 13 * 16 + 8))
 
 	# Palm Trees around Desert Oasis & Keep
 	_place_tree_cluster_src(structs, overhead, SRC_DESERT, 86, 30, 10, 4)
@@ -1141,8 +1146,11 @@ func _build_special_enemy_zone(
 	structs.set_cell(Vector2i(94, 69), SRC_DUNGEON, Vector2i(7, 2)) # Gold Orb
 	structs.set_cell(Vector2i(100, 69), SRC_DUNGEON, Vector2i(5, 2)) # Light Orb
 	structs.set_cell(Vector2i(97, 63), SRC_DUNGEON, Vector2i(2, 2)) # Central Altar
-	structs.set_cell(Vector2i(96, 62), SRC_ELEMENT, Vector2i(3, 1)) # Boss Reward Chest
-	structs.set_cell(Vector2i(98, 62), SRC_ELEMENT, Vector2i(3, 1))
+	_add_treasure_chest(ysort, root, "CitadelChestWest", "citadel_chest_west", true, 120, ["res://resources/items/catalog/guardian_plate.tres", "res://resources/items/catalog/life_potion.tres"], [1, 2], Vector2(96 * 16 + 8, 62 * 16 + 8))
+	_add_treasure_chest(ysort, root, "CitadelChestEast", "citadel_chest_east", true, 120, ["res://resources/items/catalog/mana_potion.tres", "res://resources/items/catalog/fire_scroll.tres"], [2, 2], Vector2(98 * 16 + 8, 62 * 16 + 8))
+	_add_seal_shrine(ysort, root, "ShadowfenSealShrine", &"shadowfen", "Spirit Seal Shrine", PackedStringArray(["GauntletSpirit1"]), 350.0, 180, "Renewal", Vector2(67 * 16 + 8, 69 * 16 + 8))
+	_add_citadel_barrier(ysort, root, "CitadelBarrierWest", Vector2(16.0, 48.0), Vector2(82 * 16 + 8, 69 * 16 + 8))
+	_add_citadel_barrier(ysort, root, "CitadelBarrierNorth", Vector2(64.0, 16.0), Vector2(101.5 * 16, 60 * 16))
 
 	# Special Enemy Zone Guardians & Boss!
 	_add_enemy_actor(ysort, root, "SwampSkull1", "res://Sprites/Actor/Monsters/Skull/SpriteSheet.png", Vector2(26 * 16, 58 * 16))
@@ -1434,6 +1442,64 @@ func _place_small_tree_src(structs: TileMapLayer, overhead: TileMapLayer, src_id
 			_set_cell_if_valid(target, Vector2i(mx + dx, my + dy), src_id, Vector2i(ax + dx, ay + dy))
 
 
+func _place_oakvale_npcs(ysort: Node2D, owner_node: Node) -> void:
+	var npc_scene := load("res://scenes/world/npc.tscn") as PackedScene
+	if npc_scene == null:
+		return
+	var npc_defs := [
+		{
+			"node_name": "ElderRowan",
+			"npc_id": &"elder_rowan",
+			"display_name": "Elder Rowan",
+			"idle": "res://Sprites/Actor/Characters/OldMan/SeparateAnim/Idle.png",
+			"face": "res://Sprites/Actor/Characters/OldMan/Faceset.png",
+			"pos": Vector2(36 * 16 + 8, 17 * 16 + 8),
+		},
+		{
+			"node_name": "MasterKaito",
+			"npc_id": &"master_kaito",
+			"display_name": "Master Kaito",
+			"idle": "res://Sprites/Actor/Characters/Master/SeparateAnim/Idle.png",
+			"face": "res://Sprites/Actor/Characters/Master/Faceset.png",
+			"pos": Vector2(53 * 16 + 8, 18 * 16 + 8),
+		},
+		{
+			"node_name": "MerchantMira",
+			"npc_id": &"merchant_mira",
+			"display_name": "Merchant Mira",
+			"idle": "res://Sprites/Actor/Characters/Villager/SeparateAnim/Idle.png",
+			"face": "res://Sprites/Actor/Characters/Villager/Faceset.png",
+			"pos": Vector2(28 * 16 + 8, 21 * 16 + 8),
+		},
+		{
+			"node_name": "PriestessLyra",
+			"npc_id": &"priestess_lyra",
+			"display_name": "Priestess Lyra",
+			"idle": "res://Sprites/Actor/Characters/Princess/SeparateAnim/Idle.png",
+			"face": "res://Sprites/Actor/Characters/Princess/Faceset.png",
+			"pos": Vector2(60 * 16 + 8, 45 * 16 + 8),
+		},
+		{
+			"node_name": "CaptainVance",
+			"npc_id": &"captain_vance",
+			"display_name": "Captain Vance",
+			"idle": "res://Sprites/Actor/Characters/Knight/SeparateAnim/Idle.png",
+			"face": "res://Sprites/Actor/Characters/Knight/Faceset.png",
+			"pos": Vector2(65 * 16 + 8, 24 * 16 + 8),
+		},
+	]
+	for cfg: Dictionary in npc_defs:
+		var npc := npc_scene.instantiate()
+		npc.name = str(cfg["node_name"])
+		npc.position = cfg["pos"]
+		npc.set("npc_id", cfg["npc_id"])
+		npc.set("display_name", str(cfg["display_name"]))
+		npc.set("idle_texture", load(str(cfg["idle"])))
+		npc.set("portrait_texture", load(str(cfg["face"])))
+		ysort.add_child(npc)
+		npc.owner = owner_node
+
+
 func _add_animated_strip(parent: Node2D, owner_node: Node, node_name: String, tex_path: String, frame_count: int, fps: float, pos: Vector2) -> void:
 	var tex := load(tex_path) as Texture2D
 	if tex == null:
@@ -1456,45 +1522,97 @@ func _add_animated_strip(parent: Node2D, owner_node: Node, node_name: String, te
 	anim.owner = owner_node
 
 
-func _add_enemy_actor(parent: Node2D, owner_node: Node, node_name: String, tex_path: String, pos: Vector2) -> void:
-	var tex := load(tex_path) as Texture2D
-	if tex == null:
-		return
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed(&"default", 5.0)
-	sf.set_animation_loop(&"default", true)
-	for row in 4:
-		var at := AtlasTexture.new()
-		at.atlas = tex
-		at.region = Rect2(0, row * 16, 16, 16)
-		sf.add_frame(&"default", at)
-	var anim := AnimatedSprite2D.new()
-	anim.name = node_name
-	anim.sprite_frames = sf
-	anim.animation = &"default"
-	anim.autoplay = "default"
-	anim.position = pos
-	parent.add_child(anim)
-	anim.owner = owner_node
+const ENEMY_PRESET_MAP := {
+	"res://Sprites/Actor/Monsters/Slime/Slime.png": "res://resources/enemies/catalog/slime.tres",
+	"res://Sprites/Actor/Monsters/Slime2/Slime2.png": "res://resources/enemies/catalog/slime2.tres",
+	"res://Sprites/Actor/Monsters/Cyclope/SpriteSheet.png": "res://resources/enemies/catalog/cyclope_ruins.tres",
+	"res://Sprites/Actor/Monsters/Mushroom/mushroom.png": "res://resources/enemies/catalog/mushroom.tres",
+	"res://Sprites/Actor/Monsters/Snake/Snake.png": "res://resources/enemies/catalog/snake.tres",
+	"res://Sprites/Actor/Monsters/Lizard/Lizard.png": "res://resources/enemies/catalog/lizard.tres",
+	"res://Sprites/Actor/Monsters/Cyclope2/SpriteSheet.png": "res://resources/enemies/catalog/cyclope_desert.tres",
+	"res://Sprites/Actor/Monsters/DragonYellow/SpriteSheet.png": "res://resources/enemies/catalog/desert_dragon.tres",
+	"res://Sprites/Actor/Monsters/Skull/SpriteSheet.png": "res://resources/enemies/catalog/skull.tres",
+	"res://Sprites/Actor/Monsters/SpiderRed/SpriteSheet.png": "res://resources/enemies/catalog/spider_red.tres",
+	"res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png": "res://resources/enemies/catalog/spirit.tres",
+	"res://Sprites/Actor/Monsters/SkullBlue/SpriteSheet.png": "res://resources/enemies/catalog/skull_blue.tres",
+	"res://Sprites/Actor/Monsters/Dragon/SpriteSheet.png": "res://resources/enemies/catalog/dragon_citadel.tres",
+	"res://Sprites/Actor/Boss/DemonCyclop/Idle.png": "res://resources/enemies/catalog/demon_cyclop_boss.tres",
+}
 
 
-func _add_boss_actor(parent: Node2D, owner_node: Node, node_name: String, tex_path: String, frame_size: Vector2i, frames: int, pos: Vector2) -> void:
-	var tex := load(tex_path) as Texture2D
-	if tex == null:
+func _add_enemy_actor(parent: Node2D, owner_node: Node, node_name: String, tex_or_data_path: String, pos: Vector2) -> void:
+	var enemy_scene := load("res://scenes/enemies/enemy.tscn") as PackedScene
+	var data_path: String = ENEMY_PRESET_MAP.get(tex_or_data_path, tex_or_data_path)
+	var ed := load(data_path) as Resource
+	if enemy_scene == null or ed == null:
 		return
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed(&"default", 6.0)
-	sf.set_animation_loop(&"default", true)
-	for i in frames:
-		var at := AtlasTexture.new()
-		at.atlas = tex
-		at.region = Rect2(i * frame_size.x, 0, frame_size.x, frame_size.y)
-		sf.add_frame(&"default", at)
-	var anim := AnimatedSprite2D.new()
-	anim.name = node_name
-	anim.sprite_frames = sf
-	anim.animation = &"default"
-	anim.autoplay = "default"
-	anim.position = pos
-	parent.add_child(anim)
-	anim.owner = owner_node
+	var enemy := enemy_scene.instantiate()
+	enemy.name = node_name
+	enemy.position = pos
+	enemy.set("enemy_data", ed)
+	parent.add_child(enemy)
+	enemy.owner = owner_node
+
+
+func _add_boss_actor(parent: Node2D, owner_node: Node, node_name: String, tex_path: String, _frame_size: Vector2i, _frames: int, pos: Vector2) -> void:
+	_add_enemy_actor(parent, owner_node, node_name, tex_path, pos)
+
+
+func _add_treasure_chest(
+	parent: Node2D, owner_node: Node, node_name: String, chest_id: String,
+	is_big: bool, gold_reward: int, item_paths: Array, item_qtys: Array, pos: Vector2
+) -> void:
+	var scene := load("res://scenes/world/treasure_chest.tscn") as PackedScene
+	if scene == null:
+		return
+	var chest := scene.instantiate()
+	chest.name = node_name
+	chest.position = pos
+	chest.set("chest_id", chest_id)
+	chest.set("is_big", is_big)
+	chest.set("gold_reward", gold_reward)
+	var items: Array[ItemData] = []
+	for p: String in item_paths:
+		var item := load(p) as ItemData
+		if item:
+			items.append(item)
+	var qtys: Array[int] = []
+	for q in item_qtys:
+		qtys.append(int(q))
+	chest.set("item_rewards", items)
+	chest.set("item_quantities", qtys)
+	parent.add_child(chest)
+	chest.owner = owner_node
+
+
+func _add_seal_shrine(
+	parent: Node2D, owner_node: Node, node_name: String, seal_id: StringName,
+	shrine_name: String, guardians: PackedStringArray, reward_exp: float,
+	reward_gold: int, spell_name: String, pos: Vector2
+) -> void:
+	var scene := load("res://scenes/world/seal_shrine.tscn") as PackedScene
+	if scene == null:
+		return
+	var shrine := scene.instantiate()
+	shrine.name = node_name
+	shrine.position = pos
+	shrine.set("seal_id", seal_id)
+	shrine.set("shrine_name", shrine_name)
+	shrine.set("required_guardians", guardians)
+	shrine.set("reward_exp", reward_exp)
+	shrine.set("reward_gold", reward_gold)
+	shrine.set("unlocked_spell_name", spell_name)
+	parent.add_child(shrine)
+	shrine.owner = owner_node
+
+
+func _add_citadel_barrier(parent: Node2D, owner_node: Node, node_name: String, size_px: Vector2, pos: Vector2) -> void:
+	var scene := load("res://scenes/world/citadel_barrier.tscn") as PackedScene
+	if scene == null:
+		return
+	var barrier := scene.instantiate()
+	barrier.name = node_name
+	barrier.position = pos
+	barrier.set("barrier_size", size_px)
+	parent.add_child(barrier)
+	barrier.owner = owner_node

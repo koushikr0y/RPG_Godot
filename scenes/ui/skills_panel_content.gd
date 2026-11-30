@@ -1,93 +1,11 @@
 extends VBoxContainer
-## Placeholder 9-skill (3x3) RPG Skills Panel. All skills start locked by default
-## with lock icons and hover tooltip previews.
+## 9-skill (3x3) RPG Skills Panel synchronized with Player/SkillManager unlocks
+## and supporting hotbar assignment on click.
 
 signal skill_hovered(slot: Control, tooltip_data: Dictionary)
 signal skill_unhovered(slot: Control)
 
-const SKILL_DEFS := [
-	{
-		"name": "Quick Slash",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/Cut.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/CutDisabled.png",
-		"unlock_level": 2,
-		"cost": "2 Mana",
-		"power": "+8 Damage",
-		"description": "A swift arc strike that cleaves enemies in front.",
-	},
-	{
-		"name": "Iron Counter",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/Counter.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/CounterDisabled.png",
-		"unlock_level": 3,
-		"cost": "3 Mana",
-		"power": "Parry +10 DMG",
-		"description": "Brace your weapon and retaliate on impact.",
-	},
-	{
-		"name": "Magic Weapon",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/MagicWeapon.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/MagicWeaponDisabled.png",
-		"unlock_level": 4,
-		"cost": "4 Mana",
-		"power": "+5 Weapon DMG",
-		"description": "Imbues your blade with arcane energy.",
-	},
-	{
-		"name": "Fireball",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/Fireball.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/FireballDisabled.png",
-		"unlock_level": 5,
-		"cost": "5 Mana",
-		"power": "14 Fire DMG",
-		"description": "Hurls a blazing orb that scorches foes.",
-	},
-	{
-		"name": "Water Canon",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/WaterCanon.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/WaterCanonDisabled.png",
-		"unlock_level": 6,
-		"cost": "5 Mana",
-		"power": "12 Water DMG + Knockback",
-		"description": "Blasts targets back with a pressurized jet.",
-	},
-	{
-		"name": "Rock Spike",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/RockSpike.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/RockSpikeDisabled.png",
-		"unlock_level": 7,
-		"cost": "6 Mana",
-		"power": "16 Earth DMG",
-		"description": "Shatters the earth beneath nearby enemies.",
-	},
-	{
-		"name": "Renewal",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/Heal.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/HealDisabled.png",
-		"unlock_level": 8,
-		"cost": "6 Mana",
-		"power": "+10 Health",
-		"description": "Channels restorative light to mend wounds.",
-	},
-	{
-		"name": "Arcane Explosion",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/Explosion.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/ExplosionDisabled.png",
-		"unlock_level": 10,
-		"cost": "9 Mana",
-		"power": "24 AoE DMG",
-		"description": "Detonates a shockwave of pure mana around you.",
-	},
-	{
-		"name": "Battle Mastery",
-		"icon": "res://Sprites/Ui/Skill Icon/Spell/AttackUpgrade.png",
-		"disabled_icon": "res://Sprites/Ui/Skill Icon/Spell/AttackUpgradeDisabled.png",
-		"unlock_level": 12,
-		"cost": "Passive",
-		"power": "+15% Crit & DMG",
-		"description": "Mastery of combat technique and lethal precision.",
-	},
-]
+const SkillDataRef := preload("res://resources/skills/skill_data.gd")
 
 @onready var unlocked_label: Label = %UnlockedLabel
 @onready var total_skills_label: Label = %TotalSkillsLabel
@@ -95,36 +13,64 @@ const SKILL_DEFS := [
 
 
 func _ready() -> void:
+	var bus := get_node_or_null("/root/EventBus")
+	if bus:
+		if bus.has_signal("on_player_created"):
+			bus.on_player_created.connect(_populate_skills)
+		if bus.has_signal("on_skills_updated"):
+			bus.on_skills_updated.connect(_populate_skills)
+		if bus.has_signal("on_player_stats_updated"):
+			bus.on_player_stats_updated.connect(_populate_skills)
+
 	_populate_skills()
-	_sync_totals()
+	call_deferred("_populate_skills")
+
+
+func _get_skill_manager() -> Node:
+	if get_tree() == null:
+		return null
+	var p := get_tree().get_first_node_in_group("player")
+	return p.get_node_or_null("SkillManager") if p else null
 
 
 func _populate_skills() -> void:
 	if skill_grid == null:
 		return
+	var sm := _get_skill_manager()
 	var slots := skill_grid.get_children()
-	for i in mini(slots.size(), SKILL_DEFS.size()):
+	for i in mini(slots.size(), SkillDataRef.CATALOG.size()):
 		var slot := slots[i] as PanelContainer
-		var def: Dictionary = SKILL_DEFS[i]
+		var def: Dictionary = SkillDataRef.CATALOG[i]
+		var sid: StringName = def["id"]
+		var is_locked := true
+		if sm and sm.has_method("is_unlocked"):
+			is_locked = not sm.is_unlocked(sid)
+
 		var data := {
+			"id": sid,
 			"name": def["name"],
-			"locked": true,
+			"locked": is_locked,
 			"unlock_level": def["unlock_level"],
+			"seal_unlock": def.get("seal_unlock", &""),
 			"cost": def["cost"],
 			"power": def["power"],
+			"kind": def.get("kind", "active"),
 			"description": def["description"],
 			"icon": load(def["icon"]),
 			"disabled_icon": load(def["disabled_icon"]),
 		}
 		if slot and slot.has_method("set_skill_data"):
 			slot.set_skill_data(data)
-		if slot and slot.has_signal("slot_hovered"):
+		if slot and slot.has_signal("slot_hovered") and not slot.slot_hovered.is_connected(_on_slot_hovered):
 			slot.slot_hovered.connect(_on_slot_hovered)
 			slot.slot_unhovered.connect(_on_slot_unhovered)
+		if slot and slot.has_signal("slot_pressed") and not slot.slot_pressed.is_connected(_on_slot_pressed):
+			slot.slot_pressed.connect(_on_slot_pressed)
+	_sync_totals()
 
 
 func _sync_totals() -> void:
-	var total := SKILL_DEFS.size()
+	var total := SkillDataRef.CATALOG.size()
 	var unlocked := 0
 	if skill_grid:
 		total = skill_grid.get_child_count()
@@ -140,16 +86,27 @@ func _sync_totals() -> void:
 func _on_slot_hovered(slot: Control, raw_data: Dictionary) -> void:
 	var is_locked := bool(raw_data.get("locked", true))
 	var unlock_lv := int(raw_data.get("unlock_level", 1))
+	var seal_id: StringName = raw_data.get("seal_unlock", &"")
+	var lock_hint := "Locked — reach Lv. %d to unlock." % unlock_lv
+	if seal_id != &"":
+		lock_hint = "Locked — cleanse %s Seal or reach Lv. %d." % [String(seal_id).capitalize(), unlock_lv]
+	var action_hint := lock_hint if is_locked else ("Passive bonus (always active)." if str(raw_data.get("kind", "")) == "passive" else "Click to bind to Hotbar.")
 	var tooltip_data := {
 		"name": raw_data.get("name", "Skill"),
 		"rarity": "Locked" if is_locked else "Unlocked",
 		"slot": "Unlock Lv. %d" % unlock_lv if is_locked else str(raw_data.get("cost", "Skill")),
 		"rarity_color": Color(0.78, 0.82, 0.88, 1.0) if is_locked else Color(1.0, 0.86, 0.42, 1.0),
 		"stats": [str(raw_data.get("cost", "")), str(raw_data.get("power", ""))],
-		"description": "%s\n%s" % [raw_data.get("description", ""), "Locked — reaches Lv. %d to unlock." % unlock_lv if is_locked else "Ready to use."],
+		"description": "%s\n%s" % [raw_data.get("description", ""), action_hint],
 	}
 	skill_hovered.emit(slot, tooltip_data)
 
 
 func _on_slot_unhovered(slot: Control) -> void:
 	skill_unhovered.emit(slot)
+
+
+func _on_slot_pressed(_slot: Control, raw_data: Dictionary) -> void:
+	var sm := _get_skill_manager()
+	if sm and sm.has_method("assign_to_hotbar"):
+		sm.assign_to_hotbar(raw_data.get("id", &""))

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_rjqup"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_lf7ij"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="3_dd26g"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Slime/Slime.png" id="4_yl4fq"]
+
+[resource]
+script = ExtResource("3_dd26g")
+id = &"dojo_slime"
+display_name = "Dojo Sparring Slime"
+max_health = 16.0
+damage = 2.0
+move_speed = 26.0
+aggro_range = 56.0
+exp_reward = 30.0
+gold_min = 10
+loot_items = Array[ExtResource("1_rjqup")]([ExtResource("2_lf7ij")])
+loot_chances = Array[float]([0.5])
+sprite_sheet = ExtResource("4_yl4fq")
+respawn_delay = 20.0
