@@ -133,6 +133,13 @@ godot --headless --path . --script res://tools/build_ui.gd
 godot --headless --path . --script res://tools/build_title_diorama.gd
 godot --headless --path . --script res://tools/build_intro_cinematic.gd
 
+# Export Web build (HTML5 for itch.io)
+godot --headless --path . --export-release "Web" build/web/index.html
+cd build/web && zip -r ../rpg_godot_web_itch.zip . && cd ../..
+
+# Capture 1280x720 itch.io showcase screenshots (requires display)
+DISPLAY=:0 godot --audio-driver Dummy --path . --script res://tools/capture_itch_screenshots.gd
+
 # Run headless verification tests
 godot --headless --path . --script res://tests/test_title_and_story.gd
 godot --headless --path . --script res://tests/test_world_map_and_living_town.gd

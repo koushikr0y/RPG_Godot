@@ -206,6 +206,9 @@ All cross-system UI synchronization flows through `EventBus`:
   - Run: `godot --headless --path . --script res://tools/build_dungeons.gd`
 - **`tools/build_ui.gd`** (`@tool extends SceneTree`): Generates `res://ui/wood_theme.tres` and all UI scenes (`window_panel.tscn`, `inventory_slot.tscn`, `inventory_grid.tscn`, `equipment_slot.tscn`, `equipment_panel_content.tscn`, `stats_panel_content.tscn`, `skill_slot.tscn`, `skills_panel_content.tscn`, `skill_hotbar_slot.tscn`, `hud.tscn`).
   - Run: `godot --headless --path . --script res://tools/build_ui.gd`
+- **`tools/capture_itch_screenshots.gd`** (`extends SceneTree`): Renders and saves 8 `1280×720` store showcase screenshots (`screenshots/itch_01_*.png` .. `itch_08_*.png`).
+  - Run with display: `DISPLAY=:0 godot --audio-driver Dummy --path . --script res://tools/capture_itch_screenshots.gd`
+- **`export_presets.cfg` & Web Export (`build/web/`, `build/rpg_godot_web_itch.zip`)**: Single-threaded HTML5 preset (`variant/thread_support=false`, `renderer/rendering_method.web="gl_compatibility"`, `html/focus_canvas_on_start=true`) configured for itch.io (`SharedArrayBuffer` disabled) with `tests/*, tools/*, screenshots/*, build/*` excluded from `.pck`.
 
 ---
 

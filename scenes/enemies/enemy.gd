@@ -359,7 +359,7 @@ func _configure_visuals_and_shape() -> void:
 		shadow.scale = Vector2(2.6, 1.9) if enemy_data.is_boss else Vector2(1.3, 1.0)
 
 	if hp_bar:
-		hp_bar.position = Vector2(-18.0, -44.0) if enemy_data.is_boss else Vector2(-9.0, -18.0)
+		hp_bar.position = Vector2(-18.0, -(float(enemy_data.frame_size.y) * 0.9 + 4.0)) if enemy_data.is_boss else Vector2(-9.0, -18.0)
 		hp_bar.scale = Vector2(2.0, 1.4) if enemy_data.is_boss else Vector2(1.0, 1.0)
 
 	if anim_sprite == null or enemy_data.sprite_sheet == null:
