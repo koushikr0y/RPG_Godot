@@ -182,6 +182,8 @@ func get_weapon_slash_tint() -> Color:
 	if sword_item == null:
 		return Color(0.88, 0.82, 0.72, 1.0)
 	match sword_item.id:
+		&"tengu_demonblade":
+			return Color(0.96, 0.36, 0.56, 1.0)
 		&"sunfire_blade":
 			return Color(1.0, 0.72, 0.28, 1.0)
 		&"katana_blade":
@@ -367,6 +369,12 @@ func respawn_at_checkpoint(target_pos: Vector2 = Vector2.ZERO) -> void:
 	if fsm:
 		fsm.transition_to("Idle")
 	EventBus.on_player_respawned.emit()
+
+	var cur_scene := get_tree().current_scene if get_tree() else null
+	if cur_scene and cur_scene.scene_file_path != "" and cur_scene.scene_file_path != "res://scenes/town/town.tscn":
+		var st := get_node_or_null("/root/SceneTransition")
+		if st and st.has_method("travel_to_scene"):
+			st.travel_to_scene("res://scenes/town/town.tscn", self, dest)
 
 
 func spawn_floating_text(text: String, color: Color = Color(1.0, 0.96, 0.88, 1.0), is_crit: bool = false) -> void:

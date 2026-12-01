@@ -25,59 +25,16 @@ func save_game(path_override: String = "") -> bool:
 	if player == null:
 		return false
 
-	var inv := player.get("inventory_component") as InventoryComponent
-	var hc := player.get("health_component") as HealthComponent
-	var sm := player.get_node_or_null("SkillManager")
 	var qm := get_node_or_null("/root/QuestManager")
+	var payload := export_player_snapshot(player)
+	payload["version"] = SAVE_VERSION
+	payload["quests"] = qm.to_dict() if qm and qm.has_method("to_dict") else {}
 
-	var player_data := {
-		"pos_x": player.global_position.x,
-		"pos_y": player.global_position.y,
-		"curr_level": int(player.get("curr_level")),
-		"curr_exp": float(player.get("curr_exp")),
-		"next_level_exp": float(player.get("next_level_exp")),
-		"curr_points": int(player.get("curr_points")),
-		"strength": int(player.get("strength")),
-		"dexterity": int(player.get("dexterity")),
-		"intelligence": int(player.get("intelligence")),
-		"curr_health": hc.curr_health if hc else float(player.get("max_health")),
-		"curr_mana": float(player.get("curr_mana")),
-	}
-
-	var inv_data := {}
-	if inv:
-		var slot_entries: Array = []
-		for slot: Dictionary in inv.slots:
-			if slot.is_empty():
-				slot_entries.append({})
-			else:
-				var item := slot.get("item") as ItemData
-				slot_entries.append({
-					"id": String(item.id) if item else "",
-					"quantity": int(slot.get("quantity", 0)),
-				})
-		var equip_entries := {}
-		for eq_slot in inv.equipped:
-			var eq_item := inv.equipped[eq_slot] as ItemData
-			if eq_item:
-				equip_entries[str(int(eq_slot))] = String(eq_item.id)
-		inv_data = {
-			"gold": inv.gold,
-			"slots": slot_entries,
-			"equipped": equip_entries,
-		}
-
-	var skills_data := {}
-	if sm and sm.has_method("to_dict"):
-		skills_data = sm.to_dict()
-
-	var payload := {
-		"version": SAVE_VERSION,
-		"player": player_data,
-		"inventory": inv_data,
-		"skills": skills_data,
-		"quests": qm.to_dict() if qm and qm.has_method("to_dict") else {},
-	}
+	var st := get_node_or_null("/root/SceneTransition")
+	if st and st.get("return_to_town_pos") is Vector2 and (st.get("return_to_town_pos") as Vector2) != Vector2.ZERO:
+		var rpos := st.get("return_to_town_pos") as Vector2
+		payload["player"]["pos_x"] = rpos.x
+		payload["player"]["pos_y"] = rpos.y
 
 	var path := _resolve_path(path_override)
 	var file := FileAccess.open(path, FileAccess.WRITE)
@@ -111,12 +68,74 @@ func load_game(path_override: String = "") -> bool:
 	if player == null:
 		return false
 
+	apply_player_snapshot(player, data, true)
+	return true
+
+
+func export_player_snapshot(player: Node) -> Dictionary:
+	var inv := player.get("inventory_component") as InventoryComponent
+	var hc := player.get("health_component") as HealthComponent
+	var sm := player.get_node_or_null("SkillManager")
+
+	var player_data := {
+		"pos_x": player.global_position.x,
+		"pos_y": player.global_position.y,
+		"curr_level": int(player.get("curr_level")),
+		"curr_exp": float(player.get("curr_exp")),
+		"next_level_exp": float(player.get("next_level_exp")),
+		"curr_points": int(player.get("curr_points")),
+		"strength": int(player.get("strength")),
+		"dexterity": int(player.get("dexterity")),
+		"intelligence": int(player.get("intelligence")),
+		"base_max_health": float(player.get("_base_max_health")),
+		"base_max_mana": float(player.get("_base_max_mana")),
+		"base_damage": float(player.get("_base_damage")),
+		"curr_health": hc.curr_health if hc else float(player.get("max_health")),
+		"curr_mana": float(player.get("curr_mana")),
+	}
+
+	var inv_data := {}
+	if inv:
+		var slot_entries: Array = []
+		for slot: Dictionary in inv.slots:
+			if slot.is_empty():
+				slot_entries.append({})
+			else:
+				var item := slot.get("item") as ItemData
+				slot_entries.append({
+					"id": String(item.id) if item else "",
+					"quantity": int(slot.get("quantity", 0)),
+				})
+		var equip_entries := {}
+		for eq_slot in inv.equipped:
+			var eq_item := inv.equipped[eq_slot] as ItemData
+			if eq_item:
+				equip_entries[str(int(eq_slot))] = String(eq_item.id)
+		inv_data = {
+			"gold": inv.gold,
+			"slots": slot_entries,
+			"equipped": equip_entries,
+		}
+
+	var skills_data := {}
+	if sm and sm.has_method("to_dict"):
+		skills_data = sm.to_dict()
+
+	return {
+		"player": player_data,
+		"inventory": inv_data,
+		"skills": skills_data,
+	}
+
+
+func apply_player_snapshot(player: Node, data: Dictionary, restore_position: bool = true) -> void:
 	var pdata: Dictionary = data.get("player", {})
 	if not pdata.is_empty():
-		player.global_position = Vector2(
-			float(pdata.get("pos_x", player.global_position.x)),
-			float(pdata.get("pos_y", player.global_position.y))
-		)
+		if restore_position:
+			player.global_position = Vector2(
+				float(pdata.get("pos_x", player.global_position.x)),
+				float(pdata.get("pos_y", player.global_position.y))
+			)
 		player.set("curr_level", int(pdata.get("curr_level", 1)))
 		player.set("curr_exp", float(pdata.get("curr_exp", 0.0)))
 		player.set("next_level_exp", float(pdata.get("next_level_exp", 100.0)))
@@ -124,6 +143,12 @@ func load_game(path_override: String = "") -> bool:
 		player.set("strength", int(pdata.get("strength", 5)))
 		player.set("dexterity", int(pdata.get("dexterity", 5)))
 		player.set("intelligence", int(pdata.get("intelligence", 5)))
+		if pdata.has("base_max_health"):
+			player.set("_base_max_health", float(pdata["base_max_health"]))
+		if pdata.has("base_max_mana"):
+			player.set("_base_max_mana", float(pdata["base_max_mana"]))
+		if pdata.has("base_damage"):
+			player.set("_base_damage", float(pdata["base_damage"]))
 
 	var inv := player.get("inventory_component") as InventoryComponent
 	var idata: Dictionary = data.get("inventory", {})
@@ -175,7 +200,6 @@ func load_game(path_override: String = "") -> bool:
 			bus.on_player_new_level.emit(float(player.get("curr_exp")), float(player.get("next_level_exp")))
 		if bus.has_signal("on_player_stats_updated"):
 			bus.on_player_stats_updated.emit()
-	return true
 
 
 func _resolve_path(path_override: String) -> String:

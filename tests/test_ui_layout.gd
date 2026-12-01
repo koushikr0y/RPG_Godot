@@ -32,6 +32,7 @@ func _initialize() -> void:
 		["InventoryButton", "Inventory"],
 		["StatsButton", "Stats"],
 		["SkillsButton", "Skills"],
+		["WorldMapBtn", "World Map"],
 	]
 
 	for sz in SIZES:
@@ -271,7 +272,8 @@ func _initialize() -> void:
 						_assert(not h_frame.visible, "Hotbar slot %d HoverFrame must hide on exit" % i)
 						_assert(not item_tooltip.visible, "Hotbar ItemTooltip did not hide after mouse_exited")
 
-			_assert(row.get_child_count() == 4, "Expected 4 buttons in ButtonRow")
+			_assert(row.get_child_count() == 5, "Expected 5 buttons in ButtonRow")
+			var map_overlay := hud.get_node_or_null("%WorldMapOverlay") as PanelContainer
 			var prev_right := -1.0
 			for i in expected.size():
 				var btn := row.get_child(i) as Button
@@ -300,8 +302,8 @@ func _initialize() -> void:
 					await process_frame
 					_assert(not bubble.visible, "HoverBubble did not hide after mouse_exited on %s" % btn.name)
 
-					# Verify pressing the button toggles its matching panel and keeps HoverBubble hidden when unhovered
-					var target_panel := shelf.get_child(i) as Control
+					# Verify pressing the button toggles its matching panel/overlay and keeps HoverBubble hidden when unhovered
+					var target_panel: Control = (shelf.get_child(i) as Control) if i < shelf.get_child_count() else map_overlay
 					_assert(not target_panel.visible, "%s should start hidden before press" % target_panel.name)
 					btn.grab_focus()
 					btn.pressed.emit()

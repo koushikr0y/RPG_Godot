@@ -1013,6 +1013,7 @@ func _build_desert_enemy_zone(
 	# Desert Sandstone Cliff Ridge & Cave (North Desert, x: 90..104, y: 5..9)
 	_place_cliff_plateau(ground, cliffs, 90, 5, 104, 9, 97, 5)
 	_place_building_src(structs, overhead, SRC_RELIEF_DETAIL, 91, 8, 3, 8, 3, 3, 1) # Sandstone Cave Mouth
+	_add_scene_portal(ysort, root, "SandstoneCavePortal", "res://scenes/dungeons/sandstone_cavern.tscn", "Enter Sandstone Cavern", Vector2(92 * 16 + 8, 11 * 16 + 10), Vector2(92 * 16 + 8, 10 * 16 + 8))
 
 	# Desert Bazaar & Outpost (TilesetDesert)
 	_place_building_src(structs, overhead, SRC_DESERT, 90, 17, 0, 0, 3, 3, 1) # Domed House
@@ -1081,6 +1082,7 @@ func _build_special_enemy_zone(
 	# Use dark cursed mud/stone for the plateau top instead of snow!
 	_place_cliff_plateau(ground, cliffs, 10, 54, 26, 59, 19, 0, Vector2i(12, 15))
 	_place_building_src(structs, overhead, SRC_RELIEF_DETAIL, 19, 60, 0, 8, 3, 3, 1) # Dark Dungeon Cave Mouth!
+	_add_scene_portal(ysort, root, "ShadowfenCavePortal", "res://scenes/dungeons/shadowfen_crypt.tscn", "Enter Shadowfen Crypt", Vector2(20 * 16 + 8, 63 * 16 + 10), Vector2(20 * 16 + 8, 62 * 16 + 8))
 	structs.set_cell(Vector2i(16, 62), SRC_NATURE, Vector2i(2, 14)) # Purple Crystal
 	structs.set_cell(Vector2i(23, 62), SRC_NATURE, Vector2i(2, 14))
 
@@ -1621,6 +1623,28 @@ func _add_citadel_barrier(parent: Node2D, owner_node: Node, node_name: String, s
 	barrier.set("barrier_size", size_px)
 	parent.add_child(barrier)
 	barrier.owner = owner_node
+
+
+func _add_scene_portal(
+	parent: Node2D,
+	owner_node: Node,
+	node_name: String,
+	target_scene: String,
+	label_text: String,
+	town_return_pos: Vector2,
+	pos: Vector2
+) -> void:
+	var scene := load("res://scenes/world/portal.tscn") as PackedScene
+	if scene == null:
+		return
+	var portal := scene.instantiate()
+	portal.name = node_name
+	portal.position = pos
+	portal.set("target_scene_path", target_scene)
+	portal.set("portal_label", label_text)
+	portal.set("return_pos_in_town", town_return_pos)
+	parent.add_child(portal)
+	portal.owner = owner_node
 
 
 func _place_living_world_details(structs: TileMapLayer, ysort: Node2D, owner_node: Node) -> void:

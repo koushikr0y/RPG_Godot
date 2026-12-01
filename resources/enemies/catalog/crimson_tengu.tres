@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/TenguRed/Hit.png" id="1_04t61"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/TenguRed/Walk.png" id="2_m1tqp"]
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="3_4ot0m"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="4_u73uk"]
+[ext_resource type="Resource" path="res://resources/items/catalog/fire_scroll.tres" id="5_hb5yq"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="6_f87t4"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/TenguRed/Idle.png" id="7_a6lmd"]
+
+[resource]
+script = ExtResource("6_f87t4")
+id = &"crimson_tengu"
+display_name = "Crimson Tengu"
+max_health = 240.0
+damage = 14.0
+move_speed = 48.0
+aggro_range = 150.0
+attack_range = 28.0
+leash_range = 240.0
+exp_reward = 300.0
+gold_min = 140
+gold_max = 180
+loot_items = Array[ExtResource("3_4ot0m")]([ExtResource("4_u73uk"), ExtResource("5_hb5yq")])
+loot_chances = Array[float]([1.0, 1.0])
+sprite_sheet = ExtResource("7_a6lmd")
+boss_walk_sheet = ExtResource("2_m1tqp")
+boss_hit_sheet = ExtResource("1_04t61")
+frame_size = Vector2i(82, 82)
+is_boss = true
+respawn_delay = 0.0

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/GiantSlime/Hit.png" id="1_ituaa"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/GiantSlime/Jump.png" id="2_vbvr6"]
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="3_lcvpe"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="4_0aabs"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="5_68elb"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="6_aq673"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Boss/GiantSlime/Idle.png" id="7_66tkl"]
+
+[resource]
+script = ExtResource("6_aq673")
+id = &"giant_slime"
+display_name = "Giant Slime"
+max_health = 180.0
+damage = 11.0
+move_speed = 38.0
+aggro_range = 140.0
+attack_range = 26.0
+leash_range = 220.0
+exp_reward = 220.0
+gold_min = 100
+gold_max = 140
+loot_items = Array[ExtResource("3_lcvpe")]([ExtResource("4_0aabs"), ExtResource("5_68elb")])
+loot_chances = Array[float]([1.0, 1.0])
+sprite_sheet = ExtResource("7_66tkl")
+boss_walk_sheet = ExtResource("2_vbvr6")
+boss_hit_sheet = ExtResource("1_ituaa")
+frame_size = Vector2i(62, 52)
+is_boss = true
+respawn_delay = 0.0

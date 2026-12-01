@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/portal.gd" id="1_portal"]
+[ext_resource type="Texture2D" path="res://Sprites/FX/Magic/Aura/SpriteSheet.png" id="2_aura"]
+[ext_resource type="Texture2D" path="res://Sprites/Ui/Input/Keyboard/KeyE.png" id="3_keye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0"]
+atlas = ExtResource("2_aura")
+region = Rect2(0, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1"]
+atlas = ExtResource("2_aura")
+region = Rect2(25, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2"]
+atlas = ExtResource("2_aura")
+region = Rect2(50, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3"]
+atlas = ExtResource("2_aura")
+region = Rect2(75, 0, 25, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4"]
+atlas = ExtResource("2_aura")
+region = Rect2(100, 0, 25, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_portal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_portal"]
+radius = 22.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.07, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.51, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ScenePortal" type="Area2D"]
+z_index = 6
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_portal")
+
+[node name="AuraSprite" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.45, 0.85, 1, 0.72)
+position = Vector2(0, -6)
+scale = Vector2(0.85, 0.85)
+sprite_frames = SubResource("SpriteFrames_portal")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_portal")
+
+[node name="PromptAnchor" type="Node2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(0.34, 0.34)
+z_index = 20
+
+[node name="PromptBox" type="PanelContainer" parent="PromptAnchor"]
+visible = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="PromptRow" type="HBoxContainer" parent="PromptAnchor/PromptBox"]
+theme_override_constants/separation = 6
+
+[node name="KeyIcon" type="TextureRect" parent="PromptAnchor/PromptBox/PromptRow"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("3_keye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptLabel" type="Label" parent="PromptAnchor/PromptBox/PromptRow"]
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "Enter Cavern"
+vertical_alignment = 1

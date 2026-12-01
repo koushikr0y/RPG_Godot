@@ -7,6 +7,7 @@ const BUTTON_LABELS := {
 	&"InventoryButton": "Inventory",
 	&"StatsButton": "Stats",
 	&"SkillsButton": "Skills",
+	&"WorldMapBtn": "World Map",
 }
 
 @onready var root_control: Control = $RootControl

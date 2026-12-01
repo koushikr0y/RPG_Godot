@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Weapons/Rapier/Sprite.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"tengu_demonblade"
+display_name = "Tengu Demonblade"
+category = 1
+equip_slot = 2
+rarity = "Epic"
+rarity_color = Color(0.84, 0.48, 1, 1)
+icon = ExtResource("2_icon")
+stackable = false
+max_stack = 1
+bonus_damage = 16.0
+bonus_crit_chance = 15.0
+bonus_crit_damage = 30.0
+description = "Claimed from Shadowfen Crypt's Crimson Tengu; hums with lethal precision."

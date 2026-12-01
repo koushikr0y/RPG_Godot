@@ -367,11 +367,12 @@ func _configure_visuals_and_shape() -> void:
 
 	var sf := SpriteFrames.new()
 	if enemy_data.is_boss:
-		_add_strip_anim(sf, &"idle_down", enemy_data.sprite_sheet, enemy_data.frame_size, 5, 6.0)
+		var idle_frames := maxi(1, int(enemy_data.sprite_sheet.get_width() / enemy_data.frame_size.x))
+		_add_strip_anim(sf, &"idle_down", enemy_data.sprite_sheet, enemy_data.frame_size, idle_frames, 6.0)
 		var walk_tex := enemy_data.boss_walk_sheet if enemy_data.boss_walk_sheet else enemy_data.sprite_sheet
 		var walk_frames := maxi(1, int(walk_tex.get_width() / enemy_data.frame_size.x))
 		_add_strip_anim(sf, &"walk_down", walk_tex, enemy_data.frame_size, walk_frames, 7.0)
-		anim_sprite.position = Vector2(0.0, -20.0)
+		anim_sprite.position = Vector2(0.0, -float(enemy_data.frame_size.y) * 0.4)
 	else:
 		var fs := enemy_data.frame_size
 		var dir_cols := { "down": 0, "up": 1, "left": 2, "right": 3 }

@@ -1185,6 +1185,19 @@ func _build_hud(
 		row.add_child(btn)
 		btn.owner = hud
 
+	var map_btn := Button.new()
+	map_btn.name = "WorldMapBtn"
+	map_btn.unique_name_in_owner = true
+	map_btn.text = ""
+	map_btn.icon = load("res://Sprites/Items/Scroll/ScrollEmpty.png")
+	map_btn.expand_icon = true
+	map_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	map_btn.focus_mode = Control.FOCUS_ALL
+	map_btn.custom_minimum_size = Vector2(56, 56)
+	row.add_child(map_btn)
+	map_btn.owner = hud
+
 	var bubble := PanelContainer.new()
 	bubble.name = "HoverBubble"
 	bubble.unique_name_in_owner = true
@@ -1357,14 +1370,6 @@ func _add_quest_tracker_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	side_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	q_vbox.add_child(side_lbl)
 	side_lbl.owner = hud
-
-	var map_btn := Button.new()
-	map_btn.name = "WorldMapBtn"
-	map_btn.unique_name_in_owner = true
-	map_btn.text = "World Map [M]"
-	map_btn.custom_minimum_size = Vector2(0, 26)
-	q_vbox.add_child(map_btn)
-	map_btn.owner = hud
 
 
 func _add_dialogue_box_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:

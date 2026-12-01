@@ -21,13 +21,16 @@ func _ready() -> void:
 			cam.limit_bottom = MAP_HEIGHT_TILES * TILE_SIZE
 			cam.position_smoothing_enabled = true
 			cam.position_smoothing_speed = 8.0
-		_update_biome(true)
 		var st := get_node_or_null("/root/SceneTransition")
-		if st and bool(st.get("load_save_on_town_enter")):
-			st.set("load_save_on_town_enter", false)
-			var sm := get_node_or_null("/root/SaveManager")
-			if sm and sm.has_method("load_game"):
-				sm.call_deferred("load_game")
+		if st:
+			if bool(st.get("load_save_on_town_enter")):
+				st.set("load_save_on_town_enter", false)
+				var sm := get_node_or_null("/root/SaveManager")
+				if sm and sm.has_method("load_game"):
+					sm.call_deferred("load_game")
+			elif st.has_method("restore_player_if_cached"):
+				st.restore_player_if_cached(player, true)
+		_update_biome(true)
 
 
 func _process(_delta: float) -> void:

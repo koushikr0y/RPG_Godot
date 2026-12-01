@@ -49,3 +49,29 @@ func change_scene_to_file(scene_path: String, fade_duration: float = 0.25) -> vo
 	if is_instance_valid(_fade_rect):
 		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_is_transitioning = false
+
+
+func travel_to_scene(scene_path: String, player: Node, next_town_return_pos: Vector2 = Vector2.ZERO) -> void:
+	if _is_transitioning or scene_path.is_empty():
+		return
+	var save_mgr := get_node_or_null("/root/SaveManager")
+	if player and save_mgr and save_mgr.has_method("export_player_snapshot"):
+		cached_player_state = save_mgr.export_player_snapshot(player)
+	if next_town_return_pos != Vector2.ZERO:
+		return_to_town_pos = next_town_return_pos
+	await change_scene_to_file(scene_path, 0.25)
+
+
+func restore_player_if_cached(player: Node, consume_town_return_pos: bool = false) -> bool:
+	if player == null or cached_player_state.is_empty():
+		return false
+	var save_mgr := get_node_or_null("/root/SaveManager")
+	if save_mgr == null or not save_mgr.has_method("apply_player_snapshot"):
+		return false
+	var snapshot := cached_player_state.duplicate(true)
+	cached_player_state.clear()
+	save_mgr.apply_player_snapshot(player, snapshot, false)
+	if consume_town_return_pos and return_to_town_pos != Vector2.ZERO:
+		player.global_position = return_to_town_pos
+		return_to_town_pos = Vector2.ZERO
+	return true
