@@ -212,7 +212,12 @@ func _sync_panel_stage() -> void:
 	for i in stage_holder.get_child_count():
 		var child := stage_holder.get_child(i) as Control
 		if child:
-			child.visible = (i == current_panel)
+			var active := (i == current_panel)
+			child.visible = active
+			for vp_node in child.find_children("*", "SubViewport", true, false):
+				var vp := vp_node as SubViewport
+				if vp:
+					vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if active else SubViewport.UPDATE_DISABLED
 
 
 func _update_dots() -> void:

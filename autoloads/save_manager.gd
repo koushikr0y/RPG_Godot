@@ -4,6 +4,24 @@ extends Node
 
 const DEFAULT_SAVE_PATH := "user://save.json"
 const ITEM_CATALOG_DIR := "res://resources/items/catalog/"
+const FALLBACK_ITEM_PATHS := [
+	"res://resources/items/catalog/desert_mirage_boots.tres",
+	"res://resources/items/catalog/fire_scroll.tres",
+	"res://resources/items/catalog/guardian_plate.tres",
+	"res://resources/items/catalog/iron_bar.tres",
+	"res://resources/items/catalog/iron_helm.tres",
+	"res://resources/items/catalog/katana_blade.tres",
+	"res://resources/items/catalog/knights_cuirass.tres",
+	"res://resources/items/catalog/life_potion.tres",
+	"res://resources/items/catalog/mana_potion.tres",
+	"res://resources/items/catalog/oakvale_sword.tres",
+	"res://resources/items/catalog/onigiri.tres",
+	"res://resources/items/catalog/ruby_gem.tres",
+	"res://resources/items/catalog/sapphire_ring.tres",
+	"res://resources/items/catalog/scouts_greaves.tres",
+	"res://resources/items/catalog/sunfire_blade.tres",
+	"res://resources/items/catalog/tengu_demonblade.tres",
+]
 const SAVE_VERSION := 1
 
 var _item_cache: Dictionary = {}
@@ -16,7 +34,13 @@ func has_save(path_override: String = "") -> bool:
 
 func clear_save(path_override: String = "") -> void:
 	var path := _resolve_path(path_override)
-	if FileAccess.file_exists(path):
+	if not FileAccess.file_exists(path):
+		return
+	if path.begins_with("user://"):
+		var dir := DirAccess.open("user://")
+		if dir:
+			dir.remove(path.get_file())
+	else:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
@@ -132,10 +156,15 @@ func apply_player_snapshot(player: Node, data: Dictionary, restore_position: boo
 	var pdata: Dictionary = data.get("player", {})
 	if not pdata.is_empty():
 		if restore_position:
-			player.global_position = Vector2(
-				float(pdata.get("pos_x", player.global_position.x)),
-				float(pdata.get("pos_y", player.global_position.y))
-			)
+			var px := float(pdata.get("pos_x", player.global_position.x))
+			var py := float(pdata.get("pos_y", player.global_position.y))
+			if px > 8.0 and py > 8.0:
+				player.global_position = Vector2(px, py)
+				var cam := player.get_node_or_null("Camera2D") as Camera2D
+				if cam:
+					cam.reset_smoothing()
+		player.set("input_locked", false)
+		player.set("is_dead", false)
 		player.set("curr_level", int(pdata.get("curr_level", 1)))
 		player.set("curr_exp", float(pdata.get("curr_exp", 0.0)))
 		player.set("next_level_exp", float(pdata.get("next_level_exp", 100.0)))
@@ -216,13 +245,19 @@ func _find_item_by_id(item_id: StringName) -> ItemData:
 	if item_id == &"":
 		return null
 	if _item_cache.is_empty():
+		for item_path: String in FALLBACK_ITEM_PATHS:
+			if ResourceLoader.exists(item_path):
+				var item := load(item_path) as ItemData
+				if item and item.id != &"":
+					_item_cache[item.id] = item
 		var dir := DirAccess.open(ITEM_CATALOG_DIR)
 		if dir:
 			dir.list_dir_begin()
 			var file_name := dir.get_next()
 			while not file_name.is_empty():
-				if file_name.ends_with(".tres"):
-					var item := load(ITEM_CATALOG_DIR + file_name) as ItemData
+				var clean_name := file_name.trim_suffix(".remap")
+				if clean_name.ends_with(".tres"):
+					var item := load(ITEM_CATALOG_DIR + clean_name) as ItemData
 					if item and item.id != &"":
 						_item_cache[item.id] = item
 				file_name = dir.get_next()

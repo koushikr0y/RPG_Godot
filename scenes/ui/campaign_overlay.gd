@@ -153,6 +153,11 @@ func _on_tertiary_pressed() -> void:
 		return
 	_close()
 	var st := get_node_or_null("/root/SceneTransition")
+	if st:
+		st.set("load_save_on_town_enter", false)
+		st.set("return_to_town_pos", Vector2.ZERO)
+		if st.get("cached_player_state") is Dictionary:
+			(st.get("cached_player_state") as Dictionary).clear()
 	if st and st.has_method("change_scene_to_file"):
 		st.change_scene_to_file("res://scenes/ui/title_screen.tscn")
 	elif get_tree():

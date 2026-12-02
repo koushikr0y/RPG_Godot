@@ -23,13 +23,27 @@ func _ready() -> void:
 			cam.position_smoothing_speed = 8.0
 		var st := get_node_or_null("/root/SceneTransition")
 		if st:
+			if st.has_method("reset_fade"):
+				st.call_deferred("reset_fade")
 			if bool(st.get("load_save_on_town_enter")):
 				st.set("load_save_on_town_enter", false)
-				var sm := get_node_or_null("/root/SaveManager")
-				if sm and sm.has_method("load_game"):
-					sm.call_deferred("load_game")
+				st.set("return_to_town_pos", Vector2.ZERO)
+				if st.get("cached_player_state") is Dictionary:
+					(st.get("cached_player_state") as Dictionary).clear()
+				_load_saved_state_deferred.call_deferred()
 			elif st.has_method("restore_player_if_cached"):
 				st.restore_player_if_cached(player, true)
+		_update_biome(true)
+
+
+func _load_saved_state_deferred() -> void:
+	var sm := get_node_or_null("/root/SaveManager")
+	if sm and sm.has_method("load_game"):
+		sm.load_game()
+	if player:
+		var cam := player.get_node_or_null("Camera2D") as Camera2D
+		if cam:
+			cam.reset_smoothing()
 		_update_biome(true)
 
 

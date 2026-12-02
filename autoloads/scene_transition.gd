@@ -26,7 +26,14 @@ func _ready() -> void:
 	_fade_layer.add_child(_fade_rect)
 
 
-func change_scene_to_file(scene_path: String, fade_duration: float = 0.25) -> void:
+func reset_fade() -> void:
+	_is_transitioning = false
+	if is_instance_valid(_fade_rect):
+		_fade_rect.color.a = 0.0
+		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func change_scene_to_file(scene_path: String, fade_duration: float = 0.18) -> void:
 	if _is_transitioning or get_tree() == null:
 		return
 	if DisplayServer.get_name() == "headless" or fade_duration <= 0.0 or _fade_rect == null:
@@ -39,15 +46,20 @@ func change_scene_to_file(scene_path: String, fade_duration: float = 0.25) -> vo
 	tw_in.tween_property(_fade_rect, "color:a", 1.0, fade_duration)
 	await tw_in.finished
 
+	var change_err := OK
 	if is_inside_tree() and get_tree():
-		get_tree().change_scene_to_file(scene_path)
+		change_err = get_tree().change_scene_to_file(scene_path)
 		await get_tree().process_frame
+	if is_instance_valid(_fade_rect):
+		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if change_err != OK:
+		reset_fade()
+		push_error("SceneTransition failed to load: %s (err %d)" % [scene_path, change_err])
+		return
 
 	var tw_out := create_tween()
 	tw_out.tween_property(_fade_rect, "color:a", 0.0, fade_duration)
 	await tw_out.finished
-	if is_instance_valid(_fade_rect):
-		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_is_transitioning = false
 
 

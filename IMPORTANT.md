@@ -208,7 +208,7 @@ All cross-system UI synchronization flows through `EventBus`:
   - Run: `godot --headless --path . --script res://tools/build_ui.gd`
 - **`tools/capture_itch_screenshots.gd`** (`extends SceneTree`): Renders and saves 8 `1280×720` store showcase screenshots (`screenshots/itch_01_*.png` .. `itch_08_*.png`).
   - Run with display: `DISPLAY=:0 godot --audio-driver Dummy --path . --script res://tools/capture_itch_screenshots.gd`
-- **`export_presets.cfg` & Web Export (`build/web/`, `build/rpg_godot_web_itch.zip`)**: Single-threaded HTML5 preset (`variant/thread_support=false`, `renderer/rendering_method.web="gl_compatibility"`, `html/focus_canvas_on_start=true`) configured for itch.io (`SharedArrayBuffer` disabled) with `tests/*, tools/*, screenshots/*, build/*` excluded from `.pck`.
+- **`export_presets.cfg` & Web Export (`build/web/`, `build/rpg_godot_web_itch.zip`)**: Single-threaded HTML5 preset (`variant/thread_support=false`, `vram_texture_compression/for_desktop=false`, `renderer/rendering_method.web="gl_compatibility"`, `window/stretch/aspect="keep"`, `html/focus_canvas_on_start=true`) configured for itch.io (`SharedArrayBuffer` disabled) with `tests/*, tools/*, screenshots/*, build/*, marketing/*` and 164 unused audio tracks excluded (`~17 MB` `.pck` / `~24 MB` `.zip`).
 
 ---
 

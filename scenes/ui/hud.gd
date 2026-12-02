@@ -56,6 +56,8 @@ func _ready() -> void:
 
 func _apply_safe_area() -> void:
 	var base := 16
+	if OS.has_feature("web") or DisplayServer.get_name() == "headless":
+		return
 	var safe := Rect2(DisplayServer.get_display_safe_area())
 	var win := Rect2(Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size()))
 	if win.size.x <= 0.0 or win.size.y <= 0.0 or safe.size == Vector2.ZERO:
@@ -65,19 +67,19 @@ func _apply_safe_area() -> void:
 		return
 	var vp_size := get_viewport().get_visible_rect().size
 	var to_ui := vp_size / win.size
-	safe_margin.add_theme_constant_override("margin_right", base + maxi(0, int((win.end.x - inner.end.x) * to_ui.x)))
-	safe_margin.add_theme_constant_override("margin_bottom", base + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
+	safe_margin.add_theme_constant_override("margin_right", base + clampi(int((win.end.x - inner.end.x) * to_ui.x), 0, 48))
+	safe_margin.add_theme_constant_override("margin_bottom", base + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
 	if hotbar_margin:
-		hotbar_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
-		hotbar_margin.add_theme_constant_override("margin_bottom", base + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
+		hotbar_margin.add_theme_constant_override("margin_left", base + clampi(int((inner.position.x - win.position.x) * to_ui.x), 0, 48))
+		hotbar_margin.add_theme_constant_override("margin_bottom", base + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
 	if player_status_margin:
-		player_status_margin.add_theme_constant_override("margin_left", base + maxi(0, int((inner.position.x - win.position.x) * to_ui.x)))
-		player_status_margin.add_theme_constant_override("margin_top", base + maxi(0, int((inner.position.y - win.position.y) * to_ui.y)))
+		player_status_margin.add_theme_constant_override("margin_left", base + clampi(int((inner.position.x - win.position.x) * to_ui.x), 0, 48))
+		player_status_margin.add_theme_constant_override("margin_top", base + clampi(int((inner.position.y - win.position.y) * to_ui.y), 0, 48))
 	if quest_tracker_margin:
-		quest_tracker_margin.add_theme_constant_override("margin_right", base + maxi(0, int((win.end.x - inner.end.x) * to_ui.x)))
-		quest_tracker_margin.add_theme_constant_override("margin_top", base + maxi(0, int((inner.position.y - win.position.y) * to_ui.y)))
+		quest_tracker_margin.add_theme_constant_override("margin_right", base + clampi(int((win.end.x - inner.end.x) * to_ui.x), 0, 48))
+		quest_tracker_margin.add_theme_constant_override("margin_top", base + clampi(int((inner.position.y - win.position.y) * to_ui.y), 0, 48))
 	if dialogue_margin:
-		dialogue_margin.add_theme_constant_override("margin_bottom", 96 + maxi(0, int((win.end.y - inner.end.y) * to_ui.y)))
+		dialogue_margin.add_theme_constant_override("margin_bottom", 96 + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
 
 
 func _wire_buttons() -> void:
@@ -169,8 +171,21 @@ func _on_skills_button_pressed() -> void:
 
 
 #Helper Container
-func _toggle_panel(panel: PanelContainer)->void:
-	panel.visible=not panel.visible
+func _toggle_panel(panel: PanelContainer) -> void:
+	if panel == null:
+		return
+	var next_visible := not panel.visible
+	if next_visible:
+		if panel == stats_panel or panel == skills_panel:
+			for other: PanelContainer in [equipment_panel, inventory_panel, stats_panel, skills_panel]:
+				if other and other != panel:
+					other.visible = false
+		else:
+			if stats_panel:
+				stats_panel.visible = false
+			if skills_panel:
+				skills_panel.visible = false
+	panel.visible = next_visible
 	if (panel == equipment_panel or panel == inventory_panel or panel == skills_panel) and not panel.visible:
 		_hide_item_tooltip()
 
