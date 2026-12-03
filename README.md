@@ -18,8 +18,9 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - **Sunscorched Desert Badlands** (northeast oasis, Bazaar, and Bandit Keep)
   - **Shadowfen Swamp & Demon Citadel** (south corruption swamp, Tower Gauntlet, and Demon Cyclops boss arena)
 - **Player Controller & FSM (`scenes/player/`)**:
-  - 4-directional movement (`WASD`) and melee attack (`Space`) managed by `FSM` (`Idle`, `Walk`, `Attack`)
-  - Primary attributes (`STR`, `DEX`, `INT`) and derived stats (`HP`, `MP`, `DMG`, `SPD`, `CRIT`, `CDMG`)
+  - 4-directional movement (`WASD`), melee attack (`Space`), and active Dodge Dash (`Shift`) with `0.22s` i-frames & ghost trail managed by `FSM` (`Idle`, `Walk`, `Attack`, `Dash`)
+  - Primary attributes (`STR`, `DEX`, `INT`), derived stats (`HP`, `MP`, `DMG`, `SPD`, `CRIT`, `CDMG`), and Kill-Streak momentum (`1.1x`–`1.5x` XP & Gold)
+  - Humble Ranger Lv. 1 start (`Oakvale Steel Blade` only; unlock armor, boots, helm, ring, and katana upgrades via exploration, drops, bounties, and shop)
   - Experience & exponential leveling (`+4` stat points per level)
 - **Inventory & Equipment (`scenes/inventory/`, `resources/items/`)**:
   - 25-slot stackable bag with drag-and-drop swapping/merging and hover tooltips
@@ -39,8 +40,9 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
 - **Skills & Spells (`scenes/player/skill_manager.gd`, `resources/skills/skill_data.gd`)**:
   - 9 data-driven skills (`Quick Slash`, `Iron Counter`, `Magic Weapon`, `Fireball`, `Water Canon`, `Rock Spike`, `Renewal`, `Arcane Explosion`, `Battle Mastery`) with projectiles (`scenes/fx/skill_projectile.tscn`) and AoE/heal/buff FX (`scenes/fx/aoe_burst_fx.gd`)
 - **Combat, Enemies & Loot (`scenes/enemies/`, `scenes/fx/`, `scenes/world/loot_pickup.tscn`)**:
-  - Melee hitbox (`EnemyAttackArea`) with crit rolls, knockback, `SlashFX`, and crisp `FloatingText` damage/XP/loot popups
-  - 15 live `Enemy` actors (`DojoSparringSlime`, Darkwood, Desert + `DesertDragon1`, Shadowfen, Citadel + `DemonCyclopBoss` with Phase 2 radial projectile bursts)
+  - Melee hitbox (`EnemyAttackArea`) with crit rolls, knockback, `SlashFX`, `0.32s` crimson enemy attack telegraphs, Kill-Streak multipliers, and `FloatingText` damage/XP/loot popups
+  - 30 live overworld `Enemy` actors across 21 `.tres` presets (incl. `Darkwood Bat`, `Bamboo Stalker`, `Desert Flam`, `Cursed Reptile`, `DesertDragon1`, `DemonCyclopBoss`) with `15–20s` respawns and gear/material drops
+  - 3 tiered Biome Slayer Bounties from `Captain Vance` (`Darkwood Culling`, `Sandswept Hunt`, `Purge of Shadowfen`) alongside 6 open-world `TreasureChest`s
   - Collectible `LootPickup` drops (Gold & `ItemData`), `0.55s` player i-frames, and checkpoint respawn on death
 - **Living Oakvale, Signposts, Weapons & Interactables (`scenes/world/`, `scenes/ui/shop_panel.gd`)**:
   - Dynamic equipped sword visuals (`Oakvale Steel Blade`, `Wind-Forged Katana`, `Sunfire Greatsword`) + tinted melee `SlashFX`
@@ -53,7 +55,7 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Seamless `ScenePortal` (`[E]`) transitions with full player stats, gear, bag, HP/MP, and return-position carryover via `SceneTransition`
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
   - Generator scripts `tools/build_world.gd`, `tools/build_dungeons.gd`, `tools/build_ui.gd`, `tools/build_title_diorama.gd`, and `tools/build_intro_cinematic.gd`
-  - 13 headless integration tests covering Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+  - 14 headless integration tests covering Progression/Combat/Bounties, Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
 
 ---
 
@@ -110,6 +112,7 @@ RPG_Godot/
 | Move Up / Down / Left / Right | `W` / `S` / `A` / `D` |
 | Interact / Advance Dialogue | `E` |
 | Attack | `Space` |
+| Dodge Dash (i-frames) | `Shift` |
 | Cast Hotbar Skills | `1` – `4` (or click slot) |
 | Toggle World Map | `M` |
 | Pause / Save / Load Menu | `Escape` |

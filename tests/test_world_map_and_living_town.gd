@@ -43,14 +43,18 @@ func _initialize() -> void:
 		if w_icon:
 			_assert(w_icon.texture.resource_path.ends_with("Sword/Sprite.png"), "Expected starter Oakvale Sword texture, got %s" % (w_icon.texture.resource_path if w_icon.texture else "null"))
 
-			# Equip Katana Blade from starter bag (slot index containing katana_blade)
+			# Add and equip Katana Blade to verify weapon icon & slash tint update
+			var katana := load("res://resources/items/catalog/katana_blade.tres") as ItemData
+			_assert(katana != null, "katana_blade.tres missing")
+			if katana:
+				inv.add_item(katana, 1)
 			var katana_idx := -1
 			for i in inv.slots.size():
 				var item := inv.slots[i].get("item") as ItemData
 				if item and item.id == &"katana_blade":
 					katana_idx = i
 					break
-			_assert(katana_idx != -1, "katana_blade missing from starter inventory")
+			_assert(katana_idx != -1, "katana_blade failed to add to inventory")
 			if katana_idx != -1:
 				inv.use_or_equip_slot(katana_idx)
 				await process_frame

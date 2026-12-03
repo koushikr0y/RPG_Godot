@@ -67,8 +67,8 @@ func _initialize() -> void:
 		var item_tooltip := hud.get_node_or_null("RootControl/ItemTooltip") as PanelContainer
 		var tname := hud.get_node_or_null("RootControl/ItemTooltip/TooltipVBox/TooltipName") as Label
 
-		_assert(bag_lbl.text == "Bag: 7 / 25", "Initial bag count mismatch: %s" % bag_lbl.text)
-		_assert(gold_lbl.text == "Gold: 150", "Initial gold mismatch: %s" % gold_lbl.text)
+		_assert(bag_lbl.text == "Bag: 2 / 25", "Initial bag count mismatch: %s" % bag_lbl.text)
+		_assert(gold_lbl.text == "Gold: 30", "Initial gold mismatch: %s" % gold_lbl.text)
 		_assert(slot_grid.get_child_count() == 25, "Expected 25 inventory slots")
 
 		# Verify hover tooltip opens on occupied slot 0 and stays hidden on empty slot 24
@@ -90,8 +90,8 @@ func _initialize() -> void:
 		var life_pot := load("res://resources/items/catalog/life_potion.tres") as ItemData
 		inv.add_item(life_pot, 2)
 		await process_frame
-		_assert(int(inv.slots[0]["quantity"]) == 5, "Expected Crimson Life Potion stack of 5, got %d" % int(inv.slots[0]["quantity"]))
-		_assert((slot0.find_child("CountLabel", true, false) as Label).text == "5", "CountLabel did not update to 5")
+		_assert(int(inv.slots[0]["quantity"]) == 4, "Expected Crimson Life Potion stack of 4, got %d" % int(inv.slots[0]["quantity"]))
+		_assert((slot0.find_child("CountLabel", true, false) as Label).text == "4", "CountLabel did not update to 4")
 
 		inv.swap_or_merge_slots(0, 10)
 		await process_frame
@@ -107,38 +107,44 @@ func _initialize() -> void:
 
 		player.health_component.take_damage(6.0)
 		await process_frame
-		_assert(is_equal_approx(hp_bar.value, 19.0), "Expected 19 HP after damage")
+		_assert(is_equal_approx(hp_bar.value, 4.0), "Expected 4 HP after damage")
 
 		_assert(inv.use_or_equip_slot(0), "Using Crimson Life Potion should succeed when hurt")
 		await process_frame
-		_assert(is_equal_approx(hp_bar.value, 24.0) and hp_lbl.text == "HP  24 / 25", "Potion heal did not update HpBar: %s" % hp_lbl.text)
-		_assert(int(inv.slots[0]["quantity"]) == 4, "Potion quantity did not decrement")
+		_assert(is_equal_approx(hp_bar.value, 9.0) and hp_lbl.text == "HP  9 / 10", "Potion heal did not update HpBar: %s" % hp_lbl.text)
+		_assert(int(inv.slots[0]["quantity"]) == 3, "Potion quantity did not decrement")
 
+		var mana_pot := load("res://resources/items/catalog/mana_potion.tres") as ItemData
+		inv.add_item(mana_pot, 1)
+		await process_frame
 		player.use_mana(6.0)
 		await process_frame
-		_assert(is_equal_approx(mp_bar.value, 9.0), "Expected 9 MP after spend")
-		_assert(inv.use_or_equip_slot(1), "Using Azure Mana Vial should succeed when mana spent")
+		_assert(is_equal_approx(mp_bar.value, 4.0), "Expected 4 MP after spend")
+		_assert(inv.use_or_equip_slot(2), "Using Azure Mana Vial should succeed when mana spent")
 		await process_frame
-		_assert(is_equal_approx(mp_bar.value, 14.0) and mp_lbl.text == "MP  14 / 15", "Mana Vial did not update MpBar: %s" % mp_lbl.text)
+		_assert(is_equal_approx(mp_bar.value, 9.0) and mp_lbl.text == "MP  9 / 10", "Mana Vial did not update MpBar: %s" % mp_lbl.text)
 
-		# Verify equipping Katana from bag (slot 3) swaps SwordSlot and boosts Player DMG + SPD live
+		# Verify equipping Katana from bag (slot 2) swaps SwordSlot and boosts Player DMG + SPD live
+		var katana := load("res://resources/items/catalog/katana_blade.tres") as ItemData
+		inv.add_item(katana, 1)
+		await process_frame
 		var dmg_lbl := stats_panel.find_child("DmgValueLabel", true, false) as Label
 		var spd_lbl := stats_panel.find_child("SpdValueLabel", true, false) as Label
 		var sword_slot := eq_panel.find_child("SwordSlot", true, false) as PanelContainer
-		_assert(is_equal_approx(player.damage, 13.0) and dmg_lbl.text == "13", "Expected 13 DMG before swap, got %s" % dmg_lbl.text)
+		_assert(is_equal_approx(player.damage, 11.0) and dmg_lbl.text == "11", "Expected 11 DMG before swap, got %s" % dmg_lbl.text)
 
-		_assert(inv.use_or_equip_slot(3), "Equipping Wind-Forged Katana from slot 3 failed")
+		_assert(inv.use_or_equip_slot(2), "Equipping Wind-Forged Katana from slot 2 failed")
 		await process_frame
-		_assert(is_equal_approx(player.damage, 16.0) and dmg_lbl.text == "16", "Equipping Katana did not update DMG to 16: %s" % dmg_lbl.text)
-		_assert(is_equal_approx(player.move_speed, 80.0) and spd_lbl.text == "80", "Equipping Katana did not update SPD to 80: %s" % spd_lbl.text)
-		_assert(inv.slots[3]["item"].id == &"oakvale_sword", "Replaced Oakvale Steel Blade should return to slot 3")
+		_assert(is_equal_approx(player.damage, 14.0) and dmg_lbl.text == "14", "Equipping Katana did not update DMG to 14: %s" % dmg_lbl.text)
+		_assert(is_equal_approx(player.move_speed, 65.0) and spd_lbl.text == "65", "Equipping Katana did not update SPD to 65: %s" % spd_lbl.text)
+		_assert(inv.slots[2]["item"].id == &"oakvale_sword", "Replaced Oakvale Steel Blade should return to slot 2")
 		_assert(str(sword_slot.get_item_data().get("name", "")) == "Wind-Forged Katana", "SwordSlot UI did not swap to Katana")
 
 		# Verify unequipping Katana moves it into an empty bag slot and reduces DMG by 9
 		_assert(inv.unequip_slot(ItemData.EquipSlot.SWORD), "Unequipping sword failed")
 		await process_frame
-		_assert(bag_lbl.text == "Bag: 8 / 25", "Unequip should increase used slots to 8/25: %s" % bag_lbl.text)
-		_assert(is_equal_approx(player.damage, 7.0) and dmg_lbl.text == "7", "Unequipping Katana should reduce DMG to 7: %s" % dmg_lbl.text)
+		_assert(bag_lbl.text == "Bag: 4 / 25", "Unequip should increase used slots to 4/25: %s" % bag_lbl.text)
+		_assert(is_equal_approx(player.damage, 5.0) and dmg_lbl.text == "5", "Unequipping Katana should reduce DMG to 5: %s" % dmg_lbl.text)
 		_assert(sword_slot.get_item_data().is_empty(), "SwordSlot should be empty after unequip")
 
 	print("Results: %d failed" % failed)

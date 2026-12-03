@@ -1,19 +1,23 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_jdbq8"]
-[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_ayhit"]
-[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="3_28rfh"]
-[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_e1p8b"]
-[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Slime/Slime.png" id="5_m73or"]
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_ayhit"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_28rfh"]
+[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="3_e1p8b"]
+[ext_resource type="Resource" path="res://resources/items/catalog/iron_helm.tres" id="4_m73or"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_6drqh"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Slime/Slime.png" id="6_3h7nl"]
 
 [resource]
-script = ExtResource("4_e1p8b")
+script = ExtResource("5_6drqh")
 display_name = "Forest Slime"
-max_health = 22.0
+max_health = 18.0
+damage = 2.5
 move_speed = 32.0
 aggro_range = 90.0
-exp_reward = 28.0
-gold_max = 14
-loot_items = Array[ExtResource("1_jdbq8")]([ExtResource("2_ayhit"), ExtResource("3_28rfh")])
-loot_chances = Array[float]([0.25, 0.25])
-sprite_sheet = ExtResource("5_m73or")
+exp_reward = 26.0
+gold_min = 10
+gold_max = 16
+loot_items = Array[ExtResource("1_ayhit")]([ExtResource("2_28rfh"), ExtResource("3_e1p8b"), ExtResource("4_m73or")])
+loot_chances = Array[float]([0.3, 0.25, 0.14])
+sprite_sheet = ExtResource("6_3h7nl")
+respawn_delay = 15.0

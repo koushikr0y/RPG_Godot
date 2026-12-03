@@ -43,7 +43,14 @@ func _refresh() -> void:
 			if main_title == "Campaign Complete":
 				main_title = str(q.get("title", "Quest"))
 		else:
-			side_lines.append("• %s" % str(q.get("title", "Side Quest")))
+			var qid_str := str(q.get("id", ""))
+			var prog := int(q.get("progress", 0))
+			var tgt := int(q.get("target", 1))
+			if qid_str.begins_with("bounty_") and tgt > 1:
+				var suffix := " - Turn in!" if prog >= tgt else ""
+				side_lines.append("• %s (%d/%d%s)" % [str(q.get("title", "Side Quest")), prog, tgt, suffix])
+			else:
+				side_lines.append("• %s" % str(q.get("title", "Side Quest")))
 
 	if seals_done > 0 and seals_done < 3 and not qm.is_quest_active(&"main_seals"):
 		main_title = "The Three Seals (%d/3)" % seals_done

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_byhqc"]
+[ext_resource type="Resource" path="res://resources/items/catalog/fire_scroll.tres" id="2_87ev3"]
+[ext_resource type="Resource" path="res://resources/items/catalog/mana_potion.tres" id="3_7yj7e"]
+[ext_resource type="Resource" path="res://resources/items/catalog/sapphire_ring.tres" id="4_05yjf"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_h4n2b"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Flam/SpriteSheet.png" id="6_fl4hx"]
+
+[resource]
+script = ExtResource("5_h4n2b")
+id = &"desert_flam"
+display_name = "Ember Djinn"
+max_health = 50.0
+damage = 8.0
+move_speed = 45.0
+aggro_range = 108.0
+exp_reward = 74.0
+gold_min = 24
+gold_max = 36
+loot_items = Array[ExtResource("1_byhqc")]([ExtResource("2_87ev3"), ExtResource("3_7yj7e"), ExtResource("4_05yjf")])
+loot_chances = Array[float]([0.25, 0.35, 0.16])
+sprite_sheet = ExtResource("6_fl4hx")
+respawn_delay = 18.0

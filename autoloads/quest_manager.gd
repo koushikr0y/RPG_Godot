@@ -75,6 +75,52 @@ const QUEST_DEFS := {
 		"target": 1,
 		"reward": "+10 Max HP/MP & 100 XP",
 	},
+	&"bounty_darkwood": {
+		"title": "Darkwood Culling",
+		"description": "Clear 5 monsters prowling the Darkwood Abandoned Ruins for Captain Vance.",
+		"objective": "Slay 5 Darkwood monsters for Captain Vance",
+		"is_main": false,
+		"target": 5,
+		"reward": "90 Gold, 90 XP & Sapphire Ring",
+	},
+	&"bounty_desert": {
+		"title": "Sandswept Hunt",
+		"description": "Thin the monster packs across the Sunscorched Desert for Captain Vance.",
+		"objective": "Slay 5 Sunscorched Desert monsters",
+		"is_main": false,
+		"target": 5,
+		"reward": "140 Gold, 150 XP & Katana Blade",
+	},
+	&"bounty_shadowfen": {
+		"title": "Purge of Shadowfen",
+		"description": "Slay 5 cursed fiends across Shadowfen Swamp and the outer Citadel.",
+		"objective": "Slay 5 Shadowfen monsters",
+		"is_main": false,
+		"target": 5,
+		"reward": "220 Gold, 240 XP & 2x Life Potion",
+	},
+}
+
+const BOUNTY_ORDER: Array[StringName] = [&"bounty_darkwood", &"bounty_desert", &"bounty_shadowfen"]
+
+const ENEMY_ZONE_BOUNTY := {
+	&"slime": &"bounty_darkwood",
+	&"slime2": &"bounty_darkwood",
+	&"cyclope_ruins": &"bounty_darkwood",
+	&"mushroom": &"bounty_darkwood",
+	&"darkwood_bat": &"bounty_darkwood",
+	&"darkwood_bamboo": &"bounty_darkwood",
+	&"snake": &"bounty_desert",
+	&"lizard": &"bounty_desert",
+	&"cyclope_desert": &"bounty_desert",
+	&"desert_flam": &"bounty_desert",
+	&"desert_dragon": &"bounty_desert",
+	&"skull": &"bounty_shadowfen",
+	&"spider_red": &"bounty_shadowfen",
+	&"spirit": &"bounty_shadowfen",
+	&"shadowfen_reptile": &"bounty_shadowfen",
+	&"skull_blue": &"bounty_shadowfen",
+	&"dragon_citadel": &"bounty_shadowfen",
 }
 
 var quest_states: Dictionary = {}
@@ -220,6 +266,14 @@ func is_chest_opened(chest_id: String) -> bool:
 
 func record_enemy_kill(enemy_id: StringName, is_boss: bool = false) -> void:
 	enemies_defeated += 1
+	var bounty_id: StringName = ENEMY_ZONE_BOUNTY.get(enemy_id, &"")
+	if bounty_id != &"" and is_quest_active(bounty_id):
+		var st: Dictionary = quest_states[bounty_id]
+		var target := int(st.get("target", 5))
+		var prev := int(st.get("progress", 0))
+		if prev < target:
+			st["progress"] = mini(target, prev + 1)
+			_emit_quest_updated(bounty_id)
 	if is_boss:
 		defeated_bosses[String(enemy_id)] = true
 		if enemy_id == &"demon_cyclop_boss":
@@ -234,6 +288,24 @@ func record_enemy_kill(enemy_id: StringName, is_boss: bool = false) -> void:
 
 func is_boss_defeated(boss_id: String) -> bool:
 	return bool(defeated_bosses.get(boss_id, false))
+
+
+func is_bounty_ready(quest_id: StringName) -> bool:
+	if not is_quest_active(quest_id):
+		return false
+	var st: Dictionary = quest_states.get(quest_id, {})
+	return int(st.get("progress", 0)) >= int(st.get("target", 1))
+
+
+func get_next_available_bounty() -> StringName:
+	for qid in BOUNTY_ORDER:
+		var st: Dictionary = quest_states.get(qid, {})
+		var status := str(st.get("status", ""))
+		if status == "locked":
+			return qid
+		if status == "active":
+			return &""
+	return &""
 
 
 func get_completed_quest_count() -> int:

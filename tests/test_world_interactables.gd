@@ -95,7 +95,7 @@ func _initialize() -> void:
 		var buy_list := shop_panel.find_child("ShopBuyList", true, false) as VBoxContainer
 		var sell_list := shop_panel.find_child("ShopSellList", true, false) as VBoxContainer
 		var initial_buy_count := buy_list.get_child_count()
-		_assert(initial_buy_count == 4, "Expected 4 Tier-1 buy items, got %d" % initial_buy_count)
+		_assert(initial_buy_count == 8, "Expected 8 Tier-1 buy items, got %d" % initial_buy_count)
 
 		var g_before_buy := inv.gold
 		var first_buy_btn := buy_list.get_child(0).get_child(2) as Button
@@ -105,7 +105,7 @@ func _initialize() -> void:
 
 		qm.complete_quest(&"merchant_supply")
 		await process_frame
-		_assert(buy_list.get_child_count() == 6, "Tier-2 shop items did not unlock after merchant_supply")
+		_assert(buy_list.get_child_count() == 11, "Tier-2 shop items did not unlock after merchant_supply")
 
 		var g_before_sell := inv.gold
 		var first_sell_btn := sell_list.get_child(0).get_child(2) as Button

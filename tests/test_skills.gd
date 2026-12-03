@@ -100,7 +100,7 @@ func _initialize() -> void:
 		_assert(float(player.get("crit_chance")) >= crit_lv1 + 15.0, "Battle Mastery +15% Crit passive not applied")
 
 		# Renewal heals hurt player
-		player.health_component.take_damage(10.0)
+		player.health_component.take_damage(6.0)
 		var hurt_hp: float = float(player.health_component.curr_health)
 		_assert(sm.cast_hotbar_slot(3), "Renewal cast failed")
 		await process_frame

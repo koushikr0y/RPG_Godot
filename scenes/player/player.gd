@@ -3,6 +3,8 @@ class_name Player
 
 const FLOATING_TEXT_SCENE := preload("res://scenes/fx/floating_text.tscn")
 const UNARMED_WEAPON_TEX := preload("res://Sprites/Items/Weapons/Stick/Sprite.png")
+const DASH_COOLDOWN := 0.65
+const KILL_STREAK_WINDOW := 7.0
 
 const DIR_VECTORS := {
 	"down": Vector2.DOWN,
@@ -57,8 +59,11 @@ var is_dead: bool = false
 
 var _hit_targets: Array[Node] = []
 var _invuln_timer: float = 0.0
+var _dash_cooldown_timer: float = 0.0
 var _knockback_vel: Vector2 = Vector2.ZERO
 var _death_seq: int = 0
+var kill_streak: int = 0
+var _kill_streak_timer: float = 0.0
 
 var _base_captured := false
 var _base_strength: int
@@ -94,6 +99,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _invuln_timer > 0.0:
 		_invuln_timer = maxf(0.0, _invuln_timer - delta)
+	if _dash_cooldown_timer > 0.0:
+		_dash_cooldown_timer = maxf(0.0, _dash_cooldown_timer - delta)
+	if _kill_streak_timer > 0.0:
+		_kill_streak_timer = maxf(0.0, _kill_streak_timer - delta)
+		if _kill_streak_timer == 0.0 and kill_streak > 0:
+			kill_streak = 0
+			var bus := get_node_or_null("/root/EventBus")
+			if bus and bus.has_signal("on_kill_streak_changed"):
+				bus.on_kill_streak_changed.emit(0, 1.0)
 	if is_dead:
 		return
 	if fsm.curr_state:
@@ -263,6 +277,40 @@ func _on_health_changed(curr_hp: float) -> void:
 func reset_mana()->void:
 	curr_mana=max_mana
 	EventBus.on_player_mana_updated.emit(max_mana,max_mana)
+
+
+func grant_invulnerability(duration: float) -> void:
+	_invuln_timer = maxf(_invuln_timer, duration)
+
+
+func can_dash() -> bool:
+	return not is_dead and not input_locked and _dash_cooldown_timer <= 0.0 and fsm != null and fsm.has_node("Dash")
+
+
+func try_dash() -> bool:
+	if not can_dash():
+		return false
+	_dash_cooldown_timer = DASH_COOLDOWN
+	fsm.transition_to("Dash")
+	return true
+
+
+func register_kill() -> float:
+	kill_streak += 1
+	_kill_streak_timer = KILL_STREAK_WINDOW
+	var mult := get_kill_streak_multiplier()
+	var bus := get_node_or_null("/root/EventBus")
+	if bus and bus.has_signal("on_kill_streak_changed"):
+		bus.on_kill_streak_changed.emit(kill_streak, mult)
+	if kill_streak >= 2:
+		spawn_floating_text("%d HIT STREAK! (+%d%%)" % [kill_streak, roundi((mult - 1.0) * 100.0)], Color(1.0, 0.85, 0.3, 1.0), true)
+	return mult
+
+
+func get_kill_streak_multiplier() -> float:
+	if kill_streak < 2:
+		return 1.0
+	return minf(1.5, 1.0 + float(kill_streak - 1) * 0.1)
 	
 func use_mana(value: float)->void:
 	curr_mana-=value

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://3p8iooj1mo5j" path="res://Sprites/Items/Weapons/Lance/Sprite.png" id="11_je7p5"]
 [ext_resource type="Script" path="res://scenes/inventory/inventory_component.gd" id="12_invcomp"]
 [ext_resource type="Script" path="res://scenes/player/skill_manager.gd" id="13_skillmgr"]
+[ext_resource type="Script" path="res://scenes/player/states/player_dash_state.gd" id="14_dash"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ioxgp"]
 atlas = ExtResource("3_h17s1")
@@ -329,3 +330,6 @@ script = ExtResource("7_0owmy")
 
 [node name="Attack" type="Node" parent="FSM" unique_id=1780600707]
 script = ExtResource("8_qek5x")
+
+[node name="Dash" type="Node" parent="FSM"]
+script = ExtResource("14_dash")

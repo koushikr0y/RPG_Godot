@@ -73,6 +73,13 @@ func _refresh_emote() -> void:
 		&"priestess_lyra":
 			if not qm.is_quest_completed(&"shrine_blessing"):
 				tex = EMOTE_QUEST
+		&"captain_vance":
+			for bq: StringName in [&"bounty_darkwood", &"bounty_desert", &"bounty_shadowfen"]:
+				if qm.has_method("is_bounty_ready") and qm.is_bounty_ready(bq):
+					tex = EMOTE_TURNIN
+					break
+			if tex == null and qm.has_method("get_next_available_bounty") and qm.get_next_available_bounty() != &"":
+				tex = EMOTE_QUEST
 	emote_sprite.texture = tex
 	emote_sprite.visible = tex != null
 
@@ -89,7 +96,7 @@ func interact(player: Node) -> void:
 		&"priestess_lyra":
 			_talk_priestess(player)
 		&"captain_vance":
-			_talk_captain()
+			_talk_captain(player)
 		_:
 			_emit_dialogue([ "Safe travels, adventurer." ], [])
 
@@ -290,11 +297,99 @@ func _on_accept_shrine_blessing(player: Node) -> void:
 	_autosave()
 
 
-func _talk_captain() -> void:
-	_emit_dialogue([
-		"Hold fast, ranger! Beyond this East Gate lie the Darkwood Abandoned Ruins.",
-		"Slimes, Cyclopes, and worse lurk among the mossy stones. Keep potions ready in your bag!"
-	], [])
+func _talk_captain(player: Node) -> void:
+	var qm := get_node_or_null("/root/QuestManager")
+	if qm == null:
+		_emit_dialogue([
+			"Hold fast, ranger! Beyond this East Gate lie the Darkwood Abandoned Ruins.",
+			"Keep potions ready in your bag!"
+		], [])
+		return
+
+	var choices: Array = []
+	var bounty_rewards := {
+		&"bounty_darkwood": {"gold": 90, "exp": 90.0, "item": "res://resources/items/catalog/sapphire_ring.tres", "qty": 1, "label": "Claim Darkwood Bounty (+90g, Sapphire Ring)"},
+		&"bounty_desert": {"gold": 140, "exp": 150.0, "item": "res://resources/items/catalog/katana_blade.tres", "qty": 1, "label": "Claim Desert Bounty (+140g, Katana Blade)"},
+		&"bounty_shadowfen": {"gold": 220, "exp": 240.0, "item": "res://resources/items/catalog/life_potion.tres", "qty": 2, "label": "Claim Shadowfen Bounty (+220g, 2x Life Potion)"},
+	}
+	for bq: StringName in [&"bounty_darkwood", &"bounty_desert", &"bounty_shadowfen"]:
+		if qm.has_method("is_bounty_ready") and qm.is_bounty_ready(bq):
+			var cfg: Dictionary = bounty_rewards[bq]
+			choices.append({
+				"label": str(cfg["label"]),
+				"callback": _on_claim_bounty.bind(player, bq, cfg),
+			})
+
+	var next_bounty: StringName = qm.get_next_available_bounty() if qm.has_method("get_next_available_bounty") else &""
+	if next_bounty != &"":
+		var b_def: Dictionary = qm.QUEST_DEFS.get(next_bounty, {})
+		choices.append({
+			"label": "Accept Bounty: %s" % str(b_def.get("title", "Hunt")),
+			"callback": _on_accept_bounty.bind(next_bounty),
+		})
+
+	if not choices.is_empty():
+		choices.append({
+			"label": "Dismiss",
+			"callback": Callable(),
+		})
+		_emit_dialogue([
+			"Hold fast, ranger! Since the seals shattered, packs of monsters roam right up to our East Gate.",
+			"Cull 5 beasts in each frontier zone and report back to me for Oakvale Guard bounties!"
+		], choices)
+		return
+
+	if qm.is_quest_completed(&"bounty_shadowfen"):
+		_emit_dialogue([
+			"You've thinned every monster horde from Darkwood to the Citadel!",
+			"Oakvale's gates stand proud thanks to your blade, ranger."
+		], [])
+	else:
+		var active_bounty_line := "Check your Quest Tracker to see your current bounty tally."
+		for bq: StringName in [&"bounty_darkwood", &"bounty_desert", &"bounty_shadowfen"]:
+			if qm.is_quest_active(bq):
+				var st: Dictionary = qm.quest_states.get(bq, {})
+				var b_def: Dictionary = qm.QUEST_DEFS.get(bq, {})
+				active_bounty_line = "Active Bounty — %s: %d / %d slain. Report back once finished!" % [
+					str(b_def.get("title", "Hunt")),
+					int(st.get("progress", 0)),
+					int(st.get("target", 5)),
+				]
+				break
+		_emit_dialogue([
+			"Keep pressing east and south! " + active_bounty_line,
+			"Tap [Shift] to dodge right through heavy swings when a monster flashes crimson!"
+		], [])
+
+
+func _on_accept_bounty(bounty_id: StringName) -> void:
+	var qm := get_node_or_null("/root/QuestManager")
+	if qm:
+		qm.start_quest(bounty_id)
+	_autosave()
+
+
+func _on_claim_bounty(player: Node, bounty_id: StringName, cfg: Dictionary) -> void:
+	var qm := get_node_or_null("/root/QuestManager")
+	var inv := player.get("inventory_component") as InventoryComponent if player else null
+	if inv:
+		inv.gold += int(cfg.get("gold", 0))
+		var item_path := str(cfg.get("item", ""))
+		if not item_path.is_empty():
+			var item_res := load(item_path) as ItemData
+			if item_res:
+				inv.add_item(item_res, int(cfg.get("qty", 1)), false)
+		var bus := get_node_or_null("/root/EventBus")
+		if bus and bus.has_signal("on_inventory_updated"):
+			bus.on_inventory_updated.emit()
+	if player and player.has_method("add_exp"):
+		player.add_exp(float(cfg.get("exp", 0.0)))
+	if qm:
+		qm.complete_quest(bounty_id)
+		var next_bounty: StringName = qm.get_next_available_bounty() if qm.has_method("get_next_available_bounty") else &""
+		if next_bounty != &"":
+			qm.start_quest(next_bounty)
+	_autosave()
 
 
 func _emit_dialogue(lines: Array, choices: Array) -> void:

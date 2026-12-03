@@ -72,7 +72,7 @@ func _initialize() -> void:
 		town_player.set("curr_level", 3)
 		var town_hc := town_player.get("health_component") as Node
 		if town_hc:
-			town_hc.set("curr_health", 22.0)
+			town_hc.set("curr_health", 7.0)
 		transition.set("cached_player_state", save_mgr.call("export_player_snapshot", town_player))
 		transition.set("return_to_town_pos", sand_portal.get("return_pos_in_town"))
 
@@ -104,7 +104,7 @@ func _initialize() -> void:
 			_assert(int(c_player.get("curr_level")) == 3, "Carryover level expected 3, got %d" % int(c_player.get("curr_level")))
 			var c_hc := c_player.get("health_component") as Node
 			var c_hp: float = float(c_hc.get("curr_health")) if c_hc else -1.0
-			_assert(is_equal_approx(c_hp, 22.0), "Carryover HP expected 22.0, got %.1f" % c_hp)
+			_assert(is_equal_approx(c_hp, 7.0), "Carryover HP expected 7.0, got %.1f" % c_hp)
 			_assert(c_player.position.y > 300.0 and c_player.position.y < 365.0, "Cavern player spawned at unexpected Y: %.1f" % c_player.position.y)
 			var cam := c_player.get_node_or_null("Camera2D") as Camera2D
 			_assert(cam != null and cam.limit_right == 36 * 16 and cam.limit_bottom == 26 * 16, "Sandstone Cavern camera limits mismatch")

@@ -6,9 +6,14 @@ const BUY_CATALOG := [
 	{ "path": "res://resources/items/catalog/life_potion.tres", "price": 25, "tier2": false },
 	{ "path": "res://resources/items/catalog/mana_potion.tres", "price": 25, "tier2": false },
 	{ "path": "res://resources/items/catalog/onigiri.tres", "price": 20, "tier2": false },
-	{ "path": "res://resources/items/catalog/katana_blade.tres", "price": 150, "tier2": false },
-	{ "path": "res://resources/items/catalog/sunfire_blade.tres", "price": 230, "tier2": true },
-	{ "path": "res://resources/items/catalog/guardian_plate.tres", "price": 210, "tier2": true },
+	{ "path": "res://resources/items/catalog/scouts_greaves.tres", "price": 65, "tier2": false },
+	{ "path": "res://resources/items/catalog/iron_helm.tres", "price": 75, "tier2": false },
+	{ "path": "res://resources/items/catalog/knights_cuirass.tres", "price": 110, "tier2": false },
+	{ "path": "res://resources/items/catalog/sapphire_ring.tres", "price": 125, "tier2": false },
+	{ "path": "res://resources/items/catalog/katana_blade.tres", "price": 160, "tier2": false },
+	{ "path": "res://resources/items/catalog/fire_scroll.tres", "price": 60, "tier2": true },
+	{ "path": "res://resources/items/catalog/sunfire_blade.tres", "price": 240, "tier2": true },
+	{ "path": "res://resources/items/catalog/guardian_plate.tres", "price": 220, "tier2": true },
 ]
 
 const SELL_VALUES := {
@@ -26,6 +31,8 @@ const SELL_VALUES := {
 	&"knights_cuirass": 50,
 	&"scouts_greaves": 35,
 	&"sapphire_ring": 65,
+	&"desert_mirage_boots": 120,
+	&"tengu_demonblade": 160,
 }
 
 @onready var gold_label: Label = %ShopGoldLabel

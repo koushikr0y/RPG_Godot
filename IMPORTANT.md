@@ -28,6 +28,7 @@
 | `move_left` | `A` |
 | `move_right` | `D` |
 | `attack` | `Space` |
+| `dash` | `Shift` |
 | `interact` | `E` |
 | `skill_1` .. `skill_4` | `1` .. `4` |
 | `pause_menu` | `Escape` |
@@ -54,11 +55,11 @@ town.tscn (town.gd)
 │   │   ├── InventoryComponent (scenes/inventory/inventory_component.gd)
 │   │   ├── SkillManager (scenes/player/skill_manager.gd)
 │   │   ├── Weapon/EnemyAttackArea (Area2D, mask=4, dynamic texture/slash tint from EquipSlot.SWORD)
-│   │   └── FSM (Scripts/fsm.gd) -> Idle / Walk / Attack
+│   │   └── FSM (Scripts/fsm.gd) -> Idle / Walk / Attack / Dash (Shift)
 │   ├── Animated props (TownFlag*, BridgeFlag*) & 6 peaceful TownAnimals (scenes/world/town_animal.tscn)
 │   ├── 5 Oakvale NPCs (ElderRowan, MasterKaito, MerchantMira, PriestessLyra, CaptainVance) & 4 interactive Signposts (scenes/world/signpost.tscn)
-│   ├── 4 TreasureChests, 3 SealShrines (Darkwood, Desert, Shadowfen), and 2 CitadelBarriers
-│   └── 15 Live Enemy/Boss Actors (DojoSparringSlime, Ruins*, Desert*, Swamp*, DemonCyclopBoss; CharacterBody2D on Layer 3)
+│   ├── 6 TreasureChests, 3 SealShrines (Darkwood, Desert, Shadowfen), and 2 CitadelBarriers
+│   └── 30 Live Enemy/Boss Actors (DojoSparringSlime, Ruins*, Desert*, Swamp*, DemonCyclopBoss; CharacterBody2D on Layer 3)
 ├── AmbientParticles (OakvaleLeaves, DarkwoodSpores, DesertSparks, ShadowfenAsh, BakerySmoke, CampfireSmoke)
 ├── Overhead (TileMapLayer, canopy/roofs above actors)
 └── HUD (CanvasLayer -> scenes/ui/hud.tscn, hud.gd)
@@ -89,10 +90,10 @@ All cross-system UI synchronization flows through `EventBus`:
 - `on_quest_updated(quest_id: StringName)` — Emitted by `QuestManager` on quest start, progress, completion, or seal cleansing.
 - `on_dialogue_requested(speaker_name: String, portrait: Texture2D, lines: Array, choices: Array)` / `on_shop_requested(merchant_id: StringName)` — NPC dialogue and shop UI triggers.
 - `on_boss_encounter_started(boss_name: String, curr_hp: float, max_hp: float)` / `on_boss_health_updated(curr_hp: float, max_hp: float)` / `on_boss_defeated(boss_name: String)` — Boss arena HUD events.
-- `on_biome_changed(biome_id: StringName)` / `on_enemy_defeated(enemy_id: StringName, is_boss: bool)` / `on_campaign_completed` — Biome transitions, kill tracking, and campaign victory.
+- `on_biome_changed(biome_id: StringName)` / `on_enemy_defeated(enemy_id: StringName, is_boss: bool)` / `on_kill_streak_changed(streak: int, multiplier: float)` / `on_campaign_completed` — Biome transitions, kill/streak tracking, and campaign victory.
 
 ### Quest & Save Autoloads (`autoloads/quest_manager.gd`, `autoloads/save_manager.gd`, `resources/quests/quest_data.gd`)
-- **`QuestManager`**: Manages the 8 campaign quests (`main_seals`, `seal_darkwood`, `seal_desert`, `seal_shadowfen`, `boss_citadel`, plus side quests `dojo_trial`, `merchant_supply`, `shrine_blessing`), tracks the 3 cleansed Elemental Seals (`is_citadel_unsealed()` returns `true` at 3/3), opened chests, defeated bosses, kill count, playtime, and `respawn_position` checkpoints.
+- **`QuestManager`**: Manages the 11 campaign quests (`main_seals`, `seal_darkwood`, `seal_desert`, `seal_shadowfen`, `boss_citadel`, plus side quests `dojo_trial`, `merchant_supply`, `shrine_blessing`, and Captain Vance's 3 Biome Slayer Bounties `bounty_darkwood`, `bounty_desert`, `bounty_shadowfen`), tracks the 3 cleansed Elemental Seals (`is_citadel_unsealed()` returns `true` at 3/3), opened chests, defeated bosses, kill count, playtime, and `respawn_position` checkpoints.
 - **`SaveManager`**: JSON persistence (`user://save.json`, overridable for tests) saving and restoring player position/level/XP/attributes/HP/MP, 25-slot bag & gold & 5 equipped slots (resolved by `ItemData.id` from `res://resources/items/catalog/`), optional `SkillManager` state, and `QuestManager` state.
 
 ---
@@ -104,11 +105,12 @@ All cross-system UI synchronization flows through `EventBus`:
 - **FSM (`Scripts/fsm.gd`, `Scripts/state.gd`)**:
   - `Idle` (`player_idle_state.gd`): Transitions to `Attack` on `attack` pressed, or `Walk` when movement keys are held.
   - `Walk` (`player_walk_state.gd`): Moves via `Input.get_vector` * `move_speed` + `move_and_slide()`, updates `last_direction` (`up`/`down`/`left`/`right`).
-  - `Attack` (`player_attack_state.gd`): Plays directional attack anim, positions/rotates `$Weapon`, enables `EnemyAttackArea.monitoring = true` until `animation_finished`, then returns to `Idle`.
+  - `Attack` (`player_attack_state.gd`): Plays directional attack anim, positions/rotates `$Weapon`, enables `EnemyAttackArea.monitoring = true` until `animation_finished` (cancellable into `Dash`), then returns to `Idle`.
+  - `Dash` (`player_dash_state.gd`): Triggered by `Shift` (`dash`), bursts forward with fading ghost afterimages, grants `0.22s` invulnerability frames (`0.65s` cooldown), and returns to `Idle`/`Walk`.
 - **Attributes & Derived Stat Formulas (`Player._recalculate_stats`)**:
   - Base defaults: `strength=5`, `dexterity=5`, `intelligence=5`, `max_health=10.0`, `max_mana=10.0`, `move_speed=60.0`, `damage=5.0`, `crit_chance=0.0`, `crit_damage=0.0`.
   - Level-up (`level_up()`): Grants `+4` `curr_points`, restores HP/MP, spawns `FloatingText`, and multiplies `next_level_exp` by `exp_multiplier` (`2.0` on Lv. 1→2, `1.45` thereafter for ~30-min campaign pacing).
-  - Combat & Respawn: `EnemyAttackArea` (`body_entered`/`area_entered` + overlap sweep) computes crit hits (`compute_attack_damage`), spawns `SlashFX`, deals knockback + `FloatingText`, handles `receive_damage()` with `0.55s` i-frames, and `health_component.on_dead` triggers `on_player_died` + `respawn_at_checkpoint()`.
+  - Combat, Kill-Streak & Respawn: `EnemyAttackArea` (`body_entered`/`area_entered` + overlap sweep) computes crit hits (`compute_attack_damage`), spawns `SlashFX`, deals knockback + `FloatingText`, handles `receive_damage()` with `0.55s` i-frames, tracks Kill-Streak momentum (`register_kill()`, `7.0s` decay window, `1.1x`–`1.5x` XP & Gold multiplier displayed in `PlayerStatusPanel`), and `health_component.on_dead` triggers `on_player_died` + `respawn_at_checkpoint()`.
   - Attribute scaling (above captured base):
     - `max_health = base + str_bonus * 2.0 + gear.health`
     - `damage = base + str_bonus * 1.5 + gear.damage + skill_bonus.damage`
@@ -118,8 +120,8 @@ All cross-system UI synchronization flows through `EventBus`:
     - `crit_damage = base + int_bonus * 10.0 + gear.crit_damage`
 
 ### G. Combat FX, Enemies, Demon Cyclops Boss & Loot (`scenes/enemies/`, `scenes/fx/`, `resources/enemies/`)
-- **`EnemyData` (`resources/enemies/enemy_data.gd`) & `tools/build_enemies.gd`**: Generates 15 tiered `.tres` presets in `resources/enemies/catalog/` (`dojo_slime`, Darkwood Tier 1, Desert Tier 2 + `desert_dragon`, Shadowfen/Citadel Tier 3, and `demon_cyclop_boss`).
-- **`Enemy` (`scenes/enemies/enemy.gd`, `scenes/enemies/enemy.tscn`)**: `CharacterBody2D` on Layer 3 (`Enemy`, bit 4) with `Idle`/`Chase`/`Attack`/`Hurt`/`Dead` AI, `HealthComponent`, mini `TextureProgressBar`, gold + item `LootPickup` drops (`scenes/world/loot_pickup.tscn`), XP rewards, `QuestManager.record_enemy_kill()`, Dojo Trial completion on `dojo_slime`, and timer-based respawn for non-bosses. `DemonCyclopBoss` enters Phase 2 below `50% HP` and fires 4-way `EnemyProjectile` bursts (`scenes/fx/enemy_projectile.tscn`).
+- **`EnemyData` (`resources/enemies/enemy_data.gd`) & `tools/build_enemies.gd`**: Generates 21 tiered `.tres` presets in `resources/enemies/catalog/` (`dojo_slime`, Darkwood Tier 1 incl. `darkwood_bat` & `darkwood_bamboo`, Desert Tier 2 incl. `desert_flam` & `desert_dragon`, Shadowfen/Citadel Tier 3 incl. `shadowfen_reptile`, dungeon bosses, and `demon_cyclop_boss`) with progressive equipment drops and `15`–`20s` respawns.
+- **`Enemy` (`scenes/enemies/enemy.gd`, `scenes/enemies/enemy.tscn`)**: `CharacterBody2D` on Layer 3 (`Enemy`, bit 4) with `Idle`/`Chase`/`Attack`/`Hurt`/`Dead` AI, `0.32s` vivid crimson attack telegraphs (`Color(2.0, 0.35, 0.35, 1.0)`), `HealthComponent`, mini `TextureProgressBar`, Kill-Streak scaled gold + item `LootPickup` drops (`scenes/world/loot_pickup.tscn`), XP rewards, `QuestManager.record_enemy_kill()`, Dojo Trial completion on `dojo_slime`, and timer-based respawn for non-bosses. `DemonCyclopBoss` enters Phase 2 below `50% HP` and fires 4-way `EnemyProjectile` bursts (`scenes/fx/enemy_projectile.tscn`).
 - **`FloatingText`, `SlashFX` & `aoe_burst_fx.gd` (`scenes/fx/`)**: Sharp `0.32x`-scaled world-space damage/crit/XP/loot popups and one-shot animated combat/magic FX.
 
 ### H. Live Skill System & Hotbar (`resources/skills/skill_data.gd`, `scenes/player/skill_manager.gd`, `scenes/fx/skill_projectile.tscn`)
@@ -137,9 +139,9 @@ All cross-system UI synchronization flows through `EventBus`:
   - `EquipSlot`: `NONE` (0), `HELMET` (1), `SWORD` (2), `CHEST` (3), `LEGS` (4), `RING` (5).
   - Supports stacking, healing (`heal_hp`, `restore_mp`), stat bonuses (`bonus_health`, `bonus_mana`, `bonus_damage`, `bonus_speed`, `bonus_crit_chance`, `bonus_crit_damage`), rarity colors, and tooltip generation (`to_tooltip_dict`).
 - **`InventoryComponent`**:
-  - **25-slot bag** (`SLOT_COUNT = 25`), `gold: int = 150`, and `equipped: Dictionary` keyed by `ItemData.EquipSlot`.
-  - **Starter Equipped Gear**: `iron_helm`, `oakvale_sword`, `knights_cuirass`, `scouts_greaves`, `sapphire_ring`.
-  - **Starter Bag**: `life_potion` x3, `mana_potion` x3, `onigiri` x2, `katana_blade` x1, `iron_bar` x5, `ruby_gem` x2, `fire_scroll` x1.
+  - **25-slot bag** (`SLOT_COUNT = 25`), `gold: int = 30`, and `equipped: Dictionary` keyed by `ItemData.EquipSlot`.
+  - **Starter Equipped Gear (Humble Ranger Start)**: `oakvale_sword` only (`Helmet`, `Chest`, `Legs`, and `Ring` start empty for meaningful gear progression).
+  - **Starter Bag**: `life_potion` x2, `onigiri` x1.
   - **Operations**: `add_item`, `remove_at`, `swap_or_merge_slots`, `use_or_equip_slot` (right-click or double-click in UI), `unequip_slot`, `get_total_equipment_bonuses`.
 - **14 Catalog `.tres` Files** (`resources/items/catalog/`):
   `fire_scroll.tres`, `guardian_plate.tres`, `iron_bar.tres`, `iron_helm.tres`, `katana_blade.tres`, `knights_cuirass.tres`, `life_potion.tres`, `mana_potion.tres`, `oakvale_sword.tres`, `onigiri.tres`, `ruby_gem.tres`, `sapphire_ring.tres`, `scouts_greaves.tres`, `sunfire_blade.tres`.
@@ -169,7 +171,7 @@ All cross-system UI synchronization flows through `EventBus`:
   - `MasterKaito` (Dojo `(53, 18)`): Offers `dojo_trial`.
   - `MerchantMira` (Shop `(28, 21)`): Shop hook + `merchant_supply` (`3x iron_bar` -> `120 Gold`, `2x Mana Vial`).
   - `PriestessLyra` (SE Shrine Island `(60, 45)`): Restores HP/MP to full & offers `shrine_blessing` (`+10` permanent Max HP/MP + `100 XP`).
-  - `CaptainVance` (East Gate `(65, 24)`): Darkwood Ruins warning.
+  - `CaptainVance` (East Gate `(65, 24)`): Offers 3 tiered Biome Slayer Bounties (`bounty_darkwood`, `bounty_desert`, `bounty_shadowfen`: hunt 5 monsters per zone for Gold, XP, `sapphire_ring`, and `katana_blade`).
 - **`QuestTracker`, `DialogueBox` & `ShopPanel`**: Top-right `QuestTrackerPanel` syncs live to `QuestManager` / `EventBus.on_quest_updated`; bottom-center `DialogueBox` displays `Faceset.png` portraits, typewriter speech, and choice buttons while locking player movement via `Player.set_input_locked()`; centered `ShopPanel` (`scenes/ui/shop_panel.gd`) handles Merchant Mira buy/sell transactions and Tier-2 stock unlocked by `merchant_supply`.
 - **`BossHealthBar` & `CampaignOverlay` (`scenes/ui/boss_health_bar.gd`, `scenes/ui/campaign_overlay.gd`)**:
   - `BossHealthBar`: Top-center Demon Cyclops health tracker wired to `on_boss_encounter_started` / `on_boss_health_updated` / `on_boss_defeated`.
@@ -228,6 +230,7 @@ All tests extend `SceneTree` and run headless against the project:
 - `godot --headless --path . --script res://tests/test_title_and_story.gd` — Verifies `TitleScreen` buttons/settings, `IntroCinematic` 4-panel navigation/auto/replay flow, `SceneTransition` autoload, `toggle_map` binding, and `AudioManager` volume persistence.
 - `godot --headless --path . --script res://tests/test_world_map_and_living_town.gd` — Verifies dynamic `EquipSlot.SWORD` sprite & slash tint swaps, `WorldMapOverlay` (`M` / icon button / `Esc` close), interactive `Signpost`s, `TownAnimal`s, and `AmbientParticles`.
 - `godot --headless --path . --script res://tests/test_cave_dungeons.gd` — Verifies cave `ScenePortal`s in `town.tscn`, `sandstone_cavern.tscn` (`GiantSlime` + `Desert Mirage Boots`), `shadowfen_crypt.tscn` (`CrimsonTengu` + `Tengu Demonblade`), `SceneTransition` snapshot carryover, and cave exit positioning.
+- `godot --headless --path . --script res://tests/test_progression_and_combat.gd` — Verifies Humble Ranger starter state, early progression chests, doubled overworld enemy density + 4 new monster types, Captain Vance Slayer Bounties & QuestTracker sync, `Shift` Dodge Dash i-frames/cooldown, and Kill-Streak XP/Gold scaling + decay.
 
 ---
 

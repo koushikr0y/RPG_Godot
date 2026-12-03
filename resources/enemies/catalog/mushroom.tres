@@ -1,21 +1,23 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_4w2f3"]
-[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_yo2ib"]
-[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="3_fq8aa"]
-[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="4_031pa"]
-[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Mushroom/mushroom.png" id="5_jhmxs"]
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_yo2ib"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_fq8aa"]
+[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="3_031pa"]
+[ext_resource type="Resource" path="res://resources/items/catalog/scouts_greaves.tres" id="4_jhmxs"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_30r5i"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Mushroom/mushroom.png" id="6_nrvq5"]
 
 [resource]
-script = ExtResource("4_031pa")
+script = ExtResource("5_30r5i")
 id = &"mushroom"
 display_name = "Spore Cap"
-max_health = 32.0
-damage = 5.0
+max_health = 30.0
+damage = 4.5
 move_speed = 36.0
-exp_reward = 42.0
-gold_min = 12
-gold_max = 20
-loot_items = Array[ExtResource("1_4w2f3")]([ExtResource("2_yo2ib"), ExtResource("3_fq8aa")])
-loot_chances = Array[float]([0.3, 0.3])
-sprite_sheet = ExtResource("5_jhmxs")
+exp_reward = 40.0
+gold_min = 14
+gold_max = 22
+loot_items = Array[ExtResource("1_yo2ib")]([ExtResource("2_fq8aa"), ExtResource("3_031pa"), ExtResource("4_jhmxs")])
+loot_chances = Array[float]([0.3, 0.3, 0.16])
+sprite_sheet = ExtResource("6_nrvq5")
+respawn_delay = 16.0

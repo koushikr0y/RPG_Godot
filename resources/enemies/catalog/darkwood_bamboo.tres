@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_kge4h"]
+[ext_resource type="Resource" path="res://resources/items/catalog/onigiri.tres" id="2_fi4de"]
+[ext_resource type="Resource" path="res://resources/items/catalog/iron_bar.tres" id="3_3g6uq"]
+[ext_resource type="Resource" path="res://resources/items/catalog/scouts_greaves.tres" id="4_dvab1"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_7h4vs"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Bamboo/SpriteSheet.png" id="6_vf038"]
+
+[resource]
+script = ExtResource("5_7h4vs")
+id = &"darkwood_bamboo"
+display_name = "Moss Stalker"
+max_health = 34.0
+damage = 5.0
+move_speed = 35.0
+aggro_range = 98.0
+exp_reward = 46.0
+gold_min = 16
+gold_max = 24
+loot_items = Array[ExtResource("1_kge4h")]([ExtResource("2_fi4de"), ExtResource("3_3g6uq"), ExtResource("4_dvab1")])
+loot_chances = Array[float]([0.35, 0.45, 0.2])
+sprite_sheet = ExtResource("6_vf038")
+respawn_delay = 18.0

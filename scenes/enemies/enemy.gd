@@ -212,8 +212,8 @@ func _perform_attack() -> void:
 	velocity = Vector2.ZERO
 
 	if anim_sprite:
-		anim_sprite.modulate = Color(1.3, 0.82, 0.65, 1.0)
-	await get_tree().create_timer(0.24).timeout
+		anim_sprite.modulate = Color(2.0, 0.35, 0.35, 1.0)
+	await get_tree().create_timer(0.32).timeout
 	if not is_inside_tree() or state == AIState.DEAD:
 		_attack_winding = false
 		return
@@ -276,12 +276,17 @@ func _on_dead() -> void:
 		shadow.visible = false
 
 	var player := _find_player()
+	var streak_mult: float = player.register_kill() if (player and player.has_method("register_kill")) else 1.0
 	if player and player.has_method("add_exp"):
-		player.add_exp(enemy_data.exp_reward)
+		var xp_gain := roundf(enemy_data.exp_reward * streak_mult)
+		player.add_exp(xp_gain)
 		if player.has_method("spawn_floating_text"):
-			player.spawn_floating_text("+%d XP" % roundi(enemy_data.exp_reward), Color(0.75, 0.88, 1.0, 1.0), false)
+			var xp_text := "+%d XP" % roundi(xp_gain)
+			if streak_mult > 1.0:
+				xp_text += " (x%.1f)" % streak_mult
+			player.spawn_floating_text(xp_text, Color(0.75, 0.88, 1.0, 1.0), false)
 
-	call_deferred("_drop_loot")
+	call_deferred("_drop_loot", streak_mult)
 
 	var qm := get_node_or_null("/root/QuestManager")
 	if qm:
@@ -327,11 +332,12 @@ func _schedule_respawn() -> void:
 		shadow.visible = true
 
 
-func _drop_loot() -> void:
+func _drop_loot(streak_mult: float = 1.0) -> void:
 	var parent := get_parent()
 	if parent == null:
 		return
-	var gold := randi_range(enemy_data.gold_min, enemy_data.gold_max)
+	var base_gold := randi_range(enemy_data.gold_min, enemy_data.gold_max)
+	var gold := roundi(float(base_gold) * streak_mult) if base_gold > 0 else 0
 	if gold > 0:
 		var coin := LOOT_PICKUP_SCENE.instantiate()
 		coin.global_position = global_position + Vector2(randf_range(-8.0, 8.0), randf_range(-4.0, 4.0))

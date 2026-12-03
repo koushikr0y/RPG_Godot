@@ -951,6 +951,7 @@ func _build_oakvale_town(
 
 	_place_oakvale_npcs(ysort, root)
 	_add_enemy_actor(ysort, root, "DojoSparringSlime", "res://resources/enemies/catalog/dojo_slime.tres", Vector2(55 * 16 + 8, 19 * 16 + 8))
+	_add_treasure_chest(ysort, root, "OakvaleOutskirtsChest", "oakvale_outskirts_chest", false, 40, ["res://resources/items/catalog/scouts_greaves.tres", "res://resources/items/catalog/life_potion.tres"], [1, 1], Vector2(58 * 16 + 8, 29 * 16 + 8))
 
 
 func _build_darkwood_enemy_zone(
@@ -986,6 +987,7 @@ func _build_darkwood_enemy_zone(
 	_place_rect(structs, 75, 19, 9, 4, 2, 2, SRC_ABANDONED) # Mossy Frog Statue
 	_place_rect(structs, 79, 19, 2, 3, 1, 3, SRC_ABANDONED) # Broken Pillar
 	_place_rect(structs, 73, 39, 9, 9, 3, 2, SRC_ABANDONED) # Mossy Palisade
+	_add_treasure_chest(ysort, root, "DarkwoodCabinChest", "darkwood_cabin_chest", false, 55, ["res://resources/items/catalog/knights_cuirass.tres", "res://resources/items/catalog/onigiri.tres"], [1, 1], Vector2(72 * 16 + 8, 35 * 16 + 8))
 	_add_treasure_chest(ysort, root, "DarkwoodRuinChest", "darkwood_ruin_chest", false, 60, ["res://resources/items/catalog/life_potion.tres", "res://resources/items/catalog/iron_bar.tres"], [2, 2], Vector2(76 * 16 + 8, 37 * 16 + 8))
 	_add_seal_shrine(ysort, root, "DarkwoodSealShrine", &"darkwood", "Darkwood Seal Shrine", PackedStringArray(["RuinsCyclope1"]), 150.0, 80, "Fireball", Vector2(77 * 16 + 8, 23 * 16 + 8))
 	structs.set_cell(Vector2i(74, 37), SRC_DETAIL, Vector2i(0, 0))  # Campfire
@@ -998,9 +1000,14 @@ func _build_darkwood_enemy_zone(
 	_place_small_tree_src(structs, overhead, SRC_ABANDONED, 82, 20, 4, 9)
 	_place_small_tree_src(structs, overhead, SRC_ABANDONED, 81, 41, 4, 6)
 
-	# Enemy Patrols in Darkwood Ruins (Slimes, Cyclops, Bamboo/Mushrooms)
+	# Enemy Patrols in Darkwood Ruins (Slimes, Bats, Bamboo, Cyclops, Mushrooms)
 	_add_enemy_actor(ysort, root, "RuinsSlime1", "res://Sprites/Actor/Monsters/Slime/Slime.png", Vector2(74 * 16, 22 * 16))
 	_add_enemy_actor(ysort, root, "RuinsSlime2", "res://Sprites/Actor/Monsters/Slime2/Slime2.png", Vector2(78 * 16, 27 * 16))
+	_add_enemy_actor(ysort, root, "RuinsSlime3", "res://Sprites/Actor/Monsters/Slime/Slime.png", Vector2(81 * 16, 36 * 16))
+	_add_enemy_actor(ysort, root, "RuinsBat1", "res://resources/enemies/catalog/darkwood_bat.tres", Vector2(72 * 16, 17 * 16))
+	_add_enemy_actor(ysort, root, "RuinsBat2", "res://resources/enemies/catalog/darkwood_bat.tres", Vector2(80 * 16, 24 * 16))
+	_add_enemy_actor(ysort, root, "RuinsBamboo1", "res://resources/enemies/catalog/darkwood_bamboo.tres", Vector2(71 * 16, 25 * 16))
+	_add_enemy_actor(ysort, root, "RuinsBamboo2", "res://resources/enemies/catalog/darkwood_bamboo.tres", Vector2(76 * 16, 14 * 16))
 	_add_enemy_actor(ysort, root, "RuinsCyclope1", "res://Sprites/Actor/Monsters/Cyclope/SpriteSheet.png", Vector2(77 * 16, 35 * 16))
 	_add_enemy_actor(ysort, root, "RuinsMushroom1", "res://Sprites/Actor/Monsters/Mushroom/mushroom.png", Vector2(74 * 16, 11 * 16))
 
@@ -1059,10 +1066,15 @@ func _build_desert_enemy_zone(
 	]:
 		structs.set_cell(pos, SRC_DESERT, Vector2i(8 + (pos.x % 2), 9))
 
-	# Desert Enemy Patrols (Snakes, Scorpions/Lizards, Desert Dragon)
+	# Desert Enemy Patrols (Snakes, Flams, Lizards, Cyclops, Desert Dragon)
 	_add_enemy_actor(ysort, root, "DesertSnake1", "res://Sprites/Actor/Monsters/Snake/Snake.png", Vector2(93 * 16, 25 * 16))
+	_add_enemy_actor(ysort, root, "DesertSnake2", "res://Sprites/Actor/Monsters/Snake/Snake.png", Vector2(96 * 16, 40 * 16))
+	_add_enemy_actor(ysort, root, "DesertFlam1", "res://resources/enemies/catalog/desert_flam.tres", Vector2(90 * 16, 24 * 16))
+	_add_enemy_actor(ysort, root, "DesertFlam2", "res://resources/enemies/catalog/desert_flam.tres", Vector2(101 * 16, 25 * 16))
 	_add_enemy_actor(ysort, root, "DesertLizard1", "res://Sprites/Actor/Monsters/Lizard/Lizard.png", Vector2(107 * 16, 29 * 16))
+	_add_enemy_actor(ysort, root, "DesertLizard2", "res://Sprites/Actor/Monsters/Lizard/Lizard.png", Vector2(103 * 16, 14 * 16))
 	_add_enemy_actor(ysort, root, "DesertCyclope1", "res://Sprites/Actor/Monsters/Cyclope2/SpriteSheet.png", Vector2(113 * 16, 26 * 16))
+	_add_enemy_actor(ysort, root, "DesertCyclope2", "res://Sprites/Actor/Monsters/Cyclope2/SpriteSheet.png", Vector2(116 * 16, 33 * 16))
 	_add_enemy_actor(ysort, root, "DesertDragon1", "res://Sprites/Actor/Monsters/DragonYellow/SpriteSheet.png", Vector2(113 * 16, 15 * 16))
 
 
@@ -1161,10 +1173,15 @@ func _build_special_enemy_zone(
 
 	# Special Enemy Zone Guardians & Boss!
 	_add_enemy_actor(ysort, root, "SwampSkull1", "res://Sprites/Actor/Monsters/Skull/SpriteSheet.png", Vector2(26 * 16, 58 * 16))
+	_add_enemy_actor(ysort, root, "SwampSkull2", "res://Sprites/Actor/Monsters/Skull/SpriteSheet.png", Vector2(39 * 16, 57 * 16))
+	_add_enemy_actor(ysort, root, "SwampReptile1", "res://resources/enemies/catalog/shadowfen_reptile.tres", Vector2(22 * 16, 67 * 16))
+	_add_enemy_actor(ysort, root, "SwampReptile2", "res://resources/enemies/catalog/shadowfen_reptile.tres", Vector2(51 * 16, 69 * 16))
 	_add_enemy_actor(ysort, root, "SwampSpider1", "res://Sprites/Actor/Monsters/SpiderRed/SpriteSheet.png", Vector2(40 * 16, 69 * 16))
+	_add_enemy_actor(ysort, root, "SwampSpider2", "res://Sprites/Actor/Monsters/SpiderRed/SpriteSheet.png", Vector2(59 * 16, 72 * 16))
 	_add_enemy_actor(ysort, root, "GauntletSpirit1", "res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png", Vector2(64 * 16, 69 * 16))
 	_add_enemy_actor(ysort, root, "CitadelGuardWest", "res://Sprites/Actor/Monsters/SkullBlue/SpriteSheet.png", Vector2(88 * 16, 67 * 16))
 	_add_enemy_actor(ysort, root, "CitadelGuardEast", "res://Sprites/Actor/Monsters/Dragon/SpriteSheet.png", Vector2(106 * 16, 67 * 16))
+	_add_enemy_actor(ysort, root, "CitadelWraith1", "res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png", Vector2(97 * 16, 72 * 16))
 	_add_boss_actor(ysort, root, "DemonCyclopBoss", "res://Sprites/Actor/Boss/DemonCyclop/Idle.png", Vector2i(50, 50), 5, Vector2(97 * 16 + 8, 67 * 16 + 8))
 
 
@@ -1543,6 +1560,10 @@ const ENEMY_PRESET_MAP := {
 	"res://Sprites/Actor/Monsters/Spirit/SpriteSheet.png": "res://resources/enemies/catalog/spirit.tres",
 	"res://Sprites/Actor/Monsters/SkullBlue/SpriteSheet.png": "res://resources/enemies/catalog/skull_blue.tres",
 	"res://Sprites/Actor/Monsters/Dragon/SpriteSheet.png": "res://resources/enemies/catalog/dragon_citadel.tres",
+	"res://Sprites/Actor/Monsters/BlueBat/SpriteSheet.png": "res://resources/enemies/catalog/darkwood_bat.tres",
+	"res://Sprites/Actor/Monsters/Bamboo/SpriteSheet.png": "res://resources/enemies/catalog/darkwood_bamboo.tres",
+	"res://Sprites/Actor/Monsters/Flam/SpriteSheet.png": "res://resources/enemies/catalog/desert_flam.tres",
+	"res://Sprites/Actor/Monsters/Reptile/Reptile.png": "res://resources/enemies/catalog/shadowfen_reptile.tres",
 	"res://Sprites/Actor/Boss/DemonCyclop/Idle.png": "res://resources/enemies/catalog/demon_cyclop_boss.tres",
 }
 

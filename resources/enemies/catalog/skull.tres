@@ -20,4 +20,4 @@ gold_max = 42
 loot_items = Array[ExtResource("1_j257c")]([ExtResource("2_mt51w"), ExtResource("3_yit38")])
 loot_chances = Array[float]([0.4, 0.25])
 sprite_sheet = ExtResource("5_trhnk")
-respawn_delay = 40.0
+respawn_delay = 20.0

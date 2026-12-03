@@ -25,6 +25,8 @@ func exit_state() -> void:
 		player.animated_sprite.animation_finished.disconnect(_on_animation_finished)
 
 func process_state(_delta: float) -> void:
+	if player and Input.is_action_just_pressed("dash") and player.try_dash():
+		return
 	player.check_overlapping_attack_targets()
 
 func position_weapon() -> void:

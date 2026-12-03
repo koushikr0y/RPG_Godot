@@ -6,24 +6,15 @@ class_name InventoryComponent
 const SLOT_COUNT := 25
 
 const STARTER_EQUIP_PATHS := [
-	"res://resources/items/catalog/iron_helm.tres",
 	"res://resources/items/catalog/oakvale_sword.tres",
-	"res://resources/items/catalog/knights_cuirass.tres",
-	"res://resources/items/catalog/scouts_greaves.tres",
-	"res://resources/items/catalog/sapphire_ring.tres",
 ]
 
 const STARTER_BAG_ENTRIES := [
-	["res://resources/items/catalog/life_potion.tres", 3],
-	["res://resources/items/catalog/mana_potion.tres", 3],
-	["res://resources/items/catalog/onigiri.tres", 2],
-	["res://resources/items/catalog/katana_blade.tres", 1],
-	["res://resources/items/catalog/iron_bar.tres", 5],
-	["res://resources/items/catalog/ruby_gem.tres", 2],
-	["res://resources/items/catalog/fire_scroll.tres", 1],
+	["res://resources/items/catalog/life_potion.tres", 2],
+	["res://resources/items/catalog/onigiri.tres", 1],
 ]
 
-@export var gold: int = 150
+@export var gold: int = 30
 
 var slots: Array[Dictionary] = []
 var equipped: Dictionary = {}

@@ -11,6 +11,8 @@ extends PanelContainer
 @onready var exp_value_label: Label = %ExpBarLabel
 
 var _player: CharacterBody2D = null
+var _streak: int = 0
+var _streak_mult: float = 1.0
 
 
 func _ready() -> void:
@@ -21,6 +23,8 @@ func _ready() -> void:
 		bus.on_player_health_updated.connect(_on_health_updated)
 		bus.on_player_mana_updated.connect(_on_mana_updated)
 		bus.on_player_new_level.connect(_on_exp_updated)
+		if bus.has_signal("on_kill_streak_changed"):
+			bus.on_kill_streak_changed.connect(_on_kill_streak_changed)
 
 	call_deferred("_refresh_all")
 
@@ -38,8 +42,7 @@ func _refresh_all() -> void:
 	if p == null:
 		return
 
-	if level_label:
-		level_label.text = "Lv. %d" % int(p.get("curr_level"))
+	_refresh_level_badge(p)
 
 	var hc: Node = p.get("health_component")
 	var max_hp := float(p.get("max_health"))
@@ -65,9 +68,29 @@ func _on_mana_updated(curr_mp: float, max_mp: float) -> void:
 
 func _on_exp_updated(curr_xp: float, next_xp: float) -> void:
 	var p := _get_player()
-	if p and level_label:
-		level_label.text = "Lv. %d" % int(p.get("curr_level"))
+	if p:
+		_refresh_level_badge(p)
 	_apply_bar(exp_bar, exp_value_label, "EXP", curr_xp, next_xp)
+
+
+func _on_kill_streak_changed(streak: int, multiplier: float) -> void:
+	_streak = streak
+	_streak_mult = multiplier
+	var p := _get_player()
+	if p:
+		_refresh_level_badge(p)
+
+
+func _refresh_level_badge(p: CharacterBody2D) -> void:
+	if level_label == null:
+		return
+	var lv_text := "Lv. %d" % int(p.get("curr_level"))
+	if _streak >= 2:
+		level_label.text = "%s  •  x%.1f" % [lv_text, _streak_mult]
+		level_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35, 1.0))
+	else:
+		level_label.text = lv_text
+		level_label.remove_theme_color_override("font_color")
 
 
 func _apply_bar(bar: ProgressBar, lbl: Label, prefix: String, curr_val: float, max_val: float) -> void:

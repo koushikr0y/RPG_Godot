@@ -10,12 +10,13 @@
 script = ExtResource("4_xh6xg")
 id = &"slime2"
 display_name = "Venom Slime"
-max_health = 26.0
+max_health = 25.0
 damage = 4.0
 aggro_range = 92.0
 exp_reward = 34.0
-gold_min = 10
-gold_max = 16
+gold_min = 12
+gold_max = 20
 loot_items = Array[ExtResource("1_ha0im")]([ExtResource("2_wyqtc"), ExtResource("3_heqch")])
-loot_chances = Array[float]([0.25, 0.35])
+loot_chances = Array[float]([0.3, 0.4])
 sprite_sheet = ExtResource("5_vb2fr")
+respawn_delay = 16.0

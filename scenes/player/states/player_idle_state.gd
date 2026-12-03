@@ -7,6 +7,8 @@ func enter_state() -> void:
 func _input(event: InputEvent) -> void:
 	if player == null or player.input_locked:
 		return
+	if event.is_action_pressed("dash") and player.try_dash():
+		return
 	if event.is_action_pressed("attack"):
 		fsm.transition_to("Attack")
 		return

@@ -10,6 +10,8 @@ const MAP_H := 84
 const TILE_PX := 16.0
 
 const STATIC_CHESTS := [
+	["Oakvale Outskirts Chest", "oakvale_outskirts_chest", Vector2(58.5 * 16.0, 29.5 * 16.0)],
+	["Darkwood Cabin Chest", "darkwood_cabin_chest", Vector2(72.5 * 16.0, 35.5 * 16.0)],
 	["Darkwood Ruin Chest", "darkwood_ruin_chest", Vector2(76.5 * 16.0, 37.5 * 16.0)],
 	["Desert Keep Chest", "desert_keep_chest", Vector2(113.5 * 16.0, 13.5 * 16.0)],
 	["Citadel West Chest", "citadel_chest_west", Vector2(96.5 * 16.0, 62.5 * 16.0)],

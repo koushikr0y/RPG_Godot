@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_r7kma"]
+[ext_resource type="Resource" path="res://resources/items/catalog/ruby_gem.tres" id="2_tymhj"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="3_y21n3"]
+[ext_resource type="Resource" path="res://resources/items/catalog/sapphire_ring.tres" id="4_bxndo"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_64paa"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/Reptile/Reptile.png" id="6_hish3"]
+
+[resource]
+script = ExtResource("5_64paa")
+id = &"shadowfen_reptile"
+display_name = "Marsh Stalker"
+max_health = 92.0
+damage = 12.0
+move_speed = 48.0
+aggro_range = 114.0
+exp_reward = 135.0
+gold_min = 36
+gold_max = 54
+loot_items = Array[ExtResource("1_r7kma")]([ExtResource("2_tymhj"), ExtResource("3_y21n3"), ExtResource("4_bxndo")])
+loot_chances = Array[float]([0.35, 0.4, 0.18])
+sprite_sheet = ExtResource("6_hish3")
+respawn_delay = 20.0

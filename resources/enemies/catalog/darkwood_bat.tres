@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_0phrf"]
+[ext_resource type="Resource" path="res://resources/items/catalog/life_potion.tres" id="2_3jaem"]
+[ext_resource type="Resource" path="res://resources/items/catalog/iron_bar.tres" id="3_r2cth"]
+[ext_resource type="Resource" path="res://resources/items/catalog/iron_helm.tres" id="4_mvp0g"]
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="5_8lkhj"]
+[ext_resource type="Texture2D" path="res://Sprites/Actor/Monsters/BlueBat/SpriteSheet.png" id="6_ue0ii"]
+
+[resource]
+script = ExtResource("5_8lkhj")
+id = &"darkwood_bat"
+display_name = "Duskwing Bat"
+move_speed = 46.0
+aggro_range = 98.0
+exp_reward = 28.0
+gold_min = 10
+gold_max = 18
+loot_items = Array[ExtResource("1_0phrf")]([ExtResource("2_3jaem"), ExtResource("3_r2cth"), ExtResource("4_mvp0g")])
+loot_chances = Array[float]([0.25, 0.3, 0.18])
+sprite_sheet = ExtResource("6_ue0ii")
+respawn_delay = 16.0

@@ -18,4 +18,4 @@ gold_min = 10
 loot_items = Array[ExtResource("1_rjqup")]([ExtResource("2_lf7ij")])
 loot_chances = Array[float]([0.5])
 sprite_sheet = ExtResource("4_yl4fq")
-respawn_delay = 20.0
+respawn_delay = 18.0
