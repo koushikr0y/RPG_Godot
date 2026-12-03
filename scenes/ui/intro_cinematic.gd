@@ -82,6 +82,8 @@ func _ready() -> void:
 		back_btn.pressed.connect(_on_back_pressed)
 	if next_btn:
 		next_btn.pressed.connect(advance_story)
+	if stage_holder:
+		stage_holder.gui_input.connect(_on_stage_gui_input)
 
 	_show_panel(0)
 	if next_btn:
@@ -203,6 +205,15 @@ func _complete_typing() -> void:
 	_typing = false
 	if caption_label:
 		caption_label.visible_characters = -1
+
+
+func _on_stage_gui_input(event: InputEvent) -> void:
+	if _finishing:
+		return
+	if event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		advance_story()
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		advance_story()
 	_auto_wait = 2.2
 
 

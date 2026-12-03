@@ -13,7 +13,7 @@ var _dash_dir: Vector2 = Vector2.DOWN
 
 
 func enter_state() -> void:
-	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input_vec := player.get_move_input_vector()
 	if input_vec != Vector2.ZERO:
 		_dash_dir = input_vec.normalized()
 		player.update_direction(_dash_dir)

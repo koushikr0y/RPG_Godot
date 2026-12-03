@@ -53,13 +53,50 @@ func set_slot_entry(item: ItemData, amount: int) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	var mobile_active := _is_mobile_active()
 	if item_data == null or quantity <= 0:
+		if mobile_active and _is_tap_press(event):
+			slot_unhovered.emit(self)
 		return
 	if event is InputEventMouseButton and event.pressed:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_RIGHT or (mb.button_index == MOUSE_BUTTON_LEFT and mb.double_click):
 			slot_activated.emit(slot_index)
 			accept_event()
+			return
+		if mobile_active and mb.button_index == MOUSE_BUTTON_LEFT:
+			_emit_hover_tooltip()
+			accept_event()
+	elif mobile_active and event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		_emit_hover_tooltip()
+		accept_event()
+
+
+func _is_mobile_active() -> bool:
+	var pm := get_node_or_null("/root/PlatformManager")
+	return pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
+
+
+func _is_tap_press(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		return (event as InputEventScreenTouch).pressed
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		return mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT
+	return false
+
+
+func _emit_hover_tooltip() -> void:
+	if hover_frame:
+		hover_frame.visible = true
+	if item_data and quantity > 0:
+		var mobile := _is_mobile_active()
+		var hint := (
+			("Tap Use button or Double-tap" if item_data.category == ItemData.Category.CONSUMABLE else ("Tap Equip button or Double-tap" if item_data.category == ItemData.Category.EQUIPMENT else "Drag to move"))
+			if mobile else
+			("Right-click to Use" if item_data.category == ItemData.Category.CONSUMABLE else ("Right-click to Equip" if item_data.category == ItemData.Category.EQUIPMENT else "Drag to move"))
+		)
+		slot_hovered.emit(self, item_data.to_tooltip_dict(quantity, hint))
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
@@ -88,8 +125,7 @@ func _on_mouse_entered() -> void:
 	if hover_frame:
 		hover_frame.visible = true
 	if item_data and quantity > 0:
-		var hint := "Right-click to Use" if item_data.category == ItemData.Category.CONSUMABLE else ("Right-click to Equip" if item_data.category == ItemData.Category.EQUIPMENT else "Drag to move")
-		slot_hovered.emit(self, item_data.to_tooltip_dict(quantity, hint))
+		_emit_hover_tooltip()
 
 
 func _on_mouse_exited() -> void:

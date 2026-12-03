@@ -21,6 +21,8 @@ const SFX_ACCEPT := "res://Audio/Sounds/Menu/Accept2.wav"
 @onready var bgm_val_label: Label = %BgmValueLabel
 @onready var sfx_slider: HSlider = %SfxSlider
 @onready var sfx_val_label: Label = %SfxValueLabel
+@onready var controls_mode_btn: Button = get_node_or_null("%ControlsModeBtn") as Button
+@onready var footer_hint: Label = get_node_or_null("%FooterHint") as Label
 
 func _ready() -> void:
 	var sm := get_node_or_null("/root/SaveManager")
@@ -39,6 +41,14 @@ func _ready() -> void:
 		quit_btn.pressed.connect(_on_quit_pressed)
 	if close_settings_btn:
 		close_settings_btn.pressed.connect(_on_close_settings_pressed)
+	if quit_btn and OS.has_feature("web"):
+		quit_btn.visible = false
+	if controls_mode_btn:
+		controls_mode_btn.pressed.connect(_on_controls_mode_pressed)
+	var pm := get_node_or_null("/root/PlatformManager")
+	if pm and pm.has_signal("mobile_mode_changed"):
+		pm.mobile_mode_changed.connect(func(_active: bool) -> void: _sync_controls_ui())
+	_sync_controls_ui()
 
 	if settings_panel:
 		settings_panel.visible = false
@@ -199,3 +209,24 @@ func _play_ui_sfx(path: String) -> void:
 	var am := get_node_or_null("/root/AudioManager")
 	if am and am.has_method("play_sfx"):
 		am.play_sfx(path)
+
+
+func _on_controls_mode_pressed() -> void:
+	_play_ui_sfx(SFX_ACCEPT)
+	var pm := get_node_or_null("/root/PlatformManager")
+	if pm and pm.has_method("cycle_controls_mode"):
+		pm.cycle_controls_mode()
+	_sync_controls_ui()
+
+
+func _sync_controls_ui() -> void:
+	var pm := get_node_or_null("/root/PlatformManager")
+	var mobile_active := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
+	if controls_mode_btn and pm and pm.has_method("get_controls_mode_label"):
+		controls_mode_btn.text = pm.get_controls_mode_label()
+	if footer_hint:
+		footer_hint.text = (
+			"Touch Controls Active   •   Tap any menu button to begin"
+			if mobile_active else
+			"WASD: Move   •   Space: Attack   •   Shift: Dash   •   1-4: Skills   •   E: Interact   •   M: Map   •   Esc: Pause"
+		)

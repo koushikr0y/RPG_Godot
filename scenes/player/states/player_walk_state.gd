@@ -8,7 +8,7 @@ func process_state(delta: float) -> void:
 	if player == null or player.input_locked:
 		fsm.transition_to("Idle")
 		return
-	var input_vector = Input.get_vector("move_left","move_right","move_up","move_down")
+	var input_vector = player.get_move_input_vector()
 	if Input.is_action_just_pressed("dash") and player.try_dash():
 		return
 	if Input.is_action_pressed("attack"):

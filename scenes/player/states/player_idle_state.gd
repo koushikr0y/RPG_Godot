@@ -15,3 +15,10 @@ func _input(event: InputEvent) -> void:
 	
 	if player.is_moving():
 		fsm.transition_to("Walk")
+
+
+func process_state(_delta: float) -> void:
+	if player == null or player.input_locked:
+		return
+	if player.is_moving():
+		fsm.transition_to("Walk")

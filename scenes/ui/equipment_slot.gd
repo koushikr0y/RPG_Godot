@@ -62,10 +62,21 @@ func _on_mouse_exited() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	var pm := get_node_or_null("/root/PlatformManager")
+	var mobile_active := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
 	if item_data.is_empty():
+		if mobile_active and ((event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed) or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed)):
+			slot_unhovered.emit(self)
 		return
 	if event is InputEventMouseButton and event.pressed:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_RIGHT or (mb.button_index == MOUSE_BUTTON_LEFT and mb.double_click):
 			slot_activated.emit(self)
 			accept_event()
+			return
+		if mobile_active and mb.button_index == MOUSE_BUTTON_LEFT:
+			slot_hovered.emit(self, item_data)
+			accept_event()
+	elif mobile_active and event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		slot_hovered.emit(self, item_data)
+		accept_event()

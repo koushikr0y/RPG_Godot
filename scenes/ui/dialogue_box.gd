@@ -51,6 +51,19 @@ func _input(event: InputEvent) -> void:
 		advance()
 
 
+func _gui_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	var tap := false
+	if event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		tap = true
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		tap = true
+	if tap:
+		accept_event()
+		advance()
+
+
 func open_dialogue(speaker_name: String, portrait: Texture2D, lines: Array, choices: Array = []) -> void:
 	if lines.is_empty():
 		return
@@ -119,7 +132,12 @@ func _update_hint_and_choices() -> void:
 		_populate_choices()
 	else:
 		if hint_label:
-			hint_label.text = "[E / Space] Continue" if not on_last or _typing else "[E / Space] Close"
+			var pm := get_node_or_null("/root/PlatformManager")
+			var is_mob := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
+			if is_mob:
+				hint_label.text = "Tap to Continue" if not on_last or _typing else "Tap to Close"
+			else:
+				hint_label.text = "[E / Space] Continue" if not on_last or _typing else "[E / Space] Close"
 
 
 func _populate_choices() -> void:

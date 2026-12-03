@@ -187,10 +187,12 @@ func _apply_volumes() -> void:
 
 
 func _save_settings(path_override: String = "") -> void:
+	var target := SETTINGS_PATH if path_override.is_empty() else path_override
 	var cfg := ConfigFile.new()
+	cfg.load(target)
 	cfg.set_value("audio", "bgm_volume_pct", bgm_volume_pct)
 	cfg.set_value("audio", "sfx_volume_pct", sfx_volume_pct)
-	cfg.save(SETTINGS_PATH if path_override.is_empty() else path_override)
+	cfg.save(target)
 
 
 func _load_settings(path_override: String = "") -> void:

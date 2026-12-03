@@ -120,12 +120,20 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		_knockback_vel = _knockback_vel.move_toward(Vector2.ZERO, 600.0 * delta)
 		
+func get_move_input_vector() -> Vector2:
+	var kb := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if kb != Vector2.ZERO:
+		return kb
+	var pm := get_node_or_null("/root/PlatformManager")
+	if pm:
+		var v: Variant = pm.get("virtual_move_vector")
+		if v is Vector2 and (v as Vector2).length_squared() > 0.001:
+			return v as Vector2
+	return Vector2.ZERO
+
+
 func is_moving() -> bool:
-	var move_input = ["move_down","move_left","move_right","move_up"]
-	for input in move_input:
-		if Input.is_action_pressed(input):
-			return true
-	return false
+	return get_move_input_vector() != Vector2.ZERO
 
 func update_direction(input_vector: Vector2) -> void:
 	if input_vector == Vector2.ZERO:

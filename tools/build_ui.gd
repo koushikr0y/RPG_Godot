@@ -1275,12 +1275,23 @@ func _build_hud(
 	tvbox.add_child(tdesc)
 	tdesc.owner = hud
 
+	var t_act_btn := Button.new()
+	t_act_btn.name = "TooltipActionBtn"
+	t_act_btn.unique_name_in_owner = true
+	t_act_btn.visible = false
+	t_act_btn.custom_minimum_size = Vector2(180, 32)
+	t_act_btn.text = "Use / Equip"
+	tvbox.add_child(t_act_btn)
+	t_act_btn.owner = hud
+
 	_add_quest_tracker_to_hud(root_ctrl, hud)
 	_add_dialogue_box_to_hud(root_ctrl, hud)
 	_add_shop_panel_to_hud(root_ctrl, hud)
 	_add_boss_bar_to_hud(root_ctrl, hud)
 	_add_campaign_overlay_to_hud(root_ctrl, hud)
 	_add_world_map_to_hud(root_ctrl, hud)
+	_add_mobile_pause_to_hud(root_ctrl, hud)
+	_add_mobile_controls_to_hud(root_ctrl, hud)
 
 	return hud
 
@@ -1810,3 +1821,203 @@ func _add_world_map_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	status_lbl.theme_type_variation = &"TooltipMeta"
 	m_vbox.add_child(status_lbl)
 	status_lbl.owner = hud
+
+
+func _add_mobile_pause_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var p_margin := MarginContainer.new()
+	p_margin.name = "MobilePauseMargin"
+	p_margin.unique_name_in_owner = true
+	p_margin.visible = false
+	p_margin.z_index = 18
+	p_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	p_margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	p_margin.grow_vertical = Control.GROW_DIRECTION_END
+	p_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p_margin.add_theme_constant_override("margin_left", 8)
+	p_margin.add_theme_constant_override("margin_top", 16)
+	p_margin.add_theme_constant_override("margin_right", 16)
+	p_margin.add_theme_constant_override("margin_bottom", 8)
+	root_ctrl.add_child(p_margin)
+	p_margin.owner = hud
+
+	var p_panel := PanelContainer.new()
+	p_panel.name = "MobilePausePanel"
+	p_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	p_margin.add_child(p_panel)
+	p_panel.owner = hud
+
+	var p_btn := Button.new()
+	p_btn.name = "MobilePauseBtn"
+	p_btn.unique_name_in_owner = true
+	p_btn.text = "||"
+	p_btn.custom_minimum_size = Vector2(44, 44)
+	p_btn.focus_mode = Control.FOCUS_NONE
+	p_panel.add_child(p_btn)
+	p_btn.owner = hud
+
+
+func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
+	var m_root := Control.new()
+	m_root.name = "MobileControlsRoot"
+	m_root.unique_name_in_owner = true
+	m_root.visible = false
+	m_root.z_index = 12
+	m_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	m_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m_root.set_script(load("res://scenes/ui/mobile_controls.gd"))
+	root_ctrl.add_child(m_root)
+	m_root.owner = hud
+
+	# Left-side floating virtual joystick zone (anchors below top-left ActionPanel, clear of center hotbar)
+	var j_zone := Control.new()
+	j_zone.name = "MobileJoystickZone"
+	j_zone.unique_name_in_owner = true
+	j_zone.anchor_left = 0.0
+	j_zone.anchor_top = 0.28
+	j_zone.anchor_right = 0.38
+	j_zone.anchor_bottom = 1.0
+	j_zone.offset_left = 12.0
+	j_zone.offset_top = 0.0
+	j_zone.offset_right = 0.0
+	j_zone.offset_bottom = -12.0
+	j_zone.mouse_filter = Control.MOUSE_FILTER_PASS
+	m_root.add_child(j_zone)
+	j_zone.owner = hud
+
+	var j_base := TextureRect.new()
+	j_base.name = "JoystickBase"
+	j_base.unique_name_in_owner = true
+	j_base.texture = load("res://Sprites/Ui/Receptacle/Receptacle Sphere/BackgroundWood.png")
+	j_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	j_base.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	j_base.size = Vector2(128.0, 128.0)
+	j_base.position = Vector2(20.0, 340.0)
+	j_base.modulate = Color(1.0, 1.0, 1.0, 0.55)
+	j_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	j_zone.add_child(j_base)
+	j_base.owner = hud
+
+	var j_knob := TextureRect.new()
+	j_knob.name = "JoystickKnob"
+	j_knob.unique_name_in_owner = true
+	j_knob.texture = load("res://Sprites/Ui/Input/Gamepad/JoystickLeft.png")
+	j_knob.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	j_knob.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	j_knob.custom_minimum_size = Vector2(54, 54)
+	j_knob.size = Vector2(54, 54)
+	j_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	j_base.add_child(j_knob)
+	j_knob.owner = hud
+
+	# Bottom-right combat cluster: Attack, Dash, Contextual Interact
+	var c_cluster := Control.new()
+	c_cluster.name = "MobileCombatCluster"
+	c_cluster.unique_name_in_owner = true
+	c_cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	c_cluster.offset_left = -228.0
+	c_cluster.offset_top = -188.0
+	c_cluster.offset_right = -20.0
+	c_cluster.offset_bottom = -20.0
+	c_cluster.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m_root.add_child(c_cluster)
+	c_cluster.owner = hud
+
+	var atk_btn := Button.new()
+	atk_btn.name = "MobileAttackBtn"
+	atk_btn.unique_name_in_owner = true
+	atk_btn.position = Vector2(124.0, 82.0)
+	atk_btn.size = Vector2(82.0, 82.0)
+	atk_btn.custom_minimum_size = Vector2(82.0, 82.0)
+	atk_btn.icon = load("res://Sprites/Items/Weapons/Sword/Sprite.png")
+	atk_btn.expand_icon = true
+	atk_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	atk_btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	atk_btn.focus_mode = Control.FOCUS_NONE
+	c_cluster.add_child(atk_btn)
+	atk_btn.owner = hud
+
+	var atk_lbl := Label.new()
+	atk_lbl.text = "ATK"
+	atk_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	atk_lbl.offset_top = -20.0
+	atk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	atk_lbl.theme_type_variation = &"SlotCountLabel"
+	atk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	atk_btn.add_child(atk_lbl)
+	atk_lbl.owner = hud
+
+	var boot_tex := AtlasTexture.new()
+	boot_tex.atlas = load("res://Sprites/armor-sheet.png")
+	boot_tex.region = Rect2(96, 0, 32, 32)
+
+	var dash_btn := Button.new()
+	dash_btn.name = "MobileDashBtn"
+	dash_btn.unique_name_in_owner = true
+	dash_btn.position = Vector2(46.0, 98.0)
+	dash_btn.size = Vector2(64.0, 64.0)
+	dash_btn.custom_minimum_size = Vector2(64.0, 64.0)
+	dash_btn.icon = boot_tex
+	dash_btn.expand_icon = true
+	dash_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dash_btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	dash_btn.focus_mode = Control.FOCUS_NONE
+	c_cluster.add_child(dash_btn)
+	dash_btn.owner = hud
+
+	var dash_lbl := Label.new()
+	dash_lbl.text = "DASH"
+	dash_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	dash_lbl.offset_top = -18.0
+	dash_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dash_lbl.theme_type_variation = &"SlotCountLabel"
+	dash_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dash_btn.add_child(dash_lbl)
+	dash_lbl.owner = hud
+
+	var dash_cd_dim := ColorRect.new()
+	dash_cd_dim.name = "DashCooldownDim"
+	dash_cd_dim.unique_name_in_owner = true
+	dash_cd_dim.visible = false
+	dash_cd_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dash_cd_dim.color = Color(0.05, 0.04, 0.08, 0.58)
+	dash_cd_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dash_btn.add_child(dash_cd_dim)
+	dash_cd_dim.owner = hud
+
+	var dash_cd_lbl := Label.new()
+	dash_cd_lbl.name = "DashCooldownLabel"
+	dash_cd_lbl.unique_name_in_owner = true
+	dash_cd_lbl.visible = false
+	dash_cd_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dash_cd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dash_cd_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	dash_cd_lbl.theme_type_variation = &"TooltipTitle"
+	dash_cd_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dash_btn.add_child(dash_cd_lbl)
+	dash_cd_lbl.owner = hud
+
+	var int_btn := Button.new()
+	int_btn.name = "MobileInteractBtn"
+	int_btn.unique_name_in_owner = true
+	int_btn.position = Vector2(134.0, 6.0)
+	int_btn.size = Vector2(66.0, 66.0)
+	int_btn.custom_minimum_size = Vector2(66.0, 66.0)
+	int_btn.icon = load("res://Sprites/Ui/Skill Icon/Job & Action/Interact.png")
+	int_btn.expand_icon = true
+	int_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	int_btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	int_btn.focus_mode = Control.FOCUS_NONE
+	c_cluster.add_child(int_btn)
+	int_btn.owner = hud
+
+	var int_lbl := Label.new()
+	int_lbl.name = "InteractContextLabel"
+	int_lbl.unique_name_in_owner = true
+	int_lbl.text = "USE"
+	int_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	int_lbl.offset_top = -18.0
+	int_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	int_lbl.theme_type_variation = &"SlotCountLabel"
+	int_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	int_btn.add_child(int_lbl)
+	int_lbl.owner = hud

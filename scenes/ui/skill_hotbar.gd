@@ -25,8 +25,39 @@ func _ready() -> void:
 			bus.on_skills_updated.connect(_populate_hotbar)
 		if bus.has_signal("on_skill_cooldown_started"):
 			bus.on_skill_cooldown_started.connect(_on_cooldown_started)
+	var pm := get_node_or_null("/root/PlatformManager")
+	if pm and pm.has_signal("mobile_mode_changed"):
+		pm.mobile_mode_changed.connect(_on_mobile_mode_changed)
 	_populate_hotbar()
 	call_deferred("_populate_hotbar")
+
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or hotbar_row == null:
+		return
+	if event is InputEventScreenTouch:
+		var te := event as InputEventScreenTouch
+		if te.pressed:
+			for i in mini(4, hotbar_row.get_child_count()):
+				var slot := hotbar_row.get_child(i) as Control
+				if slot and slot.get_global_rect().has_point(te.position):
+					_on_slot_clicked(i + 1)
+					get_viewport().set_input_as_handled()
+					return
+
+
+func _on_mobile_mode_changed(_active: bool) -> void:
+	_sync_keycaps()
+
+
+func _sync_keycaps() -> void:
+	if hotbar_row == null:
+		return
+	var pm := get_node_or_null("/root/PlatformManager")
+	var show_caps := not (pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active()))
+	for child in hotbar_row.get_children():
+		if child.has_method("set_keycap_visible"):
+			child.set_keycap_visible(show_caps)
 
 
 func _get_skill_manager() -> Node:
@@ -72,6 +103,7 @@ func _populate_hotbar() -> void:
 			slot.slot_unhovered.connect(_on_slot_unhovered)
 		if slot.has_signal("slot_clicked") and not slot.slot_clicked.is_connected(_on_slot_clicked):
 			slot.slot_clicked.connect(_on_slot_clicked)
+	_sync_keycaps()
 
 
 func _on_cooldown_started(hotkey: int, duration: float) -> void:

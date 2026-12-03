@@ -12,6 +12,7 @@ const BUTTON_LABELS := {
 
 @onready var root_control: Control = $RootControl
 @onready var safe_margin: MarginContainer = $RootControl/SafeMargin
+@onready var action_panel: PanelContainer = get_node_or_null("RootControl/SafeMargin/ActionPanel") as PanelContainer
 @onready var hotbar_margin: MarginContainer = $RootControl/HotbarMargin
 @onready var player_status_margin: MarginContainer = $RootControl/PlayerStatusMargin
 @onready var quest_tracker_margin: MarginContainer = get_node_or_null("RootControl/QuestTrackerMargin") as MarginContainer
@@ -25,12 +26,21 @@ const BUTTON_LABELS := {
 @onready var tooltip_meta: Label = %TooltipMeta
 @onready var tooltip_stats: Label = %TooltipStats
 @onready var tooltip_desc: Label = %TooltipDesc
+@onready var tooltip_action_btn: Button = get_node_or_null("%TooltipActionBtn") as Button
 @onready var equipment_panel: PanelContainer = %EquipmentPanel
 @onready var inventory_panel: PanelContainer = %InventoryPanel
 @onready var stats_panel: PanelContainer = %StatsPanel
 @onready var skills_panel: PanelContainer = %SkillsPanel
 @onready var world_map_btn: Button = get_node_or_null("%WorldMapBtn") as Button
 @onready var world_map_overlay: PanelContainer = get_node_or_null("%WorldMapOverlay") as PanelContainer
+@onready var mobile_pause_margin: MarginContainer = get_node_or_null("%MobilePauseMargin") as MarginContainer
+@onready var mobile_pause_btn: Button = get_node_or_null("%MobilePauseBtn") as Button
+@onready var mobile_controls_root: Control = get_node_or_null("%MobileControlsRoot") as Control
+@onready var dialogue_box: PanelContainer = get_node_or_null("%DialogueBox") as PanelContainer
+@onready var shop_panel: PanelContainer = get_node_or_null("%ShopPanel") as PanelContainer
+@onready var campaign_overlay: PanelContainer = get_node_or_null("%CampaignOverlay") as PanelContainer
+
+var _is_mobile_ui: bool = false
 
 
 var _active_button: Button = null
@@ -48,13 +58,83 @@ func _ready() -> void:
 	_wire_hotbar_tooltips()
 	if world_map_btn and world_map_overlay and world_map_overlay.has_method("toggle_map"):
 		world_map_btn.pressed.connect(func() -> void: world_map_overlay.toggle_map())
+	if mobile_pause_btn:
+		mobile_pause_btn.pressed.connect(_on_mobile_pause_pressed)
+	for modal: Control in [dialogue_box, shop_panel, world_map_overlay, campaign_overlay, equipment_panel, inventory_panel, stats_panel, skills_panel]:
+		if modal and not modal.visibility_changed.is_connected(_refresh_mobile_overlay_visibility):
+			modal.visibility_changed.connect(_refresh_mobile_overlay_visibility)
 	if hover_bubble:
 		hover_bubble.visible = false
 	if item_tooltip:
 		item_tooltip.visible = false
+	if tooltip_action_btn:
+		tooltip_action_btn.visible = false
+		tooltip_action_btn.pressed.connect(_on_tooltip_action_pressed)
+	var pm := get_node_or_null("/root/PlatformManager")
+	if pm:
+		if pm.has_signal("mobile_mode_changed"):
+			pm.mobile_mode_changed.connect(_on_mobile_mode_changed)
+		_on_mobile_mode_changed(pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active()))
+
+
+func _input(event: InputEvent) -> void:
+	var click_pos := Vector2.ZERO
+	var is_press := false
+	if event is InputEventScreenTouch:
+		var te := event as InputEventScreenTouch
+		if te.pressed:
+			is_press = true
+			click_pos = te.position
+	elif event is InputEventMouseButton and event.device != -1:
+		var mb := event as InputEventMouseButton
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			is_press = true
+			click_pos = mb.position
+
+	if not is_press or (get_viewport() and get_viewport().gui_is_dragging()):
+		return
+
+	if world_map_overlay and world_map_overlay.visible:
+		var in_map := world_map_overlay.get_global_rect().has_point(click_pos)
+		var on_action := action_panel != null and action_panel.get_global_rect().has_point(click_pos)
+		if not in_map and not on_action and world_map_overlay.has_method("close_map"):
+			world_map_overlay.close_map()
+			if get_viewport():
+				get_viewport().set_input_as_handled()
+			return
+
+	if shop_panel and shop_panel.visible:
+		if not shop_panel.get_global_rect().has_point(click_pos) and shop_panel.has_method("close_shop"):
+			shop_panel.close_shop()
+			if get_viewport():
+				get_viewport().set_input_as_handled()
+			return
+
+	var has_open_drawer := false
+	for p: PanelContainer in [equipment_panel, inventory_panel, stats_panel, skills_panel]:
+		if p and p.visible:
+			has_open_drawer = true
+			if p.get_global_rect().has_point(click_pos):
+				return
+
+	if not has_open_drawer:
+		return
+
+	if action_panel and action_panel.get_global_rect().has_point(click_pos):
+		return
+	if item_tooltip and item_tooltip.visible and item_tooltip.get_global_rect().has_point(click_pos):
+		return
+
+	for p: PanelContainer in [equipment_panel, inventory_panel, stats_panel, skills_panel]:
+		if p and p.visible:
+			p.visible = false
+	_hide_item_tooltip()
+	if get_viewport():
+		get_viewport().set_input_as_handled()
 
 
 func _apply_safe_area() -> void:
+	_apply_responsive_layout()
 	var base := 16
 	if OS.has_feature("web") or DisplayServer.get_name() == "headless":
 		return
@@ -67,19 +147,32 @@ func _apply_safe_area() -> void:
 		return
 	var vp_size := get_viewport().get_visible_rect().size
 	var to_ui := vp_size / win.size
-	safe_margin.add_theme_constant_override("margin_right", base + clampi(int((win.end.x - inner.end.x) * to_ui.x), 0, 48))
-	safe_margin.add_theme_constant_override("margin_bottom", base + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
-	if hotbar_margin:
-		hotbar_margin.add_theme_constant_override("margin_left", base + clampi(int((inner.position.x - win.position.x) * to_ui.x), 0, 48))
-		hotbar_margin.add_theme_constant_override("margin_bottom", base + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
+	var pad_left := clampi(int((inner.position.x - win.position.x) * to_ui.x), 0, 48)
+	var pad_top := clampi(int((inner.position.y - win.position.y) * to_ui.y), 0, 48)
+	var pad_right := clampi(int((win.end.x - inner.end.x) * to_ui.x), 0, 48)
+	var pad_bottom := clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48)
+
+	if _is_mobile_ui:
+		safe_margin.add_theme_constant_override("margin_left", base + pad_left)
+		hotbar_margin.add_theme_constant_override("margin_bottom", base + pad_bottom)
+		if mobile_pause_margin:
+			mobile_pause_margin.add_theme_constant_override("margin_top", base + pad_top)
+			mobile_pause_margin.add_theme_constant_override("margin_right", base + pad_right)
+	else:
+		safe_margin.add_theme_constant_override("margin_right", base + pad_right)
+		safe_margin.add_theme_constant_override("margin_bottom", base + pad_bottom)
+		if hotbar_margin:
+			hotbar_margin.add_theme_constant_override("margin_left", base + pad_left)
+			hotbar_margin.add_theme_constant_override("margin_bottom", base + pad_bottom)
 	if player_status_margin:
-		player_status_margin.add_theme_constant_override("margin_left", base + clampi(int((inner.position.x - win.position.x) * to_ui.x), 0, 48))
-		player_status_margin.add_theme_constant_override("margin_top", base + clampi(int((inner.position.y - win.position.y) * to_ui.y), 0, 48))
+		player_status_margin.add_theme_constant_override("margin_left", base + pad_left)
+		player_status_margin.add_theme_constant_override("margin_top", base + pad_top)
 	if quest_tracker_margin:
-		quest_tracker_margin.add_theme_constant_override("margin_right", base + clampi(int((win.end.x - inner.end.x) * to_ui.x), 0, 48))
-		quest_tracker_margin.add_theme_constant_override("margin_top", base + clampi(int((inner.position.y - win.position.y) * to_ui.y), 0, 48))
+		quest_tracker_margin.add_theme_constant_override("margin_right", (80 if _is_mobile_ui else base) + pad_right)
+		quest_tracker_margin.add_theme_constant_override("margin_top", base + pad_top)
 	if dialogue_margin:
-		dialogue_margin.add_theme_constant_override("margin_bottom", 96 + clampi(int((win.end.y - inner.end.y) * to_ui.y), 0, 48))
+		var dlg_base := 22 if _is_mobile_ui else 96
+		dialogue_margin.add_theme_constant_override("margin_bottom", dlg_base + pad_bottom)
 
 
 func _wire_buttons() -> void:
@@ -258,6 +351,14 @@ func _show_item_tooltip(slot: Control, item_data: Dictionary) -> void:
 		tooltip_desc.text = str(item_data.get("description", ""))
 		tooltip_desc.visible = not tooltip_desc.text.is_empty()
 
+	if tooltip_action_btn:
+		var action_lbl := _get_slot_touch_action_label(slot, item_data)
+		var show_action := _is_mobile_ui and not action_lbl.is_empty()
+		tooltip_action_btn.visible = show_action
+		if show_action:
+			tooltip_action_btn.text = action_lbl
+		item_tooltip.mouse_filter = Control.MOUSE_FILTER_STOP if show_action else Control.MOUSE_FILTER_IGNORE
+
 	item_tooltip.visible = true
 	item_tooltip.reset_size()
 	var tsize := item_tooltip.get_combined_minimum_size()
@@ -282,5 +383,122 @@ func _on_item_unhovered(slot: Control) -> void:
 
 func _hide_item_tooltip() -> void:
 	_active_slot = null
+	if tooltip_action_btn:
+		tooltip_action_btn.visible = false
 	if item_tooltip:
+		item_tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		item_tooltip.visible = false
+
+
+func _get_slot_touch_action_label(slot: Control, item_data: Dictionary) -> String:
+	if slot == null:
+		return ""
+	if slot.has_method("get_item_data") and slot.has_signal("slot_activated"):
+		return "Unequip"
+	if slot.get("slot_index") != null and slot.has_signal("slot_activated"):
+		var slot_txt := str(item_data.get("slot", ""))
+		if slot_txt == "Consumable":
+			return "Use"
+		if slot_txt != "Material" and slot_txt != "":
+			return "Equip"
+	return ""
+
+
+func _on_tooltip_action_pressed() -> void:
+	var target_slot := _active_slot
+	_hide_item_tooltip()
+	if target_slot == null or not is_instance_valid(target_slot):
+		return
+	if target_slot.has_method("get_item_data") and target_slot.has_signal("slot_activated"):
+		target_slot.slot_activated.emit(target_slot)
+	elif target_slot.get("slot_index") != null and target_slot.has_signal("slot_activated"):
+		target_slot.slot_activated.emit(int(target_slot.get("slot_index")))
+
+
+func _on_mobile_mode_changed(active: bool) -> void:
+	_is_mobile_ui = active
+	_apply_responsive_layout()
+	_refresh_mobile_overlay_visibility()
+
+
+func _apply_responsive_layout() -> void:
+	if safe_margin:
+		if _is_mobile_ui:
+			safe_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			safe_margin.grow_horizontal = Control.GROW_DIRECTION_END
+			safe_margin.grow_vertical = Control.GROW_DIRECTION_END
+			safe_margin.add_theme_constant_override("margin_left", 16)
+			safe_margin.add_theme_constant_override("margin_top", 124)
+			safe_margin.add_theme_constant_override("margin_right", 8)
+			safe_margin.add_theme_constant_override("margin_bottom", 8)
+		else:
+			safe_margin.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+			safe_margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+			safe_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+			safe_margin.add_theme_constant_override("margin_left", 16)
+			safe_margin.add_theme_constant_override("margin_top", 16)
+			safe_margin.add_theme_constant_override("margin_right", 16)
+			safe_margin.add_theme_constant_override("margin_bottom", 16)
+
+	if button_row:
+		var btn_sz := Vector2(44, 44) if _is_mobile_ui else Vector2(56, 56)
+		button_row.add_theme_constant_override("separation", 6 if _is_mobile_ui else 8)
+		for child in button_row.get_children():
+			if child is Button:
+				(child as Button).custom_minimum_size = btn_sz
+	if safe_margin:
+		safe_margin.reset_size()
+
+	if hotbar_margin:
+		if _is_mobile_ui:
+			hotbar_margin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+			hotbar_margin.grow_horizontal = Control.GROW_DIRECTION_BOTH
+			hotbar_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+			hotbar_margin.add_theme_constant_override("margin_left", 8)
+			hotbar_margin.add_theme_constant_override("margin_right", 8)
+			hotbar_margin.add_theme_constant_override("margin_bottom", 16)
+		else:
+			hotbar_margin.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+			hotbar_margin.grow_horizontal = Control.GROW_DIRECTION_END
+			hotbar_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+			hotbar_margin.add_theme_constant_override("margin_left", 16)
+			hotbar_margin.add_theme_constant_override("margin_right", 16)
+			hotbar_margin.add_theme_constant_override("margin_bottom", 16)
+		hotbar_margin.reset_size()
+
+	if mobile_pause_margin:
+		mobile_pause_margin.visible = _is_mobile_ui
+		mobile_pause_margin.add_theme_constant_override("margin_top", 16)
+		mobile_pause_margin.add_theme_constant_override("margin_right", 16)
+		mobile_pause_margin.reset_size()
+
+	if quest_tracker_margin:
+		quest_tracker_margin.add_theme_constant_override("margin_top", 16)
+		quest_tracker_margin.add_theme_constant_override("margin_right", 80 if _is_mobile_ui else 16)
+		quest_tracker_margin.reset_size()
+
+	if dialogue_margin:
+		dialogue_margin.add_theme_constant_override("margin_bottom", 22 if _is_mobile_ui else 96)
+
+
+func _refresh_mobile_overlay_visibility() -> void:
+	var any_blocking := _has_blocking_overlay_open()
+	if mobile_controls_root:
+		mobile_controls_root.visible = _is_mobile_ui and not any_blocking
+	if hotbar_margin:
+		var dlg_open := dialogue_box != null and dialogue_box.visible
+		hotbar_margin.visible = not (_is_mobile_ui and dlg_open)
+
+
+func _has_blocking_overlay_open() -> bool:
+	for modal: Control in [dialogue_box, shop_panel, world_map_overlay, campaign_overlay, equipment_panel, inventory_panel, stats_panel, skills_panel]:
+		if modal and modal.visible:
+			return true
+	return false
+
+
+func _on_mobile_pause_pressed() -> void:
+	if campaign_overlay == null or _has_blocking_overlay_open():
+		return
+	if campaign_overlay.has_method("open_pause_menu"):
+		campaign_overlay.open_pause_menu()

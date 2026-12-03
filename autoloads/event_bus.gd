@@ -22,4 +22,5 @@ signal on_boss_defeated(boss_name: String)
 signal on_biome_changed(biome_id: StringName)
 signal on_enemy_defeated(enemy_id: StringName, is_boss: bool)
 signal on_kill_streak_changed(streak: int, multiplier: float)
+signal on_interactable_changed(in_range: bool, label: String)
 signal on_campaign_completed

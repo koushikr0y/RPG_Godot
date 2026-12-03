@@ -56,10 +56,34 @@ func _set_prompt_visible(is_visible: bool) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		_player_in_range = body
+		if not is_in_group("in_range_interactables"):
+			add_to_group("in_range_interactables")
 		_set_prompt_visible(true)
+		_emit_interactable_state()
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == _player_in_range:
 		_player_in_range = null
+		if is_in_group("in_range_interactables"):
+			remove_from_group("in_range_interactables")
 		_set_prompt_visible(false)
+		_emit_interactable_state()
+
+
+func _exit_tree() -> void:
+	if is_in_group("in_range_interactables"):
+		remove_from_group("in_range_interactables")
+		_emit_interactable_state()
+
+
+func _emit_interactable_state() -> void:
+	var bus := get_node_or_null("/root/EventBus")
+	if bus == null or not bus.has_signal("on_interactable_changed"):
+		return
+	var active := get_tree().get_nodes_in_group("in_range_interactables") if get_tree() else []
+	if active.is_empty():
+		bus.on_interactable_changed.emit(false, "")
+	else:
+		var top := active[-1]
+		bus.on_interactable_changed.emit(true, str(top.get("prompt_text")))

@@ -61,14 +61,18 @@ func _refresh_header() -> void:
 		var count: int = qm.get_cleansed_seal_count() if qm and qm.has_method("get_cleansed_seal_count") else 0
 		seals_label.text = "Seals: %d / 3" % count
 	if status_label:
-		status_label.text = "Hover any marker to inspect   •   [M] or [Esc] to close"
+		var pm := get_node_or_null("/root/PlatformManager")
+		var is_mob := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
+		status_label.text = "Tap any marker to inspect" if is_mob else "Hover any marker to inspect   •   [M] or [Esc] to close"
 
 
 func _on_landmark_hovered(info_text: String) -> void:
 	if status_label == null:
 		return
 	if info_text.is_empty():
-		status_label.text = "Hover any marker to inspect   •   [M] or [Esc] to close"
+		var pm := get_node_or_null("/root/PlatformManager")
+		var is_mob := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
+		status_label.text = "Tap any marker to inspect" if is_mob else "Hover any marker to inspect   •   [M] or [Esc] to close"
 	else:
 		status_label.text = info_text
 

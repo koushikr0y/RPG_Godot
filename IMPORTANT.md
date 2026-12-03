@@ -19,6 +19,7 @@
   - `SaveManager` -> `res://autoloads/save_manager.gd`
   - `AudioManager` -> `res://autoloads/audio_manager.gd`
   - `SceneTransition` -> `res://autoloads/scene_transition.gd`
+  - `PlatformManager` -> `res://autoloads/platform_manager.gd` (auto-detects Android/iOS APK, Mobile Web, vs Desktop; manages `touch_controls_mode` `auto`/`on`/`off` + virtual analog movement)
 
 ### Input Map (`project.godot`)
 | Action | Key |
@@ -33,6 +34,7 @@
 | `skill_1` .. `skill_4` | `1` .. `4` |
 | `pause_menu` | `Escape` |
 | `toggle_map` | `M` |
+| `toggle_touch_controls` | `F2` / `T` (Editor/PC <-> Mobile toggle) |
 
 ### 2D Physics Layers (`project.godot`)
 | Layer Bit | Name | Purpose |
@@ -73,7 +75,9 @@ town.tscn (town.gd)
     ├── WorldMapOverlay (centered M / toggle_map tactical realm map with live player/NPC/Shrine/Chest/Boss markers)
     ├── SkillHotbarPanel (4-slot bottom-left live hotbar, keys 1-4 + click cast + cooldowns)
     ├── ActionPanel (Equipment, Inventory, Stats, Skills toggle buttons + HoverBubble)
-    └── ItemTooltip (shared floating tooltip for Equipment, Inventory, Skills, Hotbar)
+    ├── MobilePauseMargin (Mobile Pause || button docked top-right beside QuestTracker)
+    ├── MobileControlsRoot (scenes/ui/mobile_controls.gd: Bottom-left multi-touch Joystick + bottom-right Attack/Dash/Interact)
+    └── ItemTooltip (shared floating tooltip for Equipment, Inventory, Skills, Hotbar + Mobile Use/Equip/Unequip button)
 ```
 
 ### EventBus Signals (`autoloads/event_bus.gd`)
@@ -90,7 +94,7 @@ All cross-system UI synchronization flows through `EventBus`:
 - `on_quest_updated(quest_id: StringName)` — Emitted by `QuestManager` on quest start, progress, completion, or seal cleansing.
 - `on_dialogue_requested(speaker_name: String, portrait: Texture2D, lines: Array, choices: Array)` / `on_shop_requested(merchant_id: StringName)` — NPC dialogue and shop UI triggers.
 - `on_boss_encounter_started(boss_name: String, curr_hp: float, max_hp: float)` / `on_boss_health_updated(curr_hp: float, max_hp: float)` / `on_boss_defeated(boss_name: String)` — Boss arena HUD events.
-- `on_biome_changed(biome_id: StringName)` / `on_enemy_defeated(enemy_id: StringName, is_boss: bool)` / `on_kill_streak_changed(streak: int, multiplier: float)` / `on_campaign_completed` — Biome transitions, kill/streak tracking, and campaign victory.
+- `on_biome_changed(biome_id: StringName)` / `on_enemy_defeated(enemy_id: StringName, is_boss: bool)` / `on_kill_streak_changed(streak: int, multiplier: float)` / `on_interactable_changed(in_range: bool, label: String)` / `on_campaign_completed` — Biome transitions, kill/streak tracking, nearby interactable hints, and campaign victory.
 
 ### Quest & Save Autoloads (`autoloads/quest_manager.gd`, `autoloads/save_manager.gd`, `resources/quests/quest_data.gd`)
 - **`QuestManager`**: Manages the 11 campaign quests (`main_seals`, `seal_darkwood`, `seal_desert`, `seal_shadowfen`, `boss_citadel`, plus side quests `dojo_trial`, `merchant_supply`, `shrine_blessing`, and Captain Vance's 3 Biome Slayer Bounties `bounty_darkwood`, `bounty_desert`, `bounty_shadowfen`), tracks the 3 cleansed Elemental Seals (`is_citadel_unsealed()` returns `true` at 3/3), opened chests, defeated bosses, kill count, playtime, and `respawn_position` checkpoints.
@@ -210,7 +214,9 @@ All cross-system UI synchronization flows through `EventBus`:
   - Run: `godot --headless --path . --script res://tools/build_ui.gd`
 - **`tools/capture_itch_screenshots.gd`** (`extends SceneTree`): Renders and saves 8 `1280×720` store showcase screenshots (`screenshots/itch_01_*.png` .. `itch_08_*.png`).
   - Run with display: `DISPLAY=:0 godot --audio-driver Dummy --path . --script res://tools/capture_itch_screenshots.gd`
-- **`export_presets.cfg` & Web Export (`build/web/`, `build/rpg_godot_web_itch.zip`)**: Single-threaded HTML5 preset (`variant/thread_support=false`, `vram_texture_compression/for_desktop=false`, `renderer/rendering_method.web="gl_compatibility"`, `window/stretch/aspect="keep"`, `html/focus_canvas_on_start=true`) configured for itch.io (`SharedArrayBuffer` disabled) with `tests/*, tools/*, screenshots/*, build/*, marketing/*` and 164 unused audio tracks excluded (`~17 MB` `.pck` / `~24 MB` `.zip`).
+- **`export_presets.cfg`, Web Export & Android Preset (`[preset.0]` / `[preset.1]`)**:
+  - **Web (`[preset.0]`)**: Single-threaded HTML5 preset (`variant/thread_support=false`, `renderer/rendering_method.web="gl_compatibility"`, `html/focus_canvas_on_start=true`) excluding `tests/*, tools/*, screenshots/*, build/*, marketing/*` and 164 unused audio tracks.
+  - **Android (`[preset.1]`)**: Landscape immersive preset (`com.oakvale.threeseals`, `export_path="build/oakvale_rpg.apk"`) paired with `PlatformManager` runtime detection (`Android` / `iOS` / `Mobile Web` auto-enables multi-touch controls and responsive HUD layout).
 
 ---
 
@@ -231,6 +237,7 @@ All tests extend `SceneTree` and run headless against the project:
 - `godot --headless --path . --script res://tests/test_world_map_and_living_town.gd` — Verifies dynamic `EquipSlot.SWORD` sprite & slash tint swaps, `WorldMapOverlay` (`M` / icon button / `Esc` close), interactive `Signpost`s, `TownAnimal`s, and `AmbientParticles`.
 - `godot --headless --path . --script res://tests/test_cave_dungeons.gd` — Verifies cave `ScenePortal`s in `town.tscn`, `sandstone_cavern.tscn` (`GiantSlime` + `Desert Mirage Boots`), `shadowfen_crypt.tscn` (`CrimsonTengu` + `Tengu Demonblade`), `SceneTransition` snapshot carryover, and cave exit positioning.
 - `godot --headless --path . --script res://tests/test_progression_and_combat.gd` — Verifies Humble Ranger starter state, early progression chests, doubled overworld enemy density + 4 new monster types, Captain Vance Slayer Bounties & QuestTracker sync, `Shift` Dodge Dash i-frames/cooldown, and Kill-Streak XP/Gold scaling + decay.
+- `godot --headless --path . --script res://tests/test_mobile_controls_and_ui.gd` — Verifies `PlatformManager` auto-detection (Android/iOS, Mobile Web, Desktop Web, `auto`/`on`/`off` overrides), multi-touch virtual joystick + simultaneous Dash/Attack/Interact, zero-overlap responsive mobile HUD across resolutions, and touch ergonomics across Inventory/Equipment, DialogueBox, IntroCinematic, and WorldMap.
 
 ---
 

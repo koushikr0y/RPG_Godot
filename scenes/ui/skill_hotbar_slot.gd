@@ -25,6 +25,7 @@ signal slot_clicked(hotkey_index: int)
 
 var skill_data: Dictionary = {}
 var _cooldown_remaining: float = 0.0
+var _show_keycap: bool = true
 
 
 func _ready() -> void:
@@ -53,6 +54,12 @@ func start_cooldown(duration: float) -> void:
 	_sync_cooldown_ui()
 
 
+func set_keycap_visible(show_cap: bool) -> void:
+	_show_keycap = show_cap
+	if key_cap:
+		key_cap.visible = _show_keycap and key_icon != null
+
+
 func _sync_visuals() -> void:
 	if not is_node_ready():
 		return
@@ -64,7 +71,7 @@ func _sync_visuals() -> void:
 		skill_icon.visible = icon_tex != null
 	if key_cap:
 		key_cap.texture = key_icon
-		key_cap.visible = key_icon != null
+		key_cap.visible = _show_keycap and key_icon != null
 	_sync_cooldown_ui()
 
 

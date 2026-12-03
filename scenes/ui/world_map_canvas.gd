@@ -54,6 +54,12 @@ func _process(delta: float) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_update_hover((event as InputEventMouseMotion).position)
+	elif event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		_update_hover((event as InputEventScreenTouch).position)
+		accept_event()
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		_update_hover((event as InputEventMouseButton).position)
+		accept_event()
 
 
 func _on_mouse_exited() -> void:

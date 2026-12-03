@@ -55,7 +55,10 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Seamless `ScenePortal` (`[E]`) transitions with full player stats, gear, bag, HP/MP, and return-position carryover via `SceneTransition`
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
   - Generator scripts `tools/build_world.gd`, `tools/build_dungeons.gd`, `tools/build_ui.gd`, `tools/build_title_diorama.gd`, and `tools/build_intro_cinematic.gd`
-  - 14 headless integration tests covering Progression/Combat/Bounties, Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+  - 15 headless integration tests covering Mobile Controls & Platform Detection, Progression/Combat/Bounties, Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+- **Mobile Touch Controls & Platform Auto-Detection (`autoloads/platform_manager.gd`, `scenes/ui/mobile_controls.gd`)**:
+  - Automatically detects **Android/iOS APK**, **Mobile Web browsers**, and **Desktop** (plus a `Touch Controls: Auto / On / Off` toggle in Title Settings)
+  - Adds a multi-touch 360° **Virtual Joystick**, **Attack / Dash (with cooldown) / Contextual Interact** thumb buttons, a **Mobile Pause (`||`)** button, responsive non-overlapping HUD rearrangement, and tap-friendly Inventory/Equipment/Dialogue/World Map interactions
 
 ---
 
@@ -115,10 +118,17 @@ RPG_Godot/
 | Dodge Dash (i-frames) | `Shift` |
 | Cast Hotbar Skills | `1` – `4` (or click slot) |
 | Toggle World Map | `M` |
+| Toggle Mobile / PC Controls (Testing) | `F2` or `T` |
 | Pause / Save / Load Menu | `Escape` |
 | Open/Inspect HUD Panels | Click bottom-right buttons (`Equipment`, `Inventory`, `Stats`, `Skills`) |
 | Use / Equip / Unequip Item | Right-click or double-click item slot |
 | Move / Merge Bag Stack | Drag and drop item slot |
+
+### Mobile Controls (Android / Mobile Web)
+- Auto-enabled on **Android / Mobile Web** (or via **Settings -> Touch Controls: Always On**):
+  - **Left Thumb**: 360° analog **Virtual Joystick**
+  - **Right Thumb**: **ATK**, **DASH** (with cooldown indicator), and contextual **TALK / OPEN / ENTER / SEAL** interact button
+  - **Bottom Center / Top Strip**: Repositioned **4-Slot Skill Hotbar**, **Top-Left Panel Strip** (`Equipment`, `Inventory`, `Stats`, `Skills`, `Map`), **Top-Right Pause (`||`)**, and tap-to-inspect **Use / Equip / Unequip** item actions
 
 ---
 
@@ -139,6 +149,9 @@ godot --headless --path . --script res://tools/build_intro_cinematic.gd
 # Export Web build (HTML5 for itch.io)
 godot --headless --path . --export-release "Web" build/web/index.html
 cd build/web && zip -r ../rpg_godot_web_itch.zip . && cd ../..
+
+# Export signed Android Debug APK
+godot --headless --path . --export-debug "Android" build/oakvale_rpg.apk
 
 # Capture 1280x720 itch.io showcase screenshots (requires display)
 DISPLAY=:0 godot --audio-driver Dummy --path . --script res://tools/capture_itch_screenshots.gd
