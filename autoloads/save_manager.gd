@@ -29,10 +29,24 @@ var _item_cache: Dictionary = {}
 
 func has_save(path_override: String = "") -> bool:
 	var path := _resolve_path(path_override)
-	return FileAccess.file_exists(path)
+	if FileAccess.file_exists(path):
+		return true
+	if path_override.is_empty():
+		var cg := _get_cg()
+		if cg and cg.has_method("has_cloud_key") and bool(cg.has_cloud_key("oakvale_save_v1")):
+			return true
+	return false
+
+
+func _get_cg() -> Node:
+	return get_node_or_null("/root/CrazyGamesManager") if is_inside_tree() else null
 
 
 func clear_save(path_override: String = "") -> void:
+	if path_override.is_empty():
+		var cg := _get_cg()
+		if cg and cg.has_method("remove_cloud_key"):
+			cg.remove_cloud_key("oakvale_save_v1")
 	var path := _resolve_path(path_override)
 	if not FileAccess.file_exists(path):
 		return
@@ -60,24 +74,36 @@ func save_game(path_override: String = "") -> bool:
 		payload["player"]["pos_x"] = rpos.x
 		payload["player"]["pos_y"] = rpos.y
 
+	var json_str := JSON.stringify(payload, "\t")
 	var path := _resolve_path(path_override)
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(payload, "\t"))
+	file.store_string(json_str)
 	file.close()
+
+	if path_override.is_empty():
+		var cg := _get_cg()
+		if cg and cg.has_method("save_cloud_json"):
+			cg.save_cloud_json("oakvale_save_v1", JSON.stringify(payload))
 	return true
 
 
 func load_game(path_override: String = "") -> bool:
 	var path := _resolve_path(path_override)
-	if not FileAccess.file_exists(path):
+	var text := ""
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file == null:
+			return false
+		text = file.get_as_text()
+		file.close()
+	elif path_override.is_empty():
+		var cg := _get_cg()
+		if cg and cg.has_method("load_cloud_json"):
+			text = str(cg.load_cloud_json("oakvale_save_v1"))
+	if text.is_empty():
 		return false
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return false
-	var text := file.get_as_text()
-	file.close()
 
 	var parsed: Variant = JSON.parse_string(text)
 	if not (parsed is Dictionary):

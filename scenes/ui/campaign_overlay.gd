@@ -49,6 +49,7 @@ func _check_saved_resume() -> void:
 func open_resume_prompt() -> void:
 	_mode = &"resume"
 	_set_player_locked(true)
+	_set_cg_gameplay(false)
 	if title_label:
 		title_label.text = "Welcome Back to Oakvale"
 	if body_label:
@@ -60,6 +61,7 @@ func open_resume_prompt() -> void:
 func open_pause_menu() -> void:
 	_mode = &"pause"
 	_set_player_locked(true)
+	_set_cg_gameplay(false)
 	if title_label:
 		title_label.text = "Journey Paused"
 	if body_label:
@@ -70,11 +72,14 @@ func open_pause_menu() -> void:
 
 func _on_player_died() -> void:
 	_mode = &"death"
+	_set_cg_gameplay(false)
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	var can_ad := cg != null and cg.has_method("is_ad_available") and bool(cg.is_ad_available())
 	if title_label:
 		title_label.text = "You Fell in Battle"
 	if body_label:
 		body_label.text = "Returning to your latest Oakvale / Shrine checkpoint with your gear and quests intact..."
-	_configure_buttons("Respawn Now", "", "")
+	_configure_buttons("Respawn Now", "Revive Here +50g (Ad)" if can_ad else "", "")
 	visible = true
 
 
@@ -82,11 +87,13 @@ func _on_player_respawned() -> void:
 	if _mode == &"death":
 		visible = false
 		_mode = &""
+		_set_cg_gameplay(true)
 
 
 func _on_campaign_completed() -> void:
 	_mode = &"victory"
 	_set_player_locked(true)
+	_set_cg_gameplay(false)
 	var qm := get_node_or_null("/root/QuestManager")
 	var secs := int(qm.get("playtime_seconds")) if qm else 0
 	var mins := secs / 60
@@ -131,6 +138,9 @@ func _on_primary_pressed() -> void:
 		&"pause", &"victory":
 			_close()
 		&"death":
+			var cg := get_node_or_null("/root/CrazyGamesManager")
+			if cg and cg.has_method("is_ad_available") and bool(cg.is_ad_available()):
+				await cg.request_midgame_ad()
 			var p := _get_player()
 			if p and p.has_method("respawn_at_checkpoint"):
 				p.respawn_at_checkpoint()
@@ -146,6 +156,23 @@ func _on_secondary_pressed() -> void:
 				sm.save_game()
 			if body_label:
 				body_label.text = "Progress saved!"
+		&"death":
+			var cg := get_node_or_null("/root/CrazyGamesManager")
+			var p := _get_player()
+			if cg and cg.has_method("request_rewarded_ad"):
+				var rewarded: bool = await cg.request_rewarded_ad()
+				if rewarded and p:
+					var inv := p.get("inventory_component") as InventoryComponent
+					if inv:
+						inv.gold += 50
+						var bus := get_node_or_null("/root/EventBus")
+						if bus and bus.has_signal("on_inventory_updated"):
+							bus.on_inventory_updated.emit()
+					if p.has_method("respawn_at_checkpoint"):
+						p.respawn_at_checkpoint(p.global_position)
+					return
+			if p and p.has_method("respawn_at_checkpoint"):
+				p.respawn_at_checkpoint()
 
 
 func _on_tertiary_pressed() -> void:
@@ -180,6 +207,17 @@ func _close() -> void:
 	visible = false
 	_mode = &""
 	_set_player_locked(false)
+	_set_cg_gameplay(true)
+
+
+func _set_cg_gameplay(active: bool) -> void:
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg == null:
+		return
+	if active and cg.has_method("gameplay_start"):
+		cg.gameplay_start()
+	elif not active and cg.has_method("gameplay_stop"):
+		cg.gameplay_stop()
 
 
 func _get_player() -> Node:

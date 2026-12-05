@@ -20,6 +20,9 @@
   - `AudioManager` -> `res://autoloads/audio_manager.gd`
   - `SceneTransition` -> `res://autoloads/scene_transition.gd`
   - `PlatformManager` -> `res://autoloads/platform_manager.gd` (auto-detects Android/iOS APK, Mobile Web, vs Desktop; manages `touch_controls_mode` `auto`/`on`/`off` + virtual analog movement)
+  - `CrazyGamesBridge` -> `res://addons/crazygames/Utils/CrazyGamesBridge.gd` (CrazyGames SDK v3 HTML5 `JavaScriptBridge` wrapper)
+  - `CrazyGames` -> `res://addons/crazygames/CrazyGames.gd` (CrazyGames SDK v3 modules: `Game`, `User`, `Data`, `Ad`)
+  - `CrazyGamesManager` -> `res://autoloads/crazygames_manager.gd` (Web-safe CrazyGames wrapper: deduplicated `gameplayStart`/`gameplayStop`, `happytime()` milestones, ad mute + `SceneTree` pause compliance, Portal `muteAudio` sync, and `oakvale_save_v1` `Data` cloud save mirroring)
 
 ### Input Map (`project.godot`)
 | Action | Key |
@@ -238,6 +241,7 @@ All tests extend `SceneTree` and run headless against the project:
 - `godot --headless --path . --script res://tests/test_cave_dungeons.gd` — Verifies cave `ScenePortal`s in `town.tscn`, `sandstone_cavern.tscn` (`GiantSlime` + `Desert Mirage Boots`), `shadowfen_crypt.tscn` (`CrimsonTengu` + `Tengu Demonblade`), `SceneTransition` snapshot carryover, and cave exit positioning.
 - `godot --headless --path . --script res://tests/test_progression_and_combat.gd` — Verifies Humble Ranger starter state, early progression chests, doubled overworld enemy density + 4 new monster types, Captain Vance Slayer Bounties & QuestTracker sync, `Shift` Dodge Dash i-frames/cooldown, and Kill-Streak XP/Gold scaling + decay.
 - `godot --headless --path . --script res://tests/test_mobile_controls_and_ui.gd` — Verifies `PlatformManager` auto-detection (Android/iOS, Mobile Web, Desktop Web, `auto`/`on`/`off` overrides), multi-touch virtual joystick + simultaneous Dash/Attack/Interact, zero-overlap responsive mobile HUD across resolutions, and touch ergonomics across Inventory/Equipment, DialogueBox, IntroCinematic, and WorldMap.
+- `godot --headless --path . --script res://tests/test_crazygames_sdk.gd` — Verifies CrazyGames SDK v3 autoload initialization & non-Web safety guards, `gameplayStart`/`gameplayStop` scene/pause deduplication, `happytime()` milestone triggers, ad mute/pause/restore compliance across `"finished"` and `"error"` outcomes, rewarded Shop (`+75g (Ad)`) and Death Revive (`+50g (Ad)`) flows, and `SaveManager` cloud fallback (`oakvale_save_v1`).
 
 ---
 

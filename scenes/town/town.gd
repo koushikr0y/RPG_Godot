@@ -34,6 +34,9 @@ func _ready() -> void:
 			elif st.has_method("restore_player_if_cached"):
 				st.restore_player_if_cached(player, true)
 		_update_biome(true)
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg and cg.has_method("gameplay_start"):
+		cg.gameplay_start()
 
 
 func _load_saved_state_deferred() -> void:
@@ -45,6 +48,9 @@ func _load_saved_state_deferred() -> void:
 		if cam:
 			cam.reset_smoothing()
 		_update_biome(true)
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg and cg.has_method("gameplay_start"):
+		cg.gameplay_start()
 
 
 func _process(_delta: float) -> void:

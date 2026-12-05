@@ -41,11 +41,23 @@ const SELL_VALUES := {
 @onready var sell_list: VBoxContainer = %ShopSellList
 @onready var close_btn: Button = %ShopCloseBtn
 
+var _rewarded_ad_btn: Button = null
+
 
 func _ready() -> void:
 	visible = false
 	if close_btn:
 		close_btn.pressed.connect(close_shop)
+		var hdr := close_btn.get_parent()
+		if hdr:
+			_rewarded_ad_btn = Button.new()
+			_rewarded_ad_btn.name = "ShopRewardedAdBtn"
+			_rewarded_ad_btn.text = "+75g (Ad)"
+			_rewarded_ad_btn.custom_minimum_size = Vector2(96, 28)
+			_rewarded_ad_btn.visible = false
+			_rewarded_ad_btn.pressed.connect(_on_shop_rewarded_ad_pressed)
+			hdr.add_child(_rewarded_ad_btn)
+			hdr.move_child(_rewarded_ad_btn, close_btn.get_index())
 	var bus := get_node_or_null("/root/EventBus")
 	if bus:
 		if bus.has_signal("on_shop_requested"):
@@ -93,6 +105,9 @@ func refresh() -> void:
 	var inv := _get_inventory()
 	var qm := get_node_or_null("/root/QuestManager")
 	var tier2 := qm != null and qm.has_method("is_quest_completed") and bool(qm.is_quest_completed(&"merchant_supply"))
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if _rewarded_ad_btn:
+		_rewarded_ad_btn.visible = cg != null and cg.has_method("is_ad_available") and bool(cg.is_ad_available())
 
 	if gold_label:
 		gold_label.text = "Gold: %d" % (inv.gold if inv else 0)
@@ -199,6 +214,32 @@ func _on_sell_pressed(slot_idx: int, price: int) -> void:
 		if sm and sm.has_method("save_game"):
 			sm.save_game()
 		refresh()
+
+
+func _on_shop_rewarded_ad_pressed() -> void:
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg == null or not cg.is_ad_available():
+		return
+	var inv := _get_inventory()
+	if inv == null:
+		return
+	if _rewarded_ad_btn != null:
+		_rewarded_ad_btn.disabled = true
+	var rewarded: bool = await cg.request_rewarded_ad()
+	if _rewarded_ad_btn != null:
+		_rewarded_ad_btn.disabled = false
+	if not rewarded:
+		return
+	inv = _get_inventory()
+	if inv != null:
+		inv.gold += 75
+	var bus := get_node_or_null("/root/EventBus")
+	if bus and bus.has_signal("on_inventory_updated"):
+		bus.on_inventory_updated.emit()
+	var sm := get_node_or_null("/root/SaveManager")
+	if sm and sm.has_method("save_game"):
+		sm.save_game()
+	refresh()
 
 
 func _get_inventory() -> InventoryComponent:

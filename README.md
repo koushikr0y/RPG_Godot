@@ -55,7 +55,12 @@ For the complete end-to-end architecture, signals, formulas, scene tree, builder
   - Seamless `ScenePortal` (`[E]`) transitions with full player stats, gear, bag, HP/MP, and return-position carryover via `SceneTransition`
 - **Builder Tools & Headless Tests (`tools/`, `tests/`)**:
   - Generator scripts `tools/build_world.gd`, `tools/build_dungeons.gd`, `tools/build_ui.gd`, `tools/build_title_diorama.gd`, and `tools/build_intro_cinematic.gd`
-  - 15 headless integration tests covering Mobile Controls & Platform Detection, Progression/Combat/Bounties, Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+  - 16 headless integration tests covering CrazyGames SDK v3 integration, Mobile Controls & Platform Detection, Progression/Combat/Bounties, Title/Prologue, World Map & living town, Cave Dungeons, map tiles, HUD layout, stats, inventory, combat/boss, skills, quests/saves, NPCs/dialogue, interactables, and full end-to-end campaign progression
+- **CrazyGames SDK v3 Web Integration (`addons/crazygames/`, `autoloads/crazygames_manager.gd`)**:
+  - Safely initializes `CrazyGamesBridge`, `CrazyGames`, and `CrazyGamesManager` autoloads (non-Web Desktop/Android/Headless builds cleanly bypass `JavaScriptBridge`)
+  - Tracks active gameplay (`gameplayStart` / `gameplayStop`) across `TitleScreen`, `IntroCinematic`, `Town`, `Dungeon`, and `CampaignOverlay` pause/death/victory states
+  - Triggers `happytime()` on cleansing Seals, defeating bosses, and completing the campaign
+  - Automatically mutes master audio and pauses gameplay during ads, supports Portal `muteAudio` settings, offers rewarded `+75g (Ad)` in `ShopPanel` and `"Revive Here +50g (Ad)"` on death, and mirrors `oakvale_save_v1` saves to CrazyGames Cloud Storage (`CrazyGames.Data`) with local fallback
 - **Mobile Touch Controls & Platform Auto-Detection (`autoloads/platform_manager.gd`, `scenes/ui/mobile_controls.gd`)**:
   - Automatically detects **Android/iOS APK**, **Mobile Web browsers**, and **Desktop** (plus a `Touch Controls: Auto / On / Off` toggle in Title Settings)
   - Adds a multi-touch 360° **Virtual Joystick**, **Attack / Dash (with cooldown) / Contextual Interact** thumb buttons, a **Mobile Pause (`||`)** button, responsive non-overlapping HUD rearrangement, and tap-friendly Inventory/Equipment/Dialogue/World Map interactions

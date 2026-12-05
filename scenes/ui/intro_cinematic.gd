@@ -89,6 +89,10 @@ func _ready() -> void:
 	if next_btn:
 		next_btn.call_deferred("grab_focus")
 
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg and cg.has_method("gameplay_stop"):
+		cg.gameplay_stop()
+
 
 func _process(delta: float) -> void:
 	if _shake_timer > 0.0 and stage_holder:

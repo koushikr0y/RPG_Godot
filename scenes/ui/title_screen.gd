@@ -61,6 +61,10 @@ func _ready() -> void:
 	if am and am.has_method("play_biome_music"):
 		am.play_biome_music(&"title")
 
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg and cg.has_method("gameplay_stop"):
+		cg.gameplay_stop()
+
 	var initial_focus := continue_btn if (continue_btn and not continue_btn.disabled) else new_journey_btn
 	if initial_focus:
 		initial_focus.call_deferred("grab_focus")

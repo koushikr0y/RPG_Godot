@@ -23,6 +23,9 @@ SaveManager="*res://autoloads/save_manager.gd"
 AudioManager="*res://autoloads/audio_manager.gd"
 SceneTransition="*res://autoloads/scene_transition.gd"
 PlatformManager="*res://autoloads/platform_manager.gd"
+CrazyGamesBridge="*res://addons/crazygames/Utils/CrazyGamesBridge.gd"
+CrazyGames="*res://addons/crazygames/CrazyGames.gd"
+CrazyGamesManager="*res://autoloads/crazygames_manager.gd"
 
 [display]
 

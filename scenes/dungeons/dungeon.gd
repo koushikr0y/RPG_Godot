@@ -21,6 +21,9 @@ func _ready() -> void:
 			cam.limit_right = map_width_tiles * 16
 			cam.limit_bottom = map_height_tiles * 16
 	_emit_biome_deferred.call_deferred()
+	var cg := get_node_or_null("/root/CrazyGamesManager")
+	if cg and cg.has_method("gameplay_start"):
+		cg.gameplay_start()
 
 
 func _emit_biome_deferred() -> void:
