@@ -60,6 +60,12 @@ func set_keycap_visible(show_cap: bool) -> void:
 		key_cap.visible = _show_keycap and key_icon != null
 
 
+func set_mobile_slot_size(mobile: bool) -> void:
+	custom_minimum_size = Vector2(68, 68) if mobile else Vector2(56, 56)
+	if skill_icon:
+		skill_icon.custom_minimum_size = Vector2(48, 48) if mobile else Vector2(38, 38)
+
+
 func _sync_visuals() -> void:
 	if not is_node_ready():
 		return

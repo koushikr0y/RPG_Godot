@@ -3,7 +3,7 @@ extends Control
 ## Contextual Interact) that bridge into PlatformManager and Player/Interactables.
 
 const JOY_DEADZONE := 0.15
-const JOY_MAX_RADIUS := 54.0
+const JOY_MAX_RADIUS := 66.0
 const DEVICE_ID_EMULATED_TOUCH := -1
 
 @onready var joystick_zone: Control = %MobileJoystickZone
@@ -197,7 +197,7 @@ func _reset_base_to_home() -> void:
 		return
 	var z_size := joystick_zone.size
 	var b_size := joystick_base.size
-	var home_center := Vector2(maxf(b_size.x * 0.5 + 12.0, 84.0), maxf(b_size.y * 0.5 + 12.0, z_size.y - b_size.y * 0.5 - 16.0))
+	var home_center := Vector2(maxf(b_size.x * 0.5 + 16.0, 98.0), maxf(b_size.y * 0.5 + 16.0, z_size.y - b_size.y * 0.5 - 18.0))
 	joystick_base.position = home_center - b_size * 0.5
 	_center_knob_idle()
 

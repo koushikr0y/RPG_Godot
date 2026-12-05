@@ -54,10 +54,12 @@ func _sync_keycaps() -> void:
 	if hotbar_row == null:
 		return
 	var pm := get_node_or_null("/root/PlatformManager")
-	var show_caps := not (pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active()))
+	var is_mob := pm != null and pm.has_method("is_mobile_controls_active") and bool(pm.is_mobile_controls_active())
 	for child in hotbar_row.get_children():
 		if child.has_method("set_keycap_visible"):
-			child.set_keycap_visible(show_caps)
+			child.set_keycap_visible(not is_mob)
+		if child.has_method("set_mobile_slot_size"):
+			child.set_mobile_slot_size(is_mob)
 
 
 func _get_skill_manager() -> Node:

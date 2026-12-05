@@ -168,7 +168,7 @@ func _apply_safe_area() -> void:
 		player_status_margin.add_theme_constant_override("margin_left", base + pad_left)
 		player_status_margin.add_theme_constant_override("margin_top", base + pad_top)
 	if quest_tracker_margin:
-		quest_tracker_margin.add_theme_constant_override("margin_right", (80 if _is_mobile_ui else base) + pad_right)
+		quest_tracker_margin.add_theme_constant_override("margin_right", (104 if _is_mobile_ui else base) + pad_right)
 		quest_tracker_margin.add_theme_constant_override("margin_top", base + pad_top)
 	if dialogue_margin:
 		var dlg_base := 22 if _is_mobile_ui else 96
@@ -441,8 +441,8 @@ func _apply_responsive_layout() -> void:
 			safe_margin.add_theme_constant_override("margin_bottom", 16)
 
 	if button_row:
-		var btn_sz := Vector2(44, 44) if _is_mobile_ui else Vector2(56, 56)
-		button_row.add_theme_constant_override("separation", 6 if _is_mobile_ui else 8)
+		var btn_sz := Vector2(58, 58) if _is_mobile_ui else Vector2(56, 56)
+		button_row.add_theme_constant_override("separation", 8)
 		for child in button_row.get_children():
 			if child is Button:
 				(child as Button).custom_minimum_size = btn_sz
@@ -474,7 +474,7 @@ func _apply_responsive_layout() -> void:
 
 	if quest_tracker_margin:
 		quest_tracker_margin.add_theme_constant_override("margin_top", 16)
-		quest_tracker_margin.add_theme_constant_override("margin_right", 80 if _is_mobile_ui else 16)
+		quest_tracker_margin.add_theme_constant_override("margin_right", 104 if _is_mobile_ui else 16)
 		quest_tracker_margin.reset_size()
 
 	if dialogue_margin:

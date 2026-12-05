@@ -158,10 +158,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ItemTooltip"
 
-[node name="MenuRow" type="HBoxContainer" parent="ContentMargin/MainVBox/MenuPanel"]
+[node name="MenuRow" type="HFlowContainer" parent="ContentMargin/MainVBox/MenuPanel"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 10
+last_wrap_alignment = 1
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
 
 [node name="ContinueBtn" type="Button" parent="ContentMargin/MainVBox/MenuPanel/MenuRow"]
 unique_name_in_owner = true

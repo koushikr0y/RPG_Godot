@@ -3,13 +3,13 @@
 [ext_resource type="Script" path="res://scenes/ui/inventory_slot.gd" id="1_ru537"]
 [ext_resource type="Texture2D" path="res://Sprites/Ui/Theme/Theme Wood/nine_path_focus.png" id="2_r4ab7"]
 
-[node name="InventorySlot" type="PanelContainer" unique_id=806753550]
+[node name="InventorySlot" type="PanelContainer" unique_id=1613105749]
 custom_minimum_size = Vector2(42, 42)
 focus_mode = 2
 theme_type_variation = &"InventorySlot"
 script = ExtResource("1_ru537")
 
-[node name="ItemIcon" type="TextureRect" parent="." unique_id=1063200748]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=2035819530]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(28, 28)
@@ -20,7 +20,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CountLabel" type="Label" parent="." unique_id=1108137039]
+[node name="CountLabel" type="Label" parent="." unique_id=664013111]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -30,7 +30,7 @@ theme_type_variation = &"SlotCountLabel"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=1647290713]
+[node name="HoverFrame" type="NinePatchRect" parent="." unique_id=29920257]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 0.9, 0.5, 0.95)

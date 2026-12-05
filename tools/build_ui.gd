@@ -1850,7 +1850,7 @@ func _add_mobile_pause_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	p_btn.name = "MobilePauseBtn"
 	p_btn.unique_name_in_owner = true
 	p_btn.text = "||"
-	p_btn.custom_minimum_size = Vector2(44, 44)
+	p_btn.custom_minimum_size = Vector2(60, 60)
 	p_btn.focus_mode = Control.FOCUS_NONE
 	p_panel.add_child(p_btn)
 	p_btn.owner = hud
@@ -1873,8 +1873,8 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	j_zone.name = "MobileJoystickZone"
 	j_zone.unique_name_in_owner = true
 	j_zone.anchor_left = 0.0
-	j_zone.anchor_top = 0.28
-	j_zone.anchor_right = 0.38
+	j_zone.anchor_top = 0.30
+	j_zone.anchor_right = 0.35
 	j_zone.anchor_bottom = 1.0
 	j_zone.offset_left = 12.0
 	j_zone.offset_top = 0.0
@@ -1890,9 +1890,9 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	j_base.texture = load("res://Sprites/Ui/Receptacle/Receptacle Sphere/BackgroundWood.png")
 	j_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	j_base.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	j_base.size = Vector2(128.0, 128.0)
-	j_base.position = Vector2(20.0, 340.0)
-	j_base.modulate = Color(1.0, 1.0, 1.0, 0.55)
+	j_base.size = Vector2(156.0, 156.0)
+	j_base.position = Vector2(20.0, 310.0)
+	j_base.modulate = Color(1.0, 1.0, 1.0, 0.58)
 	j_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	j_zone.add_child(j_base)
 	j_base.owner = hud
@@ -1903,19 +1903,19 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	j_knob.texture = load("res://Sprites/Ui/Input/Gamepad/JoystickLeft.png")
 	j_knob.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	j_knob.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	j_knob.custom_minimum_size = Vector2(54, 54)
-	j_knob.size = Vector2(54, 54)
+	j_knob.custom_minimum_size = Vector2(68, 68)
+	j_knob.size = Vector2(68, 68)
 	j_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	j_base.add_child(j_knob)
 	j_knob.owner = hud
 
-	# Bottom-right combat cluster: Attack, Dash, Contextual Interact
+	# Bottom-right combat cluster: Attack, Dash, Contextual Interact (large mobile touch targets)
 	var c_cluster := Control.new()
 	c_cluster.name = "MobileCombatCluster"
 	c_cluster.unique_name_in_owner = true
 	c_cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	c_cluster.offset_left = -228.0
-	c_cluster.offset_top = -188.0
+	c_cluster.offset_left = -288.0
+	c_cluster.offset_top = -244.0
 	c_cluster.offset_right = -20.0
 	c_cluster.offset_bottom = -20.0
 	c_cluster.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1925,9 +1925,9 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	var atk_btn := Button.new()
 	atk_btn.name = "MobileAttackBtn"
 	atk_btn.unique_name_in_owner = true
-	atk_btn.position = Vector2(124.0, 82.0)
-	atk_btn.size = Vector2(82.0, 82.0)
-	atk_btn.custom_minimum_size = Vector2(82.0, 82.0)
+	atk_btn.position = Vector2(160.0, 114.0)
+	atk_btn.size = Vector2(104.0, 104.0)
+	atk_btn.custom_minimum_size = Vector2(104.0, 104.0)
 	atk_btn.icon = load("res://Sprites/Items/Weapons/Sword/Sprite.png")
 	atk_btn.expand_icon = true
 	atk_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1939,7 +1939,7 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	var atk_lbl := Label.new()
 	atk_lbl.text = "ATK"
 	atk_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	atk_lbl.offset_top = -20.0
+	atk_lbl.offset_top = -22.0
 	atk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	atk_lbl.theme_type_variation = &"SlotCountLabel"
 	atk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1953,9 +1953,9 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	var dash_btn := Button.new()
 	dash_btn.name = "MobileDashBtn"
 	dash_btn.unique_name_in_owner = true
-	dash_btn.position = Vector2(46.0, 98.0)
-	dash_btn.size = Vector2(64.0, 64.0)
-	dash_btn.custom_minimum_size = Vector2(64.0, 64.0)
+	dash_btn.position = Vector2(56.0, 134.0)
+	dash_btn.size = Vector2(82.0, 82.0)
+	dash_btn.custom_minimum_size = Vector2(82.0, 82.0)
 	dash_btn.icon = boot_tex
 	dash_btn.expand_icon = true
 	dash_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1967,7 +1967,7 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	var dash_lbl := Label.new()
 	dash_lbl.text = "DASH"
 	dash_lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	dash_lbl.offset_top = -18.0
+	dash_lbl.offset_top = -20.0
 	dash_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dash_lbl.theme_type_variation = &"SlotCountLabel"
 	dash_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1999,9 +1999,9 @@ func _add_mobile_controls_to_hud(root_ctrl: Control, hud: CanvasLayer) -> void:
 	var int_btn := Button.new()
 	int_btn.name = "MobileInteractBtn"
 	int_btn.unique_name_in_owner = true
-	int_btn.position = Vector2(134.0, 6.0)
-	int_btn.size = Vector2(66.0, 66.0)
-	int_btn.custom_minimum_size = Vector2(66.0, 66.0)
+	int_btn.position = Vector2(174.0, 12.0)
+	int_btn.size = Vector2(84.0, 84.0)
+	int_btn.custom_minimum_size = Vector2(84.0, 84.0)
 	int_btn.icon = load("res://Sprites/Ui/Skill Icon/Job & Action/Interact.png")
 	int_btn.expand_icon = true
 	int_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER

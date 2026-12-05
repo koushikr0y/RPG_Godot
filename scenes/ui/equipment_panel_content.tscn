@@ -10,16 +10,16 @@
 [ext_resource type="Texture2D" path="res://Sprites/Equipment/placeholder_body.png" id="8_8d20g"]
 [ext_resource type="Texture2D" path="res://Sprites/Equipment/placeholder_legs.png" id="9_834ep"]
 
-[node name="EquipmentPanelContent" type="CenterContainer" unique_id=1757397438]
+[node name="EquipmentPanelContent" type="CenterContainer" unique_id=1308974212]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_vbasb")
 
-[node name="PaperDoll" type="VBoxContainer" parent="." unique_id=843909671]
+[node name="PaperDoll" type="VBoxContainer" parent="." unique_id=1732232739]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HelmetSlot" type="PanelContainer" parent="PaperDoll" unique_id=265824201 instance=ExtResource("2_0gdce")]
+[node name="HelmetSlot" type="PanelContainer" parent="PaperDoll" unique_id=1704552639 instance=ExtResource("2_0gdce")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
@@ -29,12 +29,12 @@ theme_type_variation = &"InventorySlot"
 script = ExtResource("3_fyi0t")
 placeholder_icon = ExtResource("4_rg6h4")
 
-[node name="MiddleRow" type="HBoxContainer" parent="PaperDoll" unique_id=1777485254]
+[node name="MiddleRow" type="HBoxContainer" parent="PaperDoll" unique_id=155116802]
 layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="SwordSlot" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=1316602380 instance=ExtResource("2_0gdce")]
+[node name="SwordSlot" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=799482584 instance=ExtResource("2_0gdce")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
@@ -45,13 +45,13 @@ script = ExtResource("3_fyi0t")
 slot_type = "Sword"
 placeholder_icon = ExtResource("5_gsoom")
 
-[node name="PortraitFrame" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=1142035499]
+[node name="PortraitFrame" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=1930833924]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"PortraitFrame"
 
-[node name="Portrait" type="TextureRect" parent="PaperDoll/MiddleRow/PortraitFrame" unique_id=1661008278]
+[node name="Portrait" type="TextureRect" parent="PaperDoll/MiddleRow/PortraitFrame" unique_id=1918151818]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -61,7 +61,7 @@ texture = ExtResource("6_8pfwm")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RingSlot" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=1268177754 instance=ExtResource("2_0gdce")]
+[node name="RingSlot" type="PanelContainer" parent="PaperDoll/MiddleRow" unique_id=1794351109 instance=ExtResource("2_0gdce")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
@@ -72,7 +72,7 @@ script = ExtResource("3_fyi0t")
 slot_type = "Ring"
 placeholder_icon = ExtResource("7_eaes2")
 
-[node name="ChestSlot" type="PanelContainer" parent="PaperDoll" unique_id=491212570 instance=ExtResource("2_0gdce")]
+[node name="ChestSlot" type="PanelContainer" parent="PaperDoll" unique_id=2025297606 instance=ExtResource("2_0gdce")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
@@ -83,7 +83,7 @@ script = ExtResource("3_fyi0t")
 slot_type = "Chest"
 placeholder_icon = ExtResource("8_8d20g")
 
-[node name="LegsSlot" type="PanelContainer" parent="PaperDoll" unique_id=882569782 instance=ExtResource("2_0gdce")]
+[node name="LegsSlot" type="PanelContainer" parent="PaperDoll" unique_id=114429974 instance=ExtResource("2_0gdce")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2

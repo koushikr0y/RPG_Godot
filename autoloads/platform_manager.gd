@@ -19,6 +19,9 @@ var _web_mobile_cached: int = -1
 func _ready() -> void:
 	_load_settings()
 	refresh_platform_state()
+	if (OS.has_feature("android") or OS.has_feature("ios")) and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 
 
 func _input(event: InputEvent) -> void:

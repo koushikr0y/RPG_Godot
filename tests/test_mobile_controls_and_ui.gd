@@ -194,7 +194,7 @@ func _initialize() -> void:
 
 		# === GATE 3: Responsive Mobile HUD Layout, Zero Overlap & MobilePauseBtn ===
 		var hud_scene := load("res://scenes/ui/hud.tscn") as PackedScene
-		for vp_sz: Vector2i in [Vector2i(1280, 720), Vector2i(1560, 720), Vector2i(1707, 720)]:
+		for vp_sz: Vector2i in [Vector2i(1280, 720), Vector2i(1560, 720), Vector2i(1707, 720), Vector2i(1280, 2200)]:
 			var vp := SubViewport.new()
 			vp.size = vp_sz
 			root.add_child(vp)
